@@ -1,0 +1,64 @@
+# Assam Objective 2 -- NASA POWER weather configuration.
+# Supersedes ONLY the weather-source entry of Phase 0's o2_design_basis_assam.yaml
+# (which still states ERA5 and is kept unchanged as a frozen reference copy in data/inputs/).
+
+state: assam
+config_version: assam_o2_nasapower_v1.0
+design_basis_reference: data/inputs/o2_design_basis_assam.yaml   # unchanged Phase 0 copy
+
+simulation_weather_source:
+  dataset: NASA POWER Hourly Point API (source native resolution)
+  api_version: v2.10.2
+  community: RE
+  time_standard: UTC
+  parameters: [ALLSKY_SFC_SW_DWN, CLRSKY_SFC_SW_DWN, T2M, RH2M, WS10M]
+  raw_files: data/weather/raw/power_ASP_{0003,0036,0080}_{2016..2025}.json   # copies of O1 cache, hash-verified
+  downloaded: "2026-10-03 (by Objective 1, 01b_download_nasapower.py); no new download"
+  supersedes: "Phase 0 weather decision (continuous ERA5); ERA5 request never executed"
+
+interval_convention:
+  status: EMPIRICALLY_SUPPORTED_ASSUMPTION      # NASA POWER docs do not define it
+  definition: "row HH (UTC) = mean over UTC [HH:00, HH+1:00) = IST [HH+5:30, HH+6:30)"
+  evidence: "validation W11: GHI-weighted daily centroid vs solar noon (suntimes.csv), 3,652 IST days per medoid: +0.06 to +0.12 h (hour-start) vs -0.38 to -0.44 h (instant) vs -0.88 to -0.94 h (hour-end)"
+  row_label: "hour_ist = (HH_utc + 6) mod 24  (IST time at interval midpoint)"
+
+timeline:
+  first_ist_date: 2016-01-02
+  last_ist_date: 2025-12-31
+  trim: "drop 18 initial UTC rows (2016-01-01 00-17) and 6 final rows (2025-12-31 18-23)"
+  rows_per_medoid: 87648
+  complete_ist_days: 3652
+  interpolation: none
+
+demand:
+  draws_ist: {"07": 100 kg, "19": 100 kg}       # baseline 200 L/day; sensitivity 100 and 150 L/day
+  draw_interval_ist: {"07": "06:30-07:30", "19": "18:30-19:30"}
+  draw_distribution: "each draw is spread uniformly over its one-hour interval (TN DemandModel zero-order hold)"
+  files: data/inputs/demand/demand_profile_assam_{100,150,200}Lpd.csv   # column 'hour' = IST hour
+
+mains_temperature:
+  formula: "T_mains,d = max(5, mean of the 24 hourly T_amb_C of IST day d - 6)"
+  files: data/weather/processed/mains_regime_assam_cluster{k}_daily.csv
+  incomplete_day_policy: "T_mains = NaN and validation FAIL; never filled"
+
+daily_indices:
+  kt_daily: "daily clear-sky index = sum(GHI_Wm2) / sum(GHI_clearsky_Wm2) over the 24 IST hours; NaN (flagged) if the clear-sky sum is <= 0. Not the extraterrestrial clearness index."
+
+regimes:
+  - {cluster_id: 0, regime: C0, medoid: ASP_0003, lat: 26.125, lon: 91.625,
+     weather_hourly: data/weather/processed/weather_regime_assam_cluster0_hourly.csv,
+     weather_daily: data/weather/processed/weather_regime_assam_cluster0_daily.csv,
+     mains_daily: data/weather/processed/mains_regime_assam_cluster0_daily.csv}
+  - {cluster_id: 1, regime: C1, medoid: ASP_0036, lat: 27.375, lon: 95.125,
+     weather_hourly: data/weather/processed/weather_regime_assam_cluster1_hourly.csv,
+     weather_daily: data/weather/processed/weather_regime_assam_cluster1_daily.csv,
+     mains_daily: data/weather/processed/mains_regime_assam_cluster1_daily.csv}
+  - {cluster_id: 2, regime: C2, medoid: ASP_0080, lat: 26.625, lon: 90.375,
+     weather_hourly: data/weather/processed/weather_regime_assam_cluster2_hourly.csv,
+     weather_daily: data/weather/processed/weather_regime_assam_cluster2_daily.csv,
+     mains_daily: data/weather/processed/mains_regime_assam_cluster2_daily.csv}
+
+known_limitations:
+  - "Regimes were clustered on ERA5; simulation weather is NASA POWER (MERRA-2 ~0.5x0.625 deg met, SYN1DEG 1 deg solar)."
+  - "POWER cell elevation differs from site elevation (reported, not corrected)."
+  - "Tamil Nadu simulator schedules draws by timestamp_utc.hour and uses scalar mains -- must be adapted (not done here)."
