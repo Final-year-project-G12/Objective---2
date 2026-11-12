@@ -1,0 +1,119 @@
+{
+  "run": "2026-11-11T19:21:03",
+  "results": [
+    {
+      "id": "V01",
+      "check": "Frozen copies match inventory SHA-256",
+      "status": "PASS",
+      "detail": "31 files; mismatches=[]"
+    },
+    {
+      "id": "V02",
+      "check": "Objective 1 sources unchanged since freeze",
+      "status": "PASS",
+      "detail": "31 sources; changed=[]"
+    },
+    {
+      "id": "V03",
+      "check": "Referenced large files + 240 ERA5 files unchanged",
+      "status": "PASS",
+      "detail": "5 files changed=[]; era5 aggregate match=True"
+    },
+    {
+      "id": "V04",
+      "check": "80 points, K=3, sizes 27/28/25, ids consistent",
+      "status": "PASS",
+      "detail": "{0: 27, 1: 28, 2: 25}"
+    },
+    {
+      "id": "V05",
+      "check": "Medoids = ASP_0003/0036/0080 (recomputed, grid coords, physics run)",
+      "status": "PASS",
+      "detail": "recomputed={0: 'ASP_0003', 1: 'ASP_0036', 2: 'ASP_0080'}; coords_ok=True"
+    },
+    {
+      "id": "V06",
+      "check": "Regime summary agrees with recomputed medoids",
+      "status": "PASS",
+      "detail": "{'C0': 'ASP_0003', 'C1': 'ASP_0036', 'C2': 'ASP_0080'}"
+    },
+    {
+      "id": "V07",
+      "check": "PCM database: 58 records, unique id and name",
+      "status": "PASS",
+      "detail": "rows=58"
+    },
+    {
+      "id": "V08",
+      "check": "Feasibility audit 522 rows = 58 PCM x 3 clusters x 3 relaxation rounds",
+      "status": "PASS",
+      "detail": "rows=522, rounds=[np.int64(0), np.int64(1), np.int64(2)]"
+    },
+    {
+      "id": "V09",
+      "check": "5 survivors identical across MCDM, Monte Carlo, physics; all in 58-PCM DB",
+      "status": "PASS",
+      "detail": "['Paraffin/Expanded graphite (85.56% paraffin)', 'RT50', 'n-Tricosane (C23)', 'savE\u00ae OM46', 'savE\u00ae OM49']"
+    },
+    {
+      "id": "V10",
+      "check": "TOPSIS/GRA/PROMETHEE II/VIKOR/Borda-Copeland ranks complete (1..5 per cluster)",
+      "status": "PASS",
+      "detail": "['topsis_rank', 'gra_rank', 'promethee_rank', 'vikor_rank', 'consensus_rank']"
+    },
+    {
+      "id": "V11",
+      "check": "Monte Carlo: 5000 draws, COMPLETED, all clusters",
+      "status": "PASS",
+      "detail": "{0: 5000, 1: 5000, 2: 5000}"
+    },
+    {
+      "id": "V12",
+      "check": "Survivor property provenance (Missing/Imputed fields reported, none invented)",
+      "status": "INFO",
+      "detail": "missing={}; imputed={'n-Tricosane (C23)': ['Tm_freezing_C_status', 'density_liquid_status', 'density_solid_status', 'Cp_liquid_status', 'Cp_solid_status', 'TC_status', 'cycles_status', 'supercooling_status', 'flammability_status', 'rho_H_status', 'Cp_avg_status'], 'RT50': ['TC_status', 'cycles_status', 'flammability_status'], 'Paraffin/Expanded graphite (85.56% paraffin)': ['Tm_freezing_C_status',"
+    },
+    {
+      "id": "V13",
+      "check": "Daily-varying mains formula located (10_physics_validation.py:362-363)",
+      "status": "PASS",
+      "detail": "hourly_df[\"Tmains\"] = np.maximum(5.0, daily_ta_mean - 6.0)"
+    },
+    {
+      "id": "V14",
+      "check": "Demand totals 100/150/200 L/day; two equal draws at 07:00 and 19:00 IST",
+      "status": "PASS",
+      "detail": "{100: True, 150: True, 200: True}"
+    },
+    {
+      "id": "V15",
+      "check": "No Rajasthan / Tamil Nadu / Uttarakhand data in Assam inputs",
+      "status": "PASS",
+      "detail": "24 files scanned; hits=[]"
+    },
+    {
+      "id": "V16",
+      "check": "No CDS credentials in package",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "V17",
+      "check": "Existing O1 ERA5 is continuous hourly 2016-2025",
+      "status": "FAIL",
+      "detail": "{'instant': {'present': 51142, 'expected': 87672, 'missing': 36530, 'pct': 58.33}, 'accum': {'present': 62101, 'expected': 87672, 'missing': 25571, 'pct': 70.83}}"
+    },
+    {
+      "id": "V18",
+      "check": "Prepared CDS request: 242 requests, 24 h/day, box contains O1 nearest cells",
+      "status": "PASS",
+      "detail": "O1 cells={'ASP_0003': (26.25, 91.5), 'ASP_0036': (27.5, 95.0), 'ASP_0080': (26.75, 90.25)}; manifest cells={'ASP_0003': (26.25, 91.5), 'ASP_0036': (27.5, 95.0), 'ASP_0080': (26.75, 90.25)}; area=[27.5, 90.25, 26.0, 95.25]"
+    },
+    {
+      "id": "V19",
+      "check": "Continuous hourly ERA5 downloaded and gap-free",
+      "status": "PENDING",
+      "detail": "0/242 files present; download not yet approved/executed"
+    }
+  ]
+}

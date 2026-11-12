@@ -1,0 +1,4 @@
+regime,ref_medoid,final_medoid,ref_lat,final_lat,ref_lon,final_lon,ref_n_points,final_n_points,ref_T_mains,final_T_mains_regime,final_T_mains_medoid,match
+C0,ASP_0012,ASP_0003,26.375,26.125,92.125,91.625,33,27,19.89,19.96,20.13,NO
+C1,ASP_0092,ASP_0036,26.875,27.375,94.875,95.125,61,28,19.1,18.61,19.04,NO
+C2,ASP_0028,ASP_0080,27.625,26.625,94.875,90.375,35,25,16.59,18.69,17.64,NO

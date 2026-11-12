@@ -1,0 +1,34 @@
+==========================================================================
+        PHASE 5 — PCM DATABASE, DEDUPLICATION & PROVENANCE REPORT
+==========================================================================
+
+5.1 DEDUPLICATION AUDIT
+-----------------------
+Detailed MICE dataset count: 55 records
+Deduplication resolution table (4 duplicate literature entries removed):
+  1. Myristic acid (Singh2025) [Tm=53.0C, L=190.0] -> Retained detailed record 'Myristic acid (C14)' [Tm=53.0C, L=199.0]
+  2. Palmitic acid (Singh2025) [Tm=63.0C, L=185.4] -> Retained detailed record 'Palmitic acid (C16)' [Tm=62.6C, L=198.0]
+  3. C22H46 (docosane-class)  [Tm=44.5C, L=249.0] -> Retained detailed record 'n-Docosane (C22)'      [Tm=44.5C, L=249.0]
+  4. C30H62 (triacontane-class)[Tm=65.5C, L=252.0] -> Retained detailed record 'n-Triacontane (C30)'   [Tm=65.4C, L=251.0]
+  Added unique non-duplicate literature records: 3
+Final unique PCM count: 58 records
+
+5.2 RECORD PROVENANCE & COUNTS SUMMARY
+---------------------------------------
+Total Unique PCM records: 58
+  - Manufacturer records: 31
+  - Literature records:   27
+  - Records with >=1 MICE-RF-PMM imputed property: 55
+
+5.3 PROVENANCE STATUS DISTRIBUTION (Reported | Imputed | Missing)
+------------------------------------------------------------------
+  Property 'Tm_C': Reported=58, Imputed=0, Missing=0
+  Property 'latent_heat_kJ_kg': Reported=55, Imputed=3, Missing=0
+  Property 'density_solid_kg_m3': Reported=42, Imputed=14, Missing=2
+  Property 'Cp_liquid_kJ_kgK': Reported=33, Imputed=22, Missing=3
+  Property 'Cp_solid_kJ_kgK': Reported=31, Imputed=24, Missing=3
+  Property 'Cp_avg_kJ_kgK': Reported=31, Imputed=24, Missing=3
+  Property 'TC_W_mK': Reported=16, Imputed=39, Missing=3
+  Property 'cycles_tested': Reported=7, Imputed=48, Missing=3
+  Property 'supercooling_K': Reported=26, Imputed=29, Missing=3
+  Property 'flammability': Reported=7, Imputed=48, Missing=3

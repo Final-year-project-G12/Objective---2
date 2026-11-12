@@ -1,0 +1,46 @@
+==========================================================================
+        PHASE 8 — MONTE CARLO STABILITY ANALYSIS REPORT
+==========================================================================
+Framework Rules Enforced:
+  1. Performed for clusters with baseline MCDM ranking and at least 2 deployable survivors.
+  2. If fewer than 2 deployable survivors are available, stability analysis is skipped with explicit statement.
+  3. Conditional or Infeasible PCMs are NEVER included; audit labels do not define the MCDM candidate set.
+  4. 5,000 draws perturbing weights (Dirichlet alpha=30), Tm (+/-1K), L (+/-5%),
+     k (+/-10%), and rho_H (+/-8%).
+
+CLUSTER 0 MONTE CARLO STABILITY RESULTS (5,000 Draws):
+  Confirmed Candidates Sized: 2
+  Mean Spearman Rank Correlation (rho): 0.7601
+    - savE® OM49: Top-1 Retention = 86.6%, Top-3 Inclusion = 99.7%
+    - n-Tricosane (C23): Top-1 Retention = 6.8%, Top-3 Inclusion = 90.8%
+    - Paraffin/Expanded graphite (85.56% paraffin): Top-1 Retention = 4.6%, Top-3 Inclusion = 47.2%
+    - RT50: Top-1 Retention = 1.4%, Top-3 Inclusion = 19.4%
+    - savE® OM46: Top-1 Retention = 0.6%, Top-3 Inclusion = 43.0%
+
+--------------------------------------------------------------------------
+
+CLUSTER 1 MONTE CARLO STABILITY RESULTS (5,000 Draws):
+  Confirmed Candidates Sized: 2
+  Mean Spearman Rank Correlation (rho): 0.7601
+    - savE® OM49: Top-1 Retention = 86.6%, Top-3 Inclusion = 99.7%
+    - n-Tricosane (C23): Top-1 Retention = 6.8%, Top-3 Inclusion = 90.8%
+    - Paraffin/Expanded graphite (85.56% paraffin): Top-1 Retention = 4.6%, Top-3 Inclusion = 47.2%
+    - RT50: Top-1 Retention = 1.4%, Top-3 Inclusion = 19.4%
+    - savE® OM46: Top-1 Retention = 0.6%, Top-3 Inclusion = 43.0%
+
+--------------------------------------------------------------------------
+
+CLUSTER 2 MONTE CARLO STABILITY RESULTS (5,000 Draws):
+  Confirmed Candidates Sized: 2
+  Mean Spearman Rank Correlation (rho): 0.7601
+    - savE® OM49: Top-1 Retention = 86.6%, Top-3 Inclusion = 99.7%
+    - n-Tricosane (C23): Top-1 Retention = 6.8%, Top-3 Inclusion = 90.8%
+    - Paraffin/Expanded graphite (85.56% paraffin): Top-1 Retention = 4.6%, Top-3 Inclusion = 47.2%
+    - RT50: Top-1 Retention = 1.4%, Top-3 Inclusion = 19.4%
+    - savE® OM46: Top-1 Retention = 0.6%, Top-3 Inclusion = 43.0%
+
+--------------------------------------------------------------------------
+
+==========================================================================
+                 END OF PHASE 8 MONTE CARLO REPORT
+==========================================================================

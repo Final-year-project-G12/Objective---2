@@ -1,0 +1,104 @@
+==========================================================================
+   PHASE 6 — PCM FEASIBILITY FILTERING REPORT (EVIDENCE-BASED SAFETY/CORROSION)
+==========================================================================
+Base Operational Melting Window: [51.0, 64.0] °C
+Relaxation: +/-2.0 K/round | Maximum rounds: 4 | Target survivors: 5
+
+Cluster 0 (L_req = 125.7 kJ/kg):
+  Final Tm Window: [51.0, 64.0] °C
+  Relaxation Round:        0
+  Total Candidates:        58
+  Survivors (deployable):  0
+  Tm Feasible:             32
+  Latent Heat Feasible:    58
+  Confirmed Feasible:      0
+  Conditionally Feasible:  30
+  Infeasible:              28
+
+Cluster 0 (L_req = 125.7 kJ/kg):
+  Final Tm Window: [49.0, 66.0] °C
+  Relaxation Round:        1
+  Total Candidates:        58
+  Survivors (deployable):  1
+  Tm Feasible:             39
+  Latent Heat Feasible:    58
+  Confirmed Feasible:      1
+  Conditionally Feasible:  35
+  Infeasible:              22
+
+Cluster 0 (L_req = 125.7 kJ/kg):
+  Final Tm Window: [47.0, 68.0] °C
+  Relaxation Round:        2
+  Total Candidates:        58
+  Survivors (deployable):  5
+  Tm Feasible:             47
+  Latent Heat Feasible:    58
+  Confirmed Feasible:      2
+  Conditionally Feasible:  41
+  Infeasible:              15
+
+Cluster 1 (L_req = 131.4 kJ/kg):
+  Final Tm Window: [51.0, 64.0] °C
+  Relaxation Round:        0
+  Total Candidates:        58
+  Survivors (deployable):  0
+  Tm Feasible:             32
+  Latent Heat Feasible:    57
+  Confirmed Feasible:      0
+  Conditionally Feasible:  29
+  Infeasible:              29
+
+Cluster 1 (L_req = 131.4 kJ/kg):
+  Final Tm Window: [49.0, 66.0] °C
+  Relaxation Round:        1
+  Total Candidates:        58
+  Survivors (deployable):  1
+  Tm Feasible:             39
+  Latent Heat Feasible:    57
+  Confirmed Feasible:      1
+  Conditionally Feasible:  34
+  Infeasible:              23
+
+Cluster 1 (L_req = 131.4 kJ/kg):
+  Final Tm Window: [47.0, 68.0] °C
+  Relaxation Round:        2
+  Total Candidates:        58
+  Survivors (deployable):  5
+  Tm Feasible:             47
+  Latent Heat Feasible:    57
+  Confirmed Feasible:      2
+  Conditionally Feasible:  40
+  Infeasible:              16
+
+Cluster 2 (L_req = 131.1 kJ/kg):
+  Final Tm Window: [51.0, 64.0] °C
+  Relaxation Round:        0
+  Total Candidates:        58
+  Survivors (deployable):  0
+  Tm Feasible:             32
+  Latent Heat Feasible:    57
+  Confirmed Feasible:      0
+  Conditionally Feasible:  29
+  Infeasible:              29
+
+Cluster 2 (L_req = 131.1 kJ/kg):
+  Final Tm Window: [49.0, 66.0] °C
+  Relaxation Round:        1
+  Total Candidates:        58
+  Survivors (deployable):  1
+  Tm Feasible:             39
+  Latent Heat Feasible:    57
+  Confirmed Feasible:      1
+  Conditionally Feasible:  34
+  Infeasible:              23
+
+Cluster 2 (L_req = 131.1 kJ/kg):
+  Final Tm Window: [47.0, 68.0] °C
+  Relaxation Round:        2
+  Total Candidates:        58
+  Survivors (deployable):  5
+  Tm Feasible:             47
+  Latent Heat Feasible:    57
+  Confirmed Feasible:      2
+  Conditionally Feasible:  40
+  Infeasible:              16

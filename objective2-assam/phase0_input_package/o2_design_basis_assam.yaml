@@ -1,0 +1,64 @@
+# Assam Objective 2 -- design basis (Phase 0)
+# Source: user specification, 2026-11-11. Every value carries its evidential status.
+# Regime-specific values are NOT duplicated here: read them from
+# summary/assam_o2_regime_summary.csv (derived from frozen Objective 1 data).
+
+state: assam
+phase0_status: INPUTS_FROZEN__ERA5_HOURLY_DOWNLOAD_AWAITING_APPROVAL
+decisions_2026_11_11:
+  weather: "Option A -- continuous hourly ERA5 2016-2025 at the 3 medoids (request prepared, not executed)"
+  mains: "daily-varying, as in O1 10_physics_validation.py:362-363"
+  medoids: "ASP_0003 / ASP_0036 / ASP_0080 confirmed; 129-point ASP_0012/0092/0028 superseded"
+
+regimes:
+  source: summary/assam_o2_regime_summary.csv
+  k_final: 3
+  medoid_ids: [ASP_0003, ASP_0036, ASP_0080]   # verified; see PHASE0_AUDIT_REPORT.md section 2
+
+demand:
+  baseline_daily_L: 200            # ASSUMPTION: proposed baseline, not a verified Assam household average
+  household_members: 4             # ASSUMPTION: design basis
+  per_capita_L_day: 50             # ASSUMPTION
+  draws:                           # ASSUMPTION: modelling profile, not measured usage
+    - {time_ist: "07:00", mass_kg: 100}
+    - {time_ist: "19:00", mass_kg: 100}
+  sensitivity_daily_L: [100, 150, 200]
+  sensitivity_draw_rule: "two equal draws at 07:00 and 19:00 IST (to be confirmed)"
+  delivery_temperature_C: 50       # PROVISIONAL design assumption
+
+mains_water_temperature:
+  choice: DAILY_VARYING
+  formula: "T_mains(d) = max(5.0, mean_{IST day d}(T_amb_hourly) - 6.0), held constant over the 24 h of day d"
+  source: "PCM-Selection-ML-model/era5-assam/10_physics_validation.py:361-363 (load_era5_hourly_forcing)"
+  input: "hourly 2 m temperature (t2m - 273.15) at the medoid's ERA5 cell, IST-indexed"
+  reference_only_annual_C:          # O1 regime means of max(5, Ta_mean - 6); NOT used as forcing
+    regime_mean: {C0: 19.96, C1: 18.61, C2: 18.69}
+    medoid:      {C0: 20.13, C1: 19.04, C2: 17.64}
+
+design_variables_free:             # explicitly NOT inherited from Tamil Nadu
+  - tank_volume_L                  # independent of the 200 L/day demand
+  - collector_area_m2
+  - pcm_mass_kg
+  - capsule_count
+  - capsule_geometry
+
+pcm:
+  database: objective1_frozen/pcm/pcm_database_final.csv   # 58 records
+  selection: "feasibility screening + Tm retargeting + regime-specific evaluation"
+  o1_deployable_survivors: ["savE® OM46", "n-Tricosane (C23)", "RT50",
+                            "Paraffin/Expanded graphite (85.56% paraffin)", "savE® OM49"]
+  note: "O1 survivors came from the 100 L/day / Tm 51-64 C relaxation; must be re-screened for the 200 L/day basis. OM46/OM48/OM50 are NOT preselected."
+
+weather:
+  required: "actual 10-year ERA5 (2016-2025), continuous hourly, at the 3 medoids"
+  available_locally: "ERA5 sun-event hour windows only (14 instant / 17 accum UTC hours per day)"
+  source_choice: ERA5_CONTINUOUS_HOURLY
+  request_manifest: weather/era5_hourly_request_manifest.json
+  request_script: scripts/prepare_era5_hourly_request.py   # dry-run by default; --execute only after approval
+  medoid_cells_O1_rule: {ASP_0003: [26.25, 91.5], ASP_0036: [27.5, 95.0], ASP_0080: [26.75, 90.25]}
+  gap_policy: "no interpolation; any missing hour is reported and blocks Phase 1"
+
+methodology:
+  simulator: "Tamil Nadu grey-box enthalpy model"
+  optimisation: "DOE + surrogate + design optimisation"
+  robustness: "Monte Carlo"

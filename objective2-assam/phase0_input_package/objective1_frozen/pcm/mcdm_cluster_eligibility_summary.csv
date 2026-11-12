@@ -1,0 +1,4 @@
+cluster_id,L_required_kJ_kg,final_relax_round,final_tm_min,final_tm_max,total_pcm_pool,deployable_survivor_count,confirmed_feasible_count,conditionally_feasible_count,infeasible_count,mcdm_ranking_status,reason_for_no_ranking
+0,125.74,2,51.0,64.0,58,5,2,41,15,PERFORMED,None
+1,131.4,2,51.0,64.0,58,5,2,40,16,PERFORMED,None
+2,131.07,2,51.0,64.0,58,5,2,40,16,PERFORMED,None

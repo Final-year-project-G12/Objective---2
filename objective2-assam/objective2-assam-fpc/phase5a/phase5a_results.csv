@@ -1,0 +1,86 @@
+test_name,status,output,timestamp
+Test 1 - Zero energy transfer,PASS,"TEST: Test 1 - Zero energy transfer
+T_new_C: 30.0
+Q_store_W: 0.0
+PASS: No energy transfer",2026-11-11T23:12:55.589094+05:30
+Test 2 - Heat loss only,PASS,"TEST: Test 2 - Heat loss only
+Simulated temperature: 59.983209351234066
+Analytical temperature: 59.98320935148067
+Absolute error (K): 2.4660096187290037e-10
+PASS: Heat-loss verification",2026-11-11T23:12:55.589094+05:30
+Test 3 - Draw mixing only,PASS,"TEST: Test 3 - Draw mixing only
+Simulated temperature: 59.20792079207921
+Analytical temperature: 59.20794693227021
+Absolute error (K): 2.614019100377618e-05
+PASS: Draw-mixing verification",2026-11-11T23:12:55.589094+05:30
+Test 4 - Collector heating only,PASS,"TEST: Test 4 - Collector heating only
+T_mean_C: 30.079499606083033
+T_new_C: 30.158999212166066
+Q_u_W: 1109.2845035452528
+PASS: Collector-heating verification",2026-11-11T23:12:55.589094+05:30
+Test 5 - Pump cutoff,PASS,"TEST: Test 5 - Pump cutoff
+Irradiance: 10 W/m2
+Pump: False
+PASS: Pump cutoff verification",2026-11-11T23:12:55.589094+05:30
+Test 6 - High-temperature limit,PASS,"TEST: Test 6 - High-temperature limit
+T_new_C: 75.0
+Pump fraction: 0.5759176710142535
+Curtailed heat (W): 428.1111111111111
+PASS: High-temperature controller",2026-11-11T23:12:55.589094+05:30
+Test 7 - Negative net gain,PASS,"TEST: Test 7 - Negative net gain
+T_new_C: 60.0
+Pump: False
+PASS: Negative-net-gain protection",2026-11-11T23:12:55.589094+05:30
+Test 8 - Equal-duration timestep convergence,PASS,"TEST: Test 8 - Equal-duration timestep convergence
+Equal-duration simulation: 3600 seconds
+dt=300s | Final temperature=31.89451990 C | Collector energy=1.10145282 kWh
+dt=150s | Final temperature=31.89451970 C | Collector energy=1.10145270 kWh
+dt=60s | Final temperature=31.89451965 C | Collector energy=1.10145267 kWh
+Temperature difference: dt=300s vs 60s: 0.00000025 K
+Temperature difference: dt=150s vs 60s: 0.00000005 K
+INFO: Equal-duration timestep comparison completed.",2026-11-11T23:12:55.589094+05:30
+Test 9 - C0 integration,PASS,"TEST: Test 9 - C0 integration
+Regime: C0
+Medoid: ASP_0003
+Records: 8640
+Spin-up passes: 2
+Spin-up converged: True
+Solar fraction: 0.37613476386289635
+Event delivery success: 0.0
+Mass delivery success: 0.0
+Collector energy (kWh): 126.5067702561959
+Load energy (kWh): 106.46157516183601
+Heat loss (kWh): 20.8952289049538
+Relative energy residual: 5.0834463026535994e-14
+Maximum step residual (W): 7.02584657119587e-11
+PASS: Numerical integration and energy closure",2026-11-11T23:12:55.589094+05:30
+Test 10 - C1 integration,PASS,"TEST: Test 10 - C1 integration
+Regime: C1
+Medoid: ASP_0036
+Records: 8640
+Spin-up passes: 2
+Spin-up converged: True
+Solar fraction: 0.424499242108037
+Event delivery success: 0.0
+Mass delivery success: 0.0
+Collector energy (kWh): 139.66792152252134
+Load energy (kWh): 115.5808511112697
+Heat loss (kWh): 23.883521381607395
+Relative energy residual: 4.8340171393208507e-14
+Maximum step residual (W): 6.306777322606649e-11
+PASS: Numerical integration and energy closure",2026-11-11T23:12:55.589094+05:30
+Test 11 - C2 integration,PASS,"TEST: Test 11 - C2 integration
+Regime: C2
+Medoid: ASP_0080
+Records: 8640
+Spin-up passes: 2
+Spin-up converged: True
+Solar fraction: 0.3711019913657394
+Event delivery success: 0.0
+Mass delivery success: 0.0
+Collector energy (kWh): 121.51652224217422
+Load energy (kWh): 102.30765479171139
+Heat loss (kWh): 19.565750090588686
+Relative energy residual: 5.6678751837858705e-14
+Maximum step residual (W): 6.09787775829318e-11
+PASS: Numerical integration and energy closure",2026-11-11T23:12:55.589094+05:30
