@@ -1,0 +1,53 @@
+{
+ "key": "criteria_5_10pct_of_optimal",
+ "title": "5. 10 % of the optimal PCM",
+ "rule": "N = 10 % of the optimal capsule count (14 capsules; radius, flow, arrangement kept optimal).",
+ "regime": 0,
+ "pcm": "PureTemp 58",
+ "design": {
+  "R_in": 0.04,
+  "fraction": 0.03982879197374297,
+  "flow": 0.03,
+  "arrangement": "staggered"
+ },
+ "valid": true,
+ "reason": "",
+ "N_3d": 14,
+ "drawn_capsules_2d": 3,
+ "frac_of_optimal_N": 0.1,
+ "N": 14,
+ "pcm_mass_kg": 3.3403088609048597,
+ "g_window_kWh_yr": 19.65427394222587,
+ "g_window_sd": 1.1461011853137641,
+ "g_annual_kWh_yr": 20.867978776685277,
+ "d_overheat_h_yr": 838.4071180555555,
+ "t_pcm_max_C": 62.339024184584765,
+ "t_water_max_C": 72.02403414070302,
+ "gate_pcm_le_65": true,
+ "gate_water_le_75": true,
+ "rule_A_beats_plain_beyond_band": false,
+ "in_S0_tied_with_best": false,
+ "in_S1_low_overheat": false,
+ "pct_of_optimal_gain": 15.205320653387378,
+ "delta_vs_optimal": {
+  "N": -126,
+  "pcm_mass_kg": -30.062779748143743,
+  "g_window": -109.60491361622508,
+  "g_annual": -114.92917260734424,
+  "d_overheat": -30.683159722222285,
+  "flow": 0.0
+ },
+ "bands": {
+  "g_window_band": 30.43158737037613,
+  "d_overheat_band": 0.0,
+  "g_best_pool": 129.7318496432258
+ },
+ "verdict": "eliminated at Rule A (gain inside the noise band = no better than a plain tank)",
+ "day": {
+  "index": 27,
+  "max_gain_C": 1.77356403637652,
+  "hour_of_max_gain": 6,
+  "peak_melt_fraction": 1.0,
+  "melt_fraction_at_18h": 1.0
+ }
+}
