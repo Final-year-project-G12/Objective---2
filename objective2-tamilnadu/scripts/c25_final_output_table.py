@@ -64,7 +64,7 @@ The PCM tank beats the plain tank on delivered energy in every test year of ever
 
 Data behind the figures: the CSV files and `manifest.json` in the parent folder (`results/m1/`, `results/m1_regime1/`, `results/m1_regime2/`). Rebuild: `python scripts/c20_m1_export.py --regime k`, then `M1_DIR=results/<folder> matlab -batch "run('matlab_m1/m1_main.m')"`.
 
-**ANSYS Fluent seven-criteria study: regime 0 only** (`ansys/criteria_0_optimal_reference/` … `ansys/criteria_6_50pct_of_optimal/`, summary in `ansys/criteria_common/`). Whole-tank and single-capsule discharge demos exist for all three regimes (`ansys/fluent_tank_discharge.py`, `ansys/fluent_discharge_demo.py`).
+**ANSYS Fluent seven-criteria study: all three regimes.** Regime 0: `ansys/criteria_0_optimal_reference/` … `ansys/criteria_6_50pct_of_optimal/`, summary in `ansys/criteria_common/`. Regimes 1 and 2: `ansys/regime1/`, `ansys/regime2/` (each with a README, summary CSV and comparison plot). Whole-tank and single-capsule discharge demos exist for all three regimes (`ansys/fluent_tank_discharge.py`, `ansys/fluent_discharge_demo.py`).
 """
 (ROOT / "docs" / "OBJ2_FINAL_OUTPUT.md").write_text(md, encoding="utf-8")
 print(md)

@@ -24,6 +24,7 @@ __pycache__/
 !results/logs/
 !results/logs/**
 !ansys/criteria_*/fluent_terminal.log
+!ansys/regime*/criteria_*/fluent_terminal.log
 !ansys/criteria_common/*.log
 
 # ---- superseded work, kept on disk but mostly out of git ---------------
@@ -67,6 +68,7 @@ archive/**/run.log
 !archive/superseded_obj3_contract_2026-10-27/**
 !archive/superseded_obj3_contract_2026-11-09/**
 !archive/superseded_reports_2026-11-11/**
+!archive/superseded_reports_2026-12-03/**
 # (named one by one on purpose: a date glob also matched older folders such as
 #  archive/results_STALE_shifted_weather_2026-10-29, which must stay out of git)
 

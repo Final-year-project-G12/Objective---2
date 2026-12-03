@@ -45,7 +45,7 @@ td.d{font-weight:600} .pos{color:#1a7f37}.neg{color:#c62828}
 @media(max-width:900px){main{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>Objective 2 - how the 7 designs differ (Tamil Nadu regime 0, PureTemp 58, 100 L tank)</h1>
-<p>Pick a design. Fluent: capsules start melted at 70 C in 30 C water, no sun, 60 minutes. Yearly gain comes from the node model on 2021-23.</p></header>
+<p>Pick a design. Fluent: capsules start melted at 70 C in 30 C water, no sun, 60 minutes. Yearly gain comes from the node model on 2020-21.</p></header>
 <div id="tabs"></div>
 <main>
 <div class="card"><h3 id="vt"></h3><video id="vid" controls loop muted playsinline></video>

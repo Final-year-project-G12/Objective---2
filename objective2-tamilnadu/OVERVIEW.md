@@ -136,7 +136,7 @@ the enthalpy-porosity model built in.
 | What does the CFD show, and what went wrong? | `docs/CFD_VERIFICATION.md` |
 | How do I run it? | `README.md`, `ansys/HOW_TO_RUN_ANSYS.md` |
 | How does weather enter the model? | `docs/reports/O2_Climate_Parameters_and_Simulators.docx` |
-| The full write-up | `docs/reports/O2_TamilNadu_Common_Plant_Report.docx` (current). `O2_TamilNadu_Pipeline_Report.docx` is the LEGACY plant (2.5 m², 104 capsules) |
+| The full write-up | `docs/reports/O2_TamilNadu_Common_Plant_Report.docx`. The old-plant report (2.5 m², 104 capsules) is in `archive/superseded_reports_2026-12-03/` |
 
 ```bash
 python scripts/tn_run_all.py --all --keep-going --workers 6   # the pipeline

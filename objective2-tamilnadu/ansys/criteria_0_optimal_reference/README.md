@@ -1,35 +1,35 @@
 # 0. OPTIMAL (reference)
 
-**Rule:** The optimiser's selected design (S0/S1/S2 funnel winner): the largest radius, ~30 % PCM fraction, a high-but-not-maximum flow.
+**Rule:** The Objective 2 funnel winner for regime 0 (S0/S1/S2 frozen before the select years were run).
 
 ## Parameters
 
 | parameter | this criteria | optimal |
 |---|---|---|
 | capsule inner radius | 40.0 mm | 40.0 mm |
-| capsules (real, 3-D) | 104 (100 % of optimal) | 104 |
-| PCM volume fraction | 29.6 % | 29.6 % |
-| flow | 0.0388 kg/s | 0.0388 kg/s |
+| capsules (real, 3-D) | 140 (100 % of optimal) | 140 |
+| PCM volume fraction | 39.8 % | 39.8 % |
+| flow | 0.0300 kg/s | 0.0300 kg/s |
 | arrangement | staggered | staggered |
 | PCM | PureTemp 58 (Regime 0) | PureTemp 58 |
 | **drawn in Fluent (2-D proxy)** | **34 capsules, inner R 20.0 mm** | 34, 20 mm |
 
-## Result of the optimiser's own simulator (select years 2021-23, vs plain water tank)
+## Result of the optimiser's own simulator (select years 2020-21, vs plain water tank)
 
 | metric | this criteria | optimal | difference |
 |---|---|---|---|
-| PCM mass | 24.8 kg | 24.8 kg | +0.0 |
-| **g_window** (extra evening heat) | **276.6 kWh/yr** | 276.6 | +0.0  (100 % of optimal) |
-| g_annual | 283.1 kWh/yr | 283.1 | +0.0 |
-| d_overheat (lower better) | 829 h/yr | 829 | +0 |
-| peak PCM T | 62.34 C (limit 65) | | PASS |
-| peak water T | 72.07 C (limit 75) | | PASS |
+| PCM mass | 33.4 kg | 33.4 kg | +0.0 |
+| **g_window** (extra evening heat) | **129.3 kWh/yr** | 129.3 | +0.0  (100 % of optimal) |
+| g_annual | 135.8 kWh/yr | 135.8 | +0.0 |
+| d_overheat (lower better) | 869 h/yr | 869 | +0 |
+| peak PCM T | 62.29 C (limit 65) | | PASS |
+| peak water T | 72.06 C (limit 75) | | PASS |
 
 ## How the final design is selected - and where this one stops
 
-* Rule A (gain > 28.4 kWh noise band): **pass**
-* S0 (within the band of the best g_window 297.1): **in**
-* S1 (low overheating, only for S0 members): **in**
+* Rule A (gain > 30.4 kWh noise band): **pass**
+* S0 (within the band of the best g_window 129.7): **in**
+* S1 (low overheating, only for S0 members): **out**
 * **Verdict:** OPTIMAL (this is the selected design)
 
 **Why it is not optimal:** It IS the optimum - reference for every other run.

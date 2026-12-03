@@ -17,7 +17,7 @@
  "proxy": {
   "drawn_capsules": 92,
   "r_in_2d_m": 0.005,
-  "rule": "drawn = round(N_3d*34/104); r_2d = 0.5*R_in_3d  (optimal = 34 capsules / 20 mm)"
+  "rule": "drawn = round(N_3d*34/140); r_2d = 0.5*R_in_3d  (optimal = 34 capsules / 20 mm)"
  },
  "mesh": {
   "nx": 340,

@@ -22,6 +22,7 @@ keys = arrayfun(@(c) string(c.key), crit);
 titles = arrayfun(@(c) string(c.title), crit);
 kinds = ["clear", "average", "cloudy"];
 col = lines(nC);
+lw = [4.0; 1.4 * ones(nC - 1, 1)];   % criterion 0 is drawn wide, so a curve lying exactly on it (max-all in the discharge) does not hide it
 annual = readtable(fullfile(mdir, 'annual_criteria.csv'));
 limits = char(M.limits);
 foot = sprintf('Regime %d, PCM %s, 100 L tank, %.1f m^2 collector, %d L/day, always-charge control. Simulator output (not CFD / not experiment).', ...
@@ -32,16 +33,16 @@ D = cell(nC, 1);
 for i = 1:nC, D{i} = readtable(fullfile(mdir, sprintf('discharge_%s.csv', keys(i)))); end
 fig = figure('Position', [50 50 1500 900]);
 subplot(2, 3, 1); hold on;
-for i = 1:nC, plot([0; D{i}.hour_index + 1], [30; D{i}.T_w_mean_C], '-o', 'Color', col(i, :), 'LineWidth', 1.4); end
+for i = 1:nC, plot([0; D{i}.hour_index + 1], [30; D{i}.T_w_mean_C], '-o', 'Color', col(i, :), 'LineWidth', lw(i)); end
 xlabel('time [h]'); ylabel('mean water temperature [C]'); title('Water warms from 30 C'); grid on;
 subplot(2, 3, 2); hold on;
-for i = 1:nC, plot([0; D{i}.hour_index + 1], [1; D{i}.f_melt], '-o', 'Color', col(i, :), 'LineWidth', 1.4); end
+for i = 1:nC, plot([0; D{i}.hour_index + 1], [1; D{i}.f_melt], '-o', 'Color', col(i, :), 'LineWidth', lw(i)); end
 xlabel('time [h]'); ylabel('capsule liquid fraction [-]'); title('Capsules solidify, releasing heat'); grid on; ylim([0 1.05]);
 subplot(2, 3, 3); hold on;
-for i = 1:nC, plot(D{i}.hour_index + 1, cumsum(D{i}.Q_pcm_Wh) / 1000, '-o', 'Color', col(i, :), 'LineWidth', 1.4); end
+for i = 1:nC, plot(D{i}.hour_index + 1, cumsum(D{i}.Q_pcm_Wh) / 1000, '-o', 'Color', col(i, :), 'LineWidth', lw(i)); end
 xlabel('time [h]'); ylabel('cumulative heat capsules -> water [kWh]'); title('Heat given to the water'); grid on;
 subplot(2, 3, 4); hold on;
-for i = 1:nC, plot(D{i}.hour_index + 1, D{i}.T_pcm_C, '-o', 'Color', col(i, :), 'LineWidth', 1.4); end
+for i = 1:nC, plot(D{i}.hour_index + 1, D{i}.T_pcm_C, '-o', 'Color', col(i, :), 'LineWidth', lw(i)); end
 xlabel('time [h]'); ylabel('capsule temperature [C]'); title('Capsule temperature'); grid on;
 subplot(2, 3, 5);
 fin = cellfun(@(t) t.T_w_mean_C(end), D); bar(fin); set(gca, 'XTick', 1:nC, 'XTickLabel', arrayfun(@(i) sprintf('%d', i - 1), 1:nC, 'UniformOutput', false));
@@ -71,14 +72,14 @@ for k = 1:numel(kinds)
     title(sprintf('Sun: %s day (%s), 48 h from local midnight', kind, M.days.(char(kind))));
     nexttile; plot(h, P.T_amb_C, 'r', 'LineWidth', 1.3); ylabel('ambient [C]'); xlabel('hour'); grid on; title('Ambient temperature');
     nexttile; hold on; plot(h, P.T_w_mean_C, 'k', 'LineWidth', 2.2);
-    for i = 1:nC, plot(h, T{i}.T_w_mean_C, 'Color', col(i, :), 'LineWidth', 1.1); end
+    for i = 1:nC, plot(h, T{i}.T_w_mean_C, 'Color', col(i, :), 'LineWidth', lw(i)); end
     ylabel('mean water temperature [C]'); xlabel('hour'); title('Water temperature (black = plain tank)'); grid on; yline(45, '--', '45 C delivery');
     legend(["plain"; titles], 'Location', 'eastoutside', 'FontSize', 6);
     nexttile; hold on;
-    for i = 1:nC, plot(h, T{i}.f_melt, 'Color', col(i, :), 'LineWidth', 1.1); end
+    for i = 1:nC, plot(h, T{i}.f_melt, 'Color', col(i, :), 'LineWidth', lw(i)); end
     ylabel('capsule liquid fraction'); xlabel('hour'); title('Capsules melting (day) and freezing (night)'); grid on; ylim([0 1.05]);
     nexttile; hold on; plot(h, P.T_w_max_C - P.T_w_min_C, 'k', 'LineWidth', 2.2);
-    for i = 1:nC, plot(h, T{i}.T_w_max_C - T{i}.T_w_min_C, 'Color', col(i, :)); end
+    for i = 1:nC, plot(h, T{i}.T_w_max_C - T{i}.T_w_min_C, 'Color', col(i, :), 'LineWidth', lw(i) / 2); end
     ylabel('top - bottom [C]'); xlabel('hour'); title('Stratification in the tank'); grid on;
     nexttile;
     Ein = zeros(nC + 1, 1); Eload = Ein; Eloss = Ein; Ed = Ein;
@@ -134,7 +135,7 @@ exportgraphics(fig, fullfile(fdir, 'M1_D_four_pcms.png'), 'Resolution', 150); cl
 %% 5. Animated tank cut-away: water colour = node temperature, capsule colour = liquid fraction (plain tank + seven criteria side by side)
 cmapT = [0.2 0.4 0.9; 0.3 0.75 0.8; 1 0.7 0.1; 0.9 0.1 0.1];
 nOpt = M.geometry.(char(keys(1))).n_capsule; Hd = M.geometry.(char(keys(1))).tank_height_m; Dd = M.geometry.(char(keys(1))).tank_diameter_m;
-for k = 1:numel(kinds)
+for k = 1:numel(kinds) * isempty(getenv('M1_SKIP_ANIM'))     % set M1_SKIP_ANIM=1 to redraw only the still figures
     kind = kinds(k);
     P = readtable(fullfile(mdir, sprintf('day_plain_%s.csv', kind)));
     T = cell(nC, 1); for i = 1:nC, T{i} = readtable(fullfile(mdir, sprintf('day_%s_%s.csv', keys(i), kind))); end

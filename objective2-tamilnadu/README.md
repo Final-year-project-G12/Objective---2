@@ -26,7 +26,7 @@ stacked ensemble in place of XGBoost.
 | Optimal designs | `results/tn_optimal_designs.csv` |
 | Acceptance gates | `results/tn_threshold_report.csv` — **9/9 pairs pass** |
 | Figures | `results/plots/` — **36** (`python make_all_plots.py`) |
-| Report | `docs/reports/O2_TamilNadu_Pipeline_Report.docx` (11 tables; LEGACY plant: current report is `docs/reports/O2_TamilNadu_Common_Plant_Report.docx`) |
+| Report | `docs/reports/O2_TamilNadu_Common_Plant_Report.docx` (current). The old-plant report is in `archive/superseded_reports_2026-12-03/` |
 | Why two simulators | `docs/SIMULATOR_AND_CFD.md` |
 | CFD | `ansys/` — see `ansys/HOW_TO_RUN_ANSYS.md` |
 

@@ -1,38 +1,38 @@
 # 4. YOUR WISH: only 30 capsules
 
-**Rule:** Only 30 real capsules (R_in 40 mm, optimal flow, staggered) = 8.5 % PCM fraction.
+**Rule:** Only 30 real capsules (optimal radius, optimal flow, optimal arrangement).
 
 ## Parameters
 
 | parameter | this criteria | optimal |
 |---|---|---|
 | capsule inner radius | 40.0 mm | 40.0 mm |
-| capsules (real, 3-D) | 30 (29 % of optimal) | 104 |
-| PCM volume fraction | 8.5 % | 29.6 % |
-| flow | 0.0388 kg/s | 0.0388 kg/s |
+| capsules (real, 3-D) | 30 (21 % of optimal) | 140 |
+| PCM volume fraction | 8.5 % | 39.8 % |
+| flow | 0.0300 kg/s | 0.0300 kg/s |
 | arrangement | staggered | staggered |
 | PCM | PureTemp 58 (Regime 0) | PureTemp 58 |
-| **drawn in Fluent (2-D proxy)** | **10 capsules, inner R 20.0 mm** | 34, 20 mm |
+| **drawn in Fluent (2-D proxy)** | **7 capsules, inner R 20.0 mm** | 34, 20 mm |
 
-## Result of the optimiser's own simulator (select years 2021-23, vs plain water tank)
+## Result of the optimiser's own simulator (select years 2020-21, vs plain water tank)
 
 | metric | this criteria | optimal | difference |
 |---|---|---|---|
-| PCM mass | 7.2 kg | 24.8 kg | -17.7 |
-| **g_window** (extra evening heat) | **83.6 kWh/yr** | 276.6 | -193.0  (30 % of optimal) |
-| g_annual | 85.7 kWh/yr | 283.1 | -197.4 |
-| d_overheat (lower better) | 730 h/yr | 829 | -98 |
-| peak PCM T | 62.35 C (limit 65) | | PASS |
-| peak water T | 72.05 C (limit 75) | | PASS |
+| PCM mass | 7.2 kg | 33.4 kg | -26.2 |
+| **g_window** (extra evening heat) | **39.8 kWh/yr** | 129.3 | -89.4  (31 % of optimal) |
+| g_annual | 42.3 kWh/yr | 135.8 | -93.5 |
+| d_overheat (lower better) | 792 h/yr | 869 | -77 |
+| peak PCM T | 62.32 C (limit 65) | | PASS |
+| peak water T | 72.03 C (limit 75) | | PASS |
 
 ## How the final design is selected - and where this one stops
 
-* Rule A (gain > 28.4 kWh noise band): **pass**
-* S0 (within the band of the best g_window 297.1): **OUT**
+* Rule A (gain > 30.4 kWh noise band): **pass**
+* S0 (within the band of the best g_window 129.7): **OUT**
 * S1 (low overheating, only for S0 members): **n/a**
 * **Verdict:** works and beats plain water, but eliminated at S0 (too far below the best g_window)
 
-**Why it is not optimal:** Under a third of the optimal PCM mass (7.2 kg vs 24.8 kg): the store is used up quickly in the evening, so only ~30 % of the optimal benefit is delivered.
+**Why it is not optimal:** A fraction of the optimal PCM mass: the store is used up sooner; see node_model_results.json.
 
 ## Files
 
@@ -47,7 +47,7 @@
 
 ## Fluent whole-tank discharge (this run)
 
-water 30.00 -> 31.63 C; capsules 70.00 -> 55.05 C; liquid fraction 1.00 -> 0.32; heat given to the water 2050 kJ per metre of depth.
+water 30.00 -> 31.21 C; capsules 70.00 -> 54.16 C; liquid fraction 1.00 -> 0.28; heat given to the water 1539 kJ per metre of depth.
 
 ![criteria_4_only_30_capsules_liqfrac_END.png](figures/criteria_4_only_30_capsules_liqfrac_END.png)
 ![criteria_4_only_30_capsules_liqfrac_MID.png](figures/criteria_4_only_30_capsules_liqfrac_MID.png)

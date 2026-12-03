@@ -1,38 +1,38 @@
 # 5. 10 % of the optimal PCM
 
-**Rule:** N = 10 % of 104 = 10 capsules (R_in, flow, arrangement kept optimal: 10 % of the radius or flow would fall below the design-space / pump bounds).
+**Rule:** N = 10 % of the optimal capsule count (14 capsules; radius, flow, arrangement kept optimal).
 
 ## Parameters
 
 | parameter | this criteria | optimal |
 |---|---|---|
 | capsule inner radius | 40.0 mm | 40.0 mm |
-| capsules (real, 3-D) | 10 (10 % of optimal) | 104 |
-| PCM volume fraction | 2.8 % | 29.6 % |
-| flow | 0.0388 kg/s | 0.0388 kg/s |
+| capsules (real, 3-D) | 14 (10 % of optimal) | 140 |
+| PCM volume fraction | 4.0 % | 39.8 % |
+| flow | 0.0300 kg/s | 0.0300 kg/s |
 | arrangement | staggered | staggered |
 | PCM | PureTemp 58 (Regime 0) | PureTemp 58 |
 | **drawn in Fluent (2-D proxy)** | **3 capsules, inner R 20.0 mm** | 34, 20 mm |
 
-## Result of the optimiser's own simulator (select years 2021-23, vs plain water tank)
+## Result of the optimiser's own simulator (select years 2020-21, vs plain water tank)
 
 | metric | this criteria | optimal | difference |
 |---|---|---|---|
-| PCM mass | 2.4 kg | 24.8 kg | -22.4 |
-| **g_window** (extra evening heat) | **26.9 kWh/yr** | 276.6 | -249.7  (10 % of optimal) |
-| g_annual | 27.7 kWh/yr | 283.1 | -255.4 |
-| d_overheat (lower better) | 799 h/yr | 829 | -29 |
-| peak PCM T | 62.37 C (limit 65) | | PASS |
-| peak water T | 72.05 C (limit 75) | | PASS |
+| PCM mass | 3.3 kg | 33.4 kg | -30.1 |
+| **g_window** (extra evening heat) | **19.7 kWh/yr** | 129.3 | -109.6  (15 % of optimal) |
+| g_annual | 20.9 kWh/yr | 135.8 | -114.9 |
+| d_overheat (lower better) | 838 h/yr | 869 | -31 |
+| peak PCM T | 62.34 C (limit 65) | | PASS |
+| peak water T | 72.02 C (limit 75) | | PASS |
 
 ## How the final design is selected - and where this one stops
 
-* Rule A (gain > 28.4 kWh noise band): **FAIL**
-* S0 (within the band of the best g_window 297.1): **OUT**
+* Rule A (gain > 30.4 kWh noise band): **FAIL**
+* S0 (within the band of the best g_window 129.7): **OUT**
 * S1 (low overheating, only for S0 members): **n/a**
 * **Verdict:** eliminated at Rule A (gain inside the noise band = no better than a plain tank)
 
-**Why it is not optimal:** Only 2.4 kg of PCM: the latent store is almost negligible - the ~27 kWh/yr gain is below the 28.4 kWh repeatability band, i.e. not distinguishable from a plain tank.
+**Why it is not optimal:** Very little PCM: see node_model_results.json for the gain relative to the repeatability band.
 
 ## Files
 

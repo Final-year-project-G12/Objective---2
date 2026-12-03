@@ -1,38 +1,38 @@
 # 1. MAX of every parameter
 
-**Rule:** Every knob at its upper bound: R_in 40 mm, PCM fraction 30 %, flow 0.050 kg/s, densest packing (staggered).  N follows from R and fraction (the 30 % cap at R = 40 mm gives N = 105).
+**Rule:** Every knob at its upper bound: R_in 40 mm, PCM fraction 40 %, flow 0.050 kg/s, staggered packing.
 
 ## Parameters
 
 | parameter | this criteria | optimal |
 |---|---|---|
 | capsule inner radius | 40.0 mm | 40.0 mm |
-| capsules (real, 3-D) | 105 (101 % of optimal) | 104 |
-| PCM volume fraction | 29.9 % | 29.6 % |
-| flow | 0.0500 kg/s | 0.0388 kg/s |
+| capsules (real, 3-D) | 140 (100 % of optimal) | 140 |
+| PCM volume fraction | 39.8 % | 39.8 % |
+| flow | 0.0500 kg/s | 0.0300 kg/s |
 | arrangement | staggered | staggered |
 | PCM | PureTemp 58 (Regime 0) | PureTemp 58 |
 | **drawn in Fluent (2-D proxy)** | **34 capsules, inner R 20.0 mm** | 34, 20 mm |
 
-## Result of the optimiser's own simulator (select years 2021-23, vs plain water tank)
+## Result of the optimiser's own simulator (select years 2020-21, vs plain water tank)
 
 | metric | this criteria | optimal | difference |
 |---|---|---|---|
-| PCM mass | 25.1 kg | 24.8 kg | +0.2 |
-| **g_window** (extra evening heat) | **283.3 kWh/yr** | 276.6 | +6.7  (102 % of optimal) |
-| g_annual | 290.8 kWh/yr | 283.1 | +7.8 |
-| d_overheat (lower better) | 880 h/yr | 829 | +51 |
-| peak PCM T | 62.36 C (limit 65) | | PASS |
-| peak water T | 72.08 C (limit 75) | | PASS |
+| PCM mass | 33.4 kg | 33.4 kg | +0.0 |
+| **g_window** (extra evening heat) | **133.8 kWh/yr** | 129.3 | +4.5  (104 % of optimal) |
+| g_annual | 142.7 kWh/yr | 135.8 | +6.9 |
+| d_overheat (lower better) | 909 h/yr | 869 | +40 |
+| peak PCM T | 62.35 C (limit 65) | | PASS |
+| peak water T | 72.10 C (limit 75) | | PASS |
 
 ## How the final design is selected - and where this one stops
 
-* Rule A (gain > 28.4 kWh noise band): **pass**
-* S0 (within the band of the best g_window 297.1): **in**
-* S1 (low overheating, only for S0 members): **in**
-* **Verdict:** statistically TIED with the optimum (gain difference +6.7 kWh is inside the 28.4 kWh band); loses the final tie-break: PCM mass 25.05 vs 24.81 kg, 105 vs 104 capsules
+* Rule A (gain > 30.4 kWh noise band): **pass**
+* S0 (within the band of the best g_window 129.7): **in**
+* S1 (low overheating, only for S0 members): **out**
+* **Verdict:** tied on g_window, eliminated at S1 (more overheating)
 
-**Why it is not optimal:** Radius and fraction were ALREADY at their bounds in the optimum (R 40 mm, 29.6 % of a 30 % cap), so the only real changes are +1 capsule and a higher flow (0.050 vs 0.0388). The gain is marginally higher but the difference sits INSIDE the repeatability band, so the funnel treats it as a tie and breaks it on cost: more PCM mass, more capsules, more overheating.
+**Why it is not optimal:** See node_model_results.json: compare its gain, overheat hours and PCM mass with the optimum; a difference inside the repeatability band is a tie broken by the funnel's S2 rule.
 
 ## Files
 

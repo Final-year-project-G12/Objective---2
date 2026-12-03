@@ -177,6 +177,12 @@ face zones with their geometry, so you can tell inlet from outlet by
 
 ---
 
+## Seven what-if criteria, all three regimes
+
+Regime 0: `criteria_0..6/` (summary in `criteria_common/`). Regimes 1 and 2: `regime1/`, `regime2/`, run with
+`python scripts/c26_fluent_regimes.py 1 2` from the Objective 2 root (resumable). If a case fails to launch right after
+another one, check for a leftover Fluent process: the Student licence allows one session.
+
 ## 6. What each file is for
 
 | file | purpose |

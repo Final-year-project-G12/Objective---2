@@ -13,10 +13,12 @@ from plotly.subplots import make_subplots
 ROOT = Path(__file__).resolve().parents[2]
 ANS = ROOT / "ansys"
 res = ROOT / "results"
-sel = json.loads((res / "g10_selection_r0.json").read_text())
-band, band_d = sel["band"]["g_window"], sel["band"]["d_overheat"]
-pool = pd.read_csv(res / "g10_selection_candidates_r0.csv")
-doe = pd.read_csv(res / "g8_s2_r0_p3.csv")
+win = pd.read_csv(res / "c16_funnel_winners.csv")
+w0 = win[win.regime == 0].iloc[0]
+band = float(w0.band_kWh)                                    # core repeatability band of the winning pair (c15)
+pool = pd.read_csv(res / "c16_select_eval_all.csv")
+pool = pool[pool.regime == 0]
+doe = pd.read_csv(res / "c9_l5_doe_r0_p3.csv")
 doe = doe[(doe.valid == True) & (doe.feasible == True)]                          # noqa: E712
 S = []
 for f in sorted(ANS.glob("criteria_[0-9]_*")):
@@ -36,45 +38,41 @@ def hov(c, n):
             f"({n['pct_of_optimal_gain']:.0f} % of optimal)<br>{n['verdict']}")
 
 
-g_best = pool.g_window.max()
-s0 = pool[pool.g_window >= g_best - band]
-d_floor = s0.d_overheat.min()
-s1 = s0[s0.d_overheat <= d_floor + band_d]
+leader = float(w0.leader_gain)
+tied = pool[(pool.S1 == True) & (pool.g_window_mean >= leader - band)]           # noqa: E712
 figs = []
 
-# 1 -- the search space: every simulated design, with the 7 criteria on top
+# 1 -- the search space: designs simulated, with the 7 criteria on top
 f1 = go.Figure()
 f1.add_trace(go.Scatter(
-    x=doe.pcm_mass_kg, y=doe.g_window, mode="markers", name="128 Sobol DOE designs (explore years)",
-    marker=dict(size=6, color=doe.flow, colorscale="Viridis", colorbar=dict(title="flow kg/s"), opacity=.7),
-    text=[f"R {r*1000:.0f} mm, N {nn}, flow {fl:.3f}, {a}" for r, nn, fl, a in zip(doe.R_in_m, doe.N, doe.flow, doe.arrangement)],
-    hovertemplate="%{text}<br>PCM %{x:.1f} kg<br>g_window %{y:.0f}<extra>DOE</extra>"))
+    x=100 * doe.fraction, y=doe.g_window_mean, mode="markers", name=f"{len(doe)} Sobol DOE designs (explore years)",
+    marker=dict(size=6, color=doe.R_in_m * 1000, colorscale="Viridis", colorbar=dict(title="R_in mm"), opacity=.7),
+    text=[f"R {r*1000:.0f} mm, N {nn:.0f}, {a}" for r, nn, a in zip(doe.R_in_m, doe.N, doe.arrangement)],
+    hovertemplate="%{text}<br>PCM share %{x:.1f} %<br>gain %{y:.0f}<extra>DOE</extra>"))
 f1.add_trace(go.Scatter(
-    x=pool.pcm_mass_kg, y=pool.g_window, mode="markers", name="90 optimiser candidates (select years)",
+    x=100 * pool.fraction, y=pool.g_window_mean, mode="markers", name=f"{len(pool)} funnel candidates (select years)",
     marker=dict(size=8, symbol="diamond-open", color="black"),
-    text=[f"{p}: R {r*1000:.0f} mm, N {nn}, flow {fl:.3f}" for p, r, nn, fl in zip(pool.pcm, pool.R_in_m, pool.N, pool.flow)],
-    hovertemplate="%{text}<br>g_window %{y:.0f}<extra>candidate</extra>"))
+    text=[f"{m}: R {r*1000:.0f} mm, N {nn:.0f}, {a}" for m, r, nn, a in zip(pool.pcm, pool.R_in_m, pool.N, pool.arrangement)],
+    hovertemplate="%{text}<br>gain %{y:.0f}<extra>candidate</extra>"))
 for (f, c, n), col in zip(S, COL):
     f1.add_trace(go.Scatter(
-        x=[n["pcm_mass_kg"]], y=[n["g_window_kWh_yr"]], mode="markers+text", text=[c["title"].split(".")[0]],
+        x=[c["fraction_pct"]], y=[n["g_window_kWh_yr"]], mode="markers+text", text=[c["title"].split(".")[0]],
         textposition="top center", name=c["title"],
         marker=dict(size=18, symbol="star", color=col, line=dict(width=1.5, color="black")),
         hovertext=hov(c, n), hoverinfo="text"))
-f1.add_hline(y=band, line_dash="dash", line_color="red", annotation_text=f"Rule A: noise band {band:.1f} kWh")
-f1.add_hline(y=g_best - band, line_dash="dash", line_color="orange", annotation_text=f"S0 threshold {g_best-band:.0f}")
-f1.update_layout(title="1. Where each criteria sits in the design space (more PCM = more gain, until the 30 % cap)",
-                 xaxis_title="PCM mass [kg]", yaxis_title="g_window: extra 18:00-09:00 heat vs plain tank [kWh/yr]", height=600)
+f1.add_hline(y=band, line_dash="dash", line_color="red", annotation_text=f"noise band {band:.1f} kWh")
+f1.add_hline(y=leader - band, line_dash="dash", line_color="orange", annotation_text=f"tied with the leader above {leader-band:.0f}")
+f1.update_layout(title="1. Where each criteria sits in the design space (more PCM = more gain, up to the 40 % cap)",
+                 xaxis_title="PCM share of tank [%]", yaxis_title="extra delivered heat vs plain tank [kWh/yr]", height=600)
 figs.append(f1)
 
-# 2 -- selection funnel
-steps = [("simulated candidates", len(pool)), ("feasible (PCM<=65, water<=75)", int(pool.feasible_select.sum())),
-         (f"Rule A: gain > {band:.1f}", int((pool.g_window > band).sum())), (f"S0: within {band:.1f} of best", len(s0)),
-         (f"S1: overheating within {band_d:.0f} h", len(s1)), ("S2: serve-time band", sel["n_S2"]),
-         ("final pick (lowest mass, fewest N)", 1)]
-f2 = go.Figure(go.Funnel(y=[s[0] for s in steps], x=[s[1] for s in steps], textinfo="value+percent initial",
+# 2 -- selection funnel (S0 / S1 / S2 as frozen in scripts/c16_l7_funnel.py)
+steps = [("full-fidelity candidates", len(pool)), ("S0: feasible, inside safety limits", int(pool.S0.sum())),
+         (f"S1: worst-anchor gain beyond the band", int(pool.S1.sum())), ("tied within one band of the leader", len(tied)),
+         ("S2: lowest overheat, then smallest PCM", 1)]
+f2 = go.Figure(go.Funnel(y=[x[0] for x in steps], x=[x[1] for x in steps], textinfo="value+percent initial",
                          marker=dict(color="#2ca02c")))
-f2.update_layout(title=f"2. How the optimum is selected (regime 0, three PCMs) -> {sel['chosen']['pcm']}, N={sel['chosen']['N']}",
-                 height=480)
+f2.update_layout(title=f"2. How the optimum is selected (regime 0, three PCMs) -> {w0.pcm}, N={int(w0.N)}", height=480)
 figs.append(f2)
 
 # 3 -- compare parameters / objectives
@@ -127,7 +125,7 @@ if fl:
 
 html = ["<html><head><meta charset='utf-8'><title>Objective 2 criteria study</title></head>"
         "<body style='font-family:sans-serif;max-width:1250px;margin:auto'>",
-        "<h1>Objective 2 - what if the design is not the optimum?</h1><p>Regime 0, PureTemp 58, 100 L tank. "
+        "<h1>Objective 2 - what if the design is not the optimum?</h1><p>Regime 0, PureTemp 58, 100 L tank, 2.0 m2 collector, 175 L/day. "
         "Every point is a real simulator run; the optimiser's choice is the green star (criteria 0).</p>"]
 for i, fg in enumerate(figs):
     html.append(fg.to_html(full_html=False, include_plotlyjs="cdn" if i == 0 else False))

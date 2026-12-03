@@ -22,7 +22,7 @@ python scripts/c23_build_o3_environment_contract.py
 ```
 
 **Superseded, archived, do not use:**
-- `../archive/superseded_obj3_contract_2026-11-09/`: legacy plant (2.5 m², 300 L/day, 98–105 capsules, 2011–15 test).
+- The 2026-11-09 contract (legacy plant: 2.5 m², 300 L/day, 98–105 capsules, 2011–15 test) was removed from the working folder on 2026-12-03; it stays in the GitHub repository's `archive/` and in git history.
 - `../archive/superseded_obj3_contract_2026-10-27/`: older still (50 L tank, C26/C25, radial capsules).
 
 `scripts/g25_obj3_contract.py` and `src/handoff/build_obj3_contract_tamilnadu.py` are **disabled** (they rebuild the legacy contract).

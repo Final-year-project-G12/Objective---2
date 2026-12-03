@@ -7,6 +7,8 @@ import pandas as pd
 
 ANSYS = Path(__file__).resolve().parents[1]
 rows = []
+OPT = json.loads((ANSYS / "criteria_0_optimal_reference" / "criteria.json").read_text())   # the optimal column is read, never typed
+OD, ON = OPT["design"], OPT["n_3d"]
 for f in sorted(ANSYS.glob("criteria_[0-9]_*")):
     c = json.loads((f / "criteria.json").read_text())
     n = json.loads((f / "node_model_results.json").read_text()) if (f / "node_model_results.json").exists() else {}
@@ -15,16 +17,16 @@ for f in sorted(ANSYS.glob("criteria_[0-9]_*")):
          f"**Rule:** {c['rule']}", "",
          "## Parameters", "",
          "| parameter | this criteria | optimal |", "|---|---|---|",
-         f"| capsule inner radius | {d['R_in']*1000:.1f} mm | 40.0 mm |",
-         f"| capsules (real, 3-D) | {c['n_3d']} ({c['frac_of_optimal_N']*100:.0f} % of optimal) | 104 |",
-         f"| PCM volume fraction | {c['fraction_pct']:.1f} % | 29.6 % |",
-         f"| flow | {d['flow']:.4f} kg/s | 0.0388 kg/s |",
-         f"| arrangement | {d['arrangement']} | staggered |",
-         f"| PCM | {c['pcm']} (Regime {c['regime']}) | PureTemp 58 |",
-         f"| **drawn in Fluent (2-D proxy)** | **{c['proxy']['drawn_capsules']} capsules, inner R {c['proxy']['r_in_2d_m']*1000:.1f} mm** | 34, 20 mm |", ""]
+         f"| capsule inner radius | {d['R_in']*1000:.1f} mm | {OD['R_in']*1000:.1f} mm |",
+         f"| capsules (real, 3-D) | {c['n_3d']} ({c['frac_of_optimal_N']*100:.0f} % of optimal) | {ON} |",
+         f"| PCM volume fraction | {c['fraction_pct']:.1f} % | {OPT['fraction_pct']:.1f} % |",
+         f"| flow | {d['flow']:.4f} kg/s | {OD['flow']:.4f} kg/s |",
+         f"| arrangement | {d['arrangement']} | {OD['arrangement']} |",
+         f"| PCM | {c['pcm']} (Regime {c['regime']}) | {OPT['pcm']} |",
+         f"| **drawn in Fluent (2-D proxy)** | **{c['proxy']['drawn_capsules']} capsules, inner R {c['proxy']['r_in_2d_m']*1000:.1f} mm** | {OPT['proxy']['drawn_capsules']}, {OPT['proxy']['r_in_2d_m']*1000:.0f} mm |", ""]
     if n.get("valid"):
         dl = n["delta_vs_optimal"]
-        L += ["## Result of the optimiser's own simulator (select years 2021-23, vs plain water tank)", "",
+        L += ["## Result of the optimiser's own simulator (select years 2020-21, vs plain water tank)", "",
               "| metric | this criteria | optimal | difference |", "|---|---|---|---|",
               f"| PCM mass | {n['pcm_mass_kg']:.1f} kg | {n['pcm_mass_kg']-dl['pcm_mass_kg']:.1f} kg | {dl['pcm_mass_kg']:+.1f} |",
               f"| **g_window** (extra evening heat) | **{n['g_window_kWh_yr']:.1f} kWh/yr** | {n['g_window_kWh_yr']-dl['g_window']:.1f} | {dl['g_window']:+.1f}  ({n['pct_of_optimal_gain']:.0f} % of optimal) |",
@@ -59,10 +61,10 @@ for f in sorted(ANSYS.glob("criteria_[0-9]_*")):
     rows.append((c, n))
 
 M = ["# Criteria study - what happens if the design is not the optimum?", "",
-     "Regime 0, PureTemp 58, 100 L tank. Every row is a real run of the optimiser's simulator "
-     "(multi-node tank, select years 2021-23) paired with the plain-water tank; the Fluent folders show the "
+     f"Regime 0, {OPT['pcm']}, 100 L tank, 2.0 m2 collector, 175 L/day. Every row is a real run of the optimiser's simulator "
+     "(multi-node tank, select years 2020-21) paired with the plain-water tank; the Fluent folders show the "
      "same designs as a whole-tank discharge (capsules melted at 70 C, water 30 C, no sun).", "",
-     "**2-D proxy:** the planar Fluent slice draws `round(N*34/104)` capsules of inner radius `0.5*R_in` - the optimum is the "
+     "**2-D proxy:** the planar Fluent slice draws `round(N*34/" + str(ON) + ")` capsules of inner radius `0.5*R_in` - the optimum is the "
      "existing 34-capsule / 20 mm picture. Flow rate and arrangement act in the node model only (the discharge has no flow).", "",
      "| folder | R_in | N real (drawn) | PCM kg | flow | arrangement | g_window kWh/yr | % of optimal | verdict |", "|---|---|---|---|---|---|---|---|---|"]
 for c, n in rows:

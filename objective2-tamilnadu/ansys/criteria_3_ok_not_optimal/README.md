@@ -1,38 +1,38 @@
 # 3. NOT optimal, but working
 
-**Rule:** A real evaluated candidate from the optimiser's own list (results/g10_selection_candidates_r0.csv): N = 80 capsules, flow 0.0227.  Passes every hard gate and beats the plain tank clearly.
+**Rule:** a real evaluated candidate of the funnel pool (N = 132).
 
 ## Parameters
 
 | parameter | this criteria | optimal |
 |---|---|---|
 | capsule inner radius | 40.0 mm | 40.0 mm |
-| capsules (real, 3-D) | 80 (77 % of optimal) | 104 |
-| PCM volume fraction | 22.8 % | 29.6 % |
-| flow | 0.0227 kg/s | 0.0388 kg/s |
+| capsules (real, 3-D) | 132 (94 % of optimal) | 140 |
+| PCM volume fraction | 37.5 % | 39.8 % |
+| flow | 0.0300 kg/s | 0.0300 kg/s |
 | arrangement | staggered | staggered |
 | PCM | PureTemp 58 (Regime 0) | PureTemp 58 |
-| **drawn in Fluent (2-D proxy)** | **26 capsules, inner R 20.0 mm** | 34, 20 mm |
+| **drawn in Fluent (2-D proxy)** | **32 capsules, inner R 20.0 mm** | 34, 20 mm |
 
-## Result of the optimiser's own simulator (select years 2021-23, vs plain water tank)
+## Result of the optimiser's own simulator (select years 2020-21, vs plain water tank)
 
 | metric | this criteria | optimal | difference |
 |---|---|---|---|
-| PCM mass | 19.1 kg | 24.8 kg | -5.7 |
-| **g_window** (extra evening heat) | **187.5 kWh/yr** | 276.6 | -89.2  (68 % of optimal) |
-| g_annual | 190.6 kWh/yr | 283.1 | -92.4 |
-| d_overheat (lower better) | 360 h/yr | 829 | -469 |
-| peak PCM T | 62.13 C (limit 65) | | PASS |
+| PCM mass | 31.5 kg | 33.4 kg | -1.9 |
+| **g_window** (extra evening heat) | **127.3 kWh/yr** | 129.3 | -2.0  (98 % of optimal) |
+| g_annual | 133.7 kWh/yr | 135.8 | -2.1 |
+| d_overheat (lower better) | 943 h/yr | 869 | +74 |
+| peak PCM T | 62.30 C (limit 65) | | PASS |
 | peak water T | 72.05 C (limit 75) | | PASS |
 
 ## How the final design is selected - and where this one stops
 
-* Rule A (gain > 28.4 kWh noise band): **pass**
-* S0 (within the band of the best g_window 297.1): **OUT**
-* S1 (low overheating, only for S0 members): **n/a**
-* **Verdict:** works and beats plain water, but eliminated at S0 (too far below the best g_window)
+* Rule A (gain > 30.4 kWh noise band): **pass**
+* S0 (within the band of the best g_window 129.7): **in**
+* S1 (low overheating, only for S0 members): **out**
+* **Verdict:** tied on g_window, eliminated at S1 (more overheating)
 
-**Why it is not optimal:** Falls outside S0 (not within the tie-band of the best g_window): ~23 % less PCM and a slower flow (0.0227 vs 0.0388), so it delivers ~32 % less extra evening heat. Trade-off: far less overheating (shield-hours) - so it is a genuinely working, cheaper design.
+**Why it is not optimal:** Passes the hard gates and beats the plain tank but delivers less than the optimum: see node_model_results.json.
 
 ## Files
 
@@ -47,7 +47,7 @@
 
 ## Fluent whole-tank discharge (this run)
 
-water 30.00 -> 34.10 C; capsules 70.00 -> 56.17 C; liquid fraction 1.00 -> 0.38; heat given to the water 4785 kJ per metre of depth.
+water 30.00 -> 35.14 C; capsules 70.00 -> 56.08 C; liquid fraction 1.00 -> 0.37; heat given to the water 5824 kJ per metre of depth.
 
 ![criteria_3_ok_not_optimal_liqfrac_END.png](figures/criteria_3_ok_not_optimal_liqfrac_END.png)
 ![criteria_3_ok_not_optimal_liqfrac_MID.png](figures/criteria_3_ok_not_optimal_liqfrac_MID.png)

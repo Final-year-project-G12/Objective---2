@@ -93,7 +93,7 @@ def main():
     a_pcm = info["cell_zones"].get("pcm", 0) * cell_area
     print(f"\n=== WHOLE-TANK DISCHARGE - {CRIT['title']} ===", flush=True)
     print(f"  3-D design : R_in {CRIT['design']['R_in']*1000:.1f} mm, {CRIT['n_3d']} capsules "
-          f"({CRIT['frac_of_optimal_N']*100:.0f} % of optimal 104), fraction {CRIT['fraction_pct']:.1f} %, "
+          f"({CRIT['frac_of_optimal_N']*100:.0f} % of the optimal count), fraction {CRIT['fraction_pct']:.1f} %, "
           f"flow {CRIT['design']['flow']:.4f} kg/s, {CRIT['design']['arrangement']}", flush=True)
     print(f"  drawn here : {info['n_capsules_drawn']} capsules, inner R {CRIT['proxy']['r_in_2d_m']*1000:.1f} mm "
           f"(2-D proxy), mesh {info['n_cells']} cells; PCM area {a_pcm*1e4:.1f} cm2, water area {a_water*1e4:.0f} cm2", flush=True)

@@ -187,7 +187,7 @@ def main():
         P("Figures and animations: " + (", ".join(f"`results/{folder}/figures/{f.name}`" for f in figs) if figs else "_not built_") + "\n")
     P("M1 shows Objective 2 kernel output in MATLAB (water temperature by node, capsule liquid fraction, heat to the water, seven criteria side by side). It is a visualisation, not an independent MATLAB simulation, not CFD and not experiment. "
       "Each regime has its own seven designs, built by the same rules as the Fluent criteria (`scripts/c20_m1_export.py`, which asserts that its rules reproduce `ansys/criteria_common/scenarios.py` for regime 0); "
-      "for regimes 1 and 2 criterion 3 is the real funnel finalist of that regime's winning pair closest to 70 % of the optimal gain. The Fluent seven-criteria study itself covers regime 0 only.\n")
+      "for regimes 1 and 2 criterion 3 is the real funnel finalist of that regime's winning pair closest to 70 % of the optimal gain. The Fluent seven-criteria study covers all three regimes: regime 0 in `ansys/criteria_0..6`, regimes 1 and 2 in `ansys/regime1/` and `ansys/regime2/` (`scripts/c26_fluent_regimes.py`).\n")
     # ---- limits
     P("## 11. Limits stated\n")
     for t in ["Simulator results only: no CFD validation, no experiment, no hardware.", "The O1 PCMs (54-58 C melting) gave about zero gain at 100 L/day; a 45 C screen found lower-melting PCMs better, not adopted by decision.",
@@ -248,6 +248,11 @@ def main():
     if cmp_.exists():
         d.add_heading("Fluent seven-criteria comparison", 2)
         d.add_picture(str(cmp_), width=Inches(6.3))
+    for k in (1, 2):
+        png = ROOT / f"ansys/regime{k}/FLUENT_comparison_all_criteria.png"
+        if png.exists():
+            d.add_heading(f"Fluent seven-criteria comparison, regime {k}", 2)
+            d.add_picture(str(png), width=Inches(6.3))
     (ROOT / "docs/reports").mkdir(exist_ok=True)
     d.save(str(ROOT / "docs/reports/O2_TamilNadu_Common_Plant_Report.docx"))
     print("docs built")

@@ -1,5 +1,9 @@
 # Objective 2 — Input Data Reference
 
+> **Updated 2026-12-03.** Current plant: 100 L tank, 2.0 m² collector, demand **175 L/day** of 45 °C water; weather roles 2016–19 explore, 2020–21 select,
+> 2006–2010 one-shot test, 2022–25 report-only. The text below was written for the legacy 300 L/day plant; the current walk-through is
+> `docs/OBJ2_DATA_FLOW_INPUT_TO_OUTPUT.md`.
+
 > For the project overview, current status, and how to run things, see
 > the root `README.md`. For full methodology/results history, see
 > `docs/RESULTS.md` and `docs/history/`. This file
@@ -83,7 +87,7 @@ Not produced anywhere in Objective 1 — Obj1 only has per-*point* weather.
 
 | File | Grain | Columns |
 |---|---|---|
-| `demand_profile_{state}.csv` | 1 row/hour (0–23) | `hour, draw_fraction, draw_volume_L, draw_mass_kg`. **300 L/day total**, dual morning/evening peak — chosen specifically to match `climate_signature_{state}.csv`'s own `L_required_kJ_per_kg` assumption (Avargani et al. 2021, 300 L/day), which the existing `10_physics_validation.py` script does **not** currently match (it only draws 150 kg/day — see the script's own docstring for the full explanation). **Use this file, not a hand-picked number, wherever Obj2 needs a draw schedule**, so every regime/PCM/geometry combination is evaluated against the same household. |
+| `demand_profile_{state}.csv` | 1 row/hour (0–23) | `hour, draw_fraction, draw_volume_L, draw_mass_kg`. **175 L/day total** (was 300 L/day on the legacy plant), dual morning/evening peak — chosen specifically to match `climate_signature_{state}.csv`'s own `L_required_kJ_per_kg` assumption (Avargani et al. 2021, 300 L/day), which the existing `10_physics_validation.py` script does **not** currently match (it only draws 150 kg/day — see the script's own docstring for the full explanation). **Use this file, not a hand-picked number, wherever Obj2 needs a draw schedule**, so every regime/PCM/geometry combination is evaluated against the same household. |
 
 This is currently **one file for the whole state, applied to every
 cluster/season identically** — a stated simplification, not measured

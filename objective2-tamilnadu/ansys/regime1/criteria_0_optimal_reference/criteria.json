@@ -1,0 +1,28 @@
+{
+ "key": "criteria_0_optimal_reference",
+ "title": "0 Optimal (reference)",
+ "regime": 1,
+ "pcm": "RT57HC",
+ "design": {
+  "R_in": 0.04,
+  "fraction": 0.3982879197374298,
+  "flow": 0.03,
+  "arrangement": "staggered"
+ },
+ "n_3d": 140,
+ "fraction_pct": 39.82879197374298,
+ "frac_of_optimal_N": 1.0,
+ "proxy": {
+  "drawn_capsules": 34,
+  "r_in_2d_m": 0.02,
+  "rule": "drawn = round(N_3d*34/140); r_2d = 0.5*R_in_3d"
+ },
+ "mesh": {
+  "nx": 260,
+  "ny": 200
+ },
+ "run": {
+  "hours": 1.0,
+  "dt_s": 60.0
+ }
+}

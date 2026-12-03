@@ -6,7 +6,7 @@ import pandas as pd
 A = Path(__file__).resolve().parents[1]
 L = ["# How the criteria change - ANSYS Fluent whole-tank discharge + node model", "",
      "Capsules start melted at 70 C, tank water at 30 C, no sun, sealed tank. Fluent shows the SHAPE and TIME behaviour on a 2-D slice "
-     "(drawn capsules = round(N*34/104), radius = 0.5 R_in); energy per year comes from the node model.", "",
+     f"(drawn capsules = round(N*34/{json.loads((A / 'criteria_0_optimal_reference' / 'criteria.json').read_text())['n_3d']}), radius = 0.5 R_in); energy per year comes from the node model.", "",
      "![comparison](criteria_common/FLUENT_comparison_all_criteria.png)", "",
      "![summary](criteria_common/SUMMARY_all_criteria.png)", "",
      "Interactive version: `criteria_common/CRITERIA_interactive.html`.", ""]

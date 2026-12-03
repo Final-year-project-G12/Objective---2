@@ -647,6 +647,21 @@ try {
   children.push(...pairRow("criteria_2_min_all", "criteria_2_min_all", `2 · Minimum parameters (${t(2).n_3d} tiny capsules, ${t(2).drawn} drawn). The PCM is fully ${Number(t(2).liq_frac_end) === 0 ? "solid" : "spent"} within the hour and the water barely warms (+${f1(t(2).water_rise_K)} K).`));
 } catch (e) { children.push(P("(criteria pictures not found — run ansys/criteria_common/run_all_fluent.py)", { color: "FF0000" })); }
 
+children.push(H3("The same seven in Fluent for regimes 1 and 2"));
+for (const k of [1, 2]) {
+  const dir = path.join(ROOT, "ansys", `regime${k}`);
+  const rows = readCsv(path.join(dir, "FLUENT_summary_all_criteria.csv"));
+  children.push(table(
+    ["Design", "Capsules drawn / real", "Water rise (K)", "Liquid fraction end", "Gain (kWh/yr)", "Overheat h/yr"],
+    rows.map((c) => [c.criteria, `${c.drawn} / ${c.n_3d}`, f2(c.water_rise_K), f2(c.liq_frac_end), f1(c.gain_vs_plain_kWh_yr), f0(c.overheat_guard_h)]),
+    [3200, 1400, 1100, 1400, 1300, 1400], { tiny: true }
+  ));
+  const png = path.join(dir, "FLUENT_comparison_all_criteria.png");
+  const b = fs.readFileSync(png);
+  children.push(imgW(png, 640, b.readUInt32BE(16) / b.readUInt32BE(20)));
+  children.push(cap(`Regime ${k} (${DES[k].selected_pcm}): 1 h whole-tank discharge of the seven designs. Gain and overheat hours come from the tank model (one select year), not from Fluent.`));
+}
+
 children.push(H3("The same seven over a whole year, for all three regimes (MATLAB view of the tank-model output)"));
 const M1_REG = [[0, "m1"], [1, "m1_regime1"], [2, "m1_regime2"]];
 for (const [k, folder] of M1_REG) {
@@ -657,7 +672,7 @@ for (const [k, folder] of M1_REG) {
     children.push(cap(`Regime ${k} (${DES[k].selected_pcm}): annual gain over the plain tank (left) and overheat-guard hours (right) for the seven designs, select year 2020, centre anchor. Every PCM design spends more hours in the shield than the plain tank.`));
   } catch (e) { children.push(P(`(MATLAB figure for regime ${k} not found — run scripts/c20_m1_export.py --regime ${k}, then matlab_m1/m1_main.m)`, { color: "FF0000" })); }
 }
-children.push(P("Each regime has its own folder of MATLAB figures and animations (results/m1/, results/m1_regime1/, results/m1_regime2/): discharge test, three real weather days, annual ranking, the four Objective-1 PCMs and three animated tank cut-aways. For regime 0 the seven designs are exactly those of the ansys/criteria_* folders (both read ansys/criteria_common/scenarios.py); for regimes 1 and 2 they follow the same rules around that regime's own winner, and criterion 3 is a real funnel finalist of that regime's winning pair. The MATLAB view uses one weather year, so its gains differ from the tank-model table by a few kWh; designs 0 and 1 can swap order because their gap is far inside the repeatability band. The Fluent seven-criteria study itself covers regime 0 only.", { size: SMALL, color: MUTED }));
+children.push(P("Each regime has its own folder of MATLAB figures and animations (results/m1/, results/m1_regime1/, results/m1_regime2/): discharge test, three real weather days, annual ranking, the four Objective-1 PCMs and three animated tank cut-aways. For regime 0 the seven designs are exactly those of the ansys/criteria_* folders (both read ansys/criteria_common/scenarios.py); for regimes 1 and 2 they follow the same rules around that regime's own winner, and criterion 3 is a real funnel finalist of that regime's winning pair. The MATLAB view uses one weather year, so its gains differ from the tank-model table by a few kWh; designs 0 and 1 can swap order because their gap is far inside the repeatability band. The Fluent seven-criteria study covers all three regimes: regime 0 in ansys/criteria_0..6, regimes 1 and 2 in ansys/regime1/ and ansys/regime2/ (scripts/c26_fluent_regimes.py). Regimes 1 and 2 share the PCM (RT57HC) and the optimal geometry, so their discharge curves coincide for designs with the same geometry: the discharge test does not see the weather.", { size: SMALL, color: MUTED }));
 
 children.push(H3("How to run a design yourself"));
 children.push(CODE("cd ansys/criteria_4_only_30_capsules"));

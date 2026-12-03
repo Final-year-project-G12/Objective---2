@@ -105,7 +105,7 @@ def panel_html(item, idx):
         ("PCM", f"{c['pcm']} (Regime {c['regime']})"),
         ("Capsule inner radius R_in", f"{d['R_in']*1000:.1f} mm"),
         ("Capsule outer diameter (R_in + 0.8mm Al wall)", f"{2*(d['R_in']*1000+wall_mm):.1f} mm"),
-        ("Capsules, real 3-D design", f"{c['n_3d']} ({c['frac_of_optimal_N']*100:.0f} % of optimal 104)"),
+        ("Capsules, real 3-D design", f"{c['n_3d']} ({c['frac_of_optimal_N']*100:.0f} % of the optimal count)"),
         ("PCM volume fraction", f"{c['fraction_pct']:.1f} %"),
         ("PCM mass", f"{n.get('pcm_mass_kg', float('nan')):.1f} kg"),
         ("Flow rate", f"{d['flow']:.4f} kg/s"),
@@ -223,7 +223,7 @@ def all_together_html(items):
     return f"""
 <div class="panel" id="panel-all" style="display:none">
   <h2>All together - optimal vs every alternative, over time</h2>
-  <p>Regime 0, PureTemp 58, 100 L tank (H/D=2), 2.5 m2 flat-plate collector. Every criteria was simulated in BOTH the
+  <p>Regime 0, PureTemp 58, 100 L tank (H/D=2), 2.0 m2 flat-plate collector, 175 L/day. Every criteria was simulated in BOTH the
   optimiser's node model (the annual kWh numbers, which chose the optimum) and ANSYS Fluent (the whole-tank discharge
   curves below) - see <a href="../docs/OBJ2_DATA_FLOW_INPUT_TO_OUTPUT.md">the data-flow doc</a> for how the two connect.</p>
   {to_html(f1, full_html=False, include_plotlyjs=False)}
