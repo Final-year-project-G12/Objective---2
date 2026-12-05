@@ -1,7 +1,7 @@
 """
 scripts/c26_fluent_regimes.py
 =============================
-The seven-criteria ANSYS Fluent discharge study for regimes 1 and 2 (regime 0 lives in ansys/criteria_0..6).
+The seven-criteria ANSYS Fluent discharge study for regimes 1 and 2 (regime 0 lives in ansys/regime0/).
 Designs are read from results/m1_regime<k>/manifest.json (the same seven rules as regime 0; scripts/c20_m1_export.py),
 energy numbers from that folder's annual_criteria.csv (the optimiser's own simulator, one select year, centre anchor).
 Same 2-D proxy rule, same Fluent set-up (copy of ansys/criteria_common/templates/...). Fluent is a shape/time
@@ -27,12 +27,10 @@ HOURS, DT = 1.0, 60.0
 
 
 def build(k):
-    m = json.loads((ROOT / f"results/m1_regime{k}/manifest.json").read_text())
-    a = pd.read_csv(ROOT / f"results/m1_regime{k}/annual_criteria.csv").set_index("key")
+    m = json.loads((ROOT / f"matlab/outputs/regime{k}/manifest.json").read_text())
+    a = pd.read_csv(ROOT / f"matlab/outputs/regime{k}/annual_criteria.csv").set_index("key")
     n_opt = int(a.loc["criteria_0_optimal_reference", "N"])
     tpl = (COMMON / "templates" / "fluent_tank_discharge_criteria.py").read_text(encoding="utf-8")
-    assert tpl.count("PROJECT = HERE.parents[1]") == 1
-    tpl = tpl.replace("PROJECT = HERE.parents[1]", "PROJECT = HERE.parents[2]")     # one folder deeper than regime 0
     folders = []
     for c in m["criteria"]:
         key, n3 = c["key"], int(a.loc[c["key"], "N"])
@@ -76,7 +74,7 @@ def run(f):
 
 
 def report(k, folders):
-    a = pd.read_csv(ROOT / f"results/m1_regime{k}/annual_criteria.csv").set_index("key")
+    a = pd.read_csv(ROOT / f"matlab/outputs/regime{k}/annual_criteria.csv").set_index("key")
     base = ROOT / "ansys" / f"regime{k}"
     fig, ax = plt.subplots(1, 3, figsize=(17, 5))
     rows = []

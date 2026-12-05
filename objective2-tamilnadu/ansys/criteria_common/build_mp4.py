@@ -106,7 +106,7 @@ def grid(field, label, items):
 
 def main():
     items = []
-    for f in sorted(ANSYS.glob("criteria_[0-9]_*")):
+    for f in sorted(ANSYS.glob("regime0/criteria_[0-9]_*")):
         c = json.loads((f / "criteria.json").read_text())
         n = json.loads((f / "node_model_results.json").read_text())
         items.append((f, c, n))

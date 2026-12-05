@@ -27,7 +27,7 @@ def build(folder, field, duration_ms=450):
 
 
 def main():
-    for f in sorted(ANSYS.glob("criteria_[0-9]_*")):
+    for f in sorted(ANSYS.glob("regime0/criteria_[0-9]_*")):
         for field in ("temp", "liqfrac"):
             r = build(f, field)
             if r:

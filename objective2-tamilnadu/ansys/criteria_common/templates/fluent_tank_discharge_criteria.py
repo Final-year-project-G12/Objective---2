@@ -34,7 +34,7 @@ import pandas as pd
 import ansys.fluent.core as pyfluent
 
 HERE = Path(__file__).resolve().parent                  # this criteria folder
-PROJECT = HERE.parents[1]                               # objective2_design_optimization/
+PROJECT = HERE.parents[2]                               # objective2_design_optimization/
 PCM_DB = PROJECT / "data" / "objective1" / "pcm_database_tamilnadu.csv"
 CRIT = json.loads((HERE / "criteria.json").read_text(encoding="utf-8"))
 MESH = HERE / "mesh" / "tank_criteria.msh"

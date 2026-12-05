@@ -55,7 +55,7 @@ def short(c):
 
 def load_all():
     out = []
-    for i, f in enumerate(sorted(ANS.glob("criteria_[0-9]_*"))):
+    for i, f in enumerate(sorted(ANS.glob("regime0/criteria_[0-9]_*"))):
         c = json.loads((f / "criteria.json").read_text())
         n = json.loads((f / "node_model_results.json").read_text())
         ts_files = list(f.glob("*_discharge_timeseries.csv"))

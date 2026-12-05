@@ -23,7 +23,6 @@ __pycache__/
 !ansys/logs/**
 !results/logs/
 !results/logs/**
-!ansys/criteria_*/fluent_terminal.log
 !ansys/regime*/criteria_*/fluent_terminal.log
 !ansys/criteria_common/*.log
 
@@ -61,14 +60,7 @@ archive/**/run.log
 # superseded Word reports) are small (~22 MB in all) and are tracked in FULL, so the
 # previous results stay on GitHub, in archive/, exactly as they were. The heavy old
 # trees (old_implementation, openfoam_legacy, ...) keep the text-only rule above.
-!archive/legacy_results_300L_2p5m2_2026-11-19/**
-!archive/diagnostics_100Lday_2026-11-23/**
-!archive/l5_doe_partial_100Lday_2026-11-23/**
-!archive/o1_inputs_copy_2026-10-29/**
 !archive/superseded_obj3_contract_2026-10-27/**
-!archive/superseded_obj3_contract_2026-11-09/**
-!archive/superseded_reports_2026-11-11/**
-!archive/superseded_reports_2026-12-03/**
 # (named one by one on purpose: a date glob also matched older folders such as
 #  archive/results_STALE_shifted_weather_2026-10-29, which must stay out of git)
 

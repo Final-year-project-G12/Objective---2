@@ -7,13 +7,13 @@ time table in the terminal, saves START/MID/END pictures + a CSV, then waits for
 Add `--hours 0.5` for a quicker look (default 1 h).
 
 ```bash
-cd ansys/criteria_0_optimal_reference     && python fluent_tank_discharge_criteria.py --live
-cd ansys/criteria_1_max_all               && python fluent_tank_discharge_criteria.py --live
-cd ansys/criteria_2_min_all               && python fluent_tank_discharge_criteria.py --live
-cd ansys/criteria_3_ok_not_optimal        && python fluent_tank_discharge_criteria.py --live
-cd ansys/criteria_4_only_30_capsules      && python fluent_tank_discharge_criteria.py --live
-cd ansys/criteria_5_10pct_of_optimal      && python fluent_tank_discharge_criteria.py --live
-cd ansys/criteria_6_50pct_of_optimal      && python fluent_tank_discharge_criteria.py --live
+cd ansys/regime0/criteria_0_optimal_reference     && python fluent_tank_discharge_criteria.py --live
+cd ansys/regime0/criteria_1_max_all               && python fluent_tank_discharge_criteria.py --live
+cd ansys/regime0/criteria_2_min_all               && python fluent_tank_discharge_criteria.py --live
+cd ansys/regime0/criteria_3_ok_not_optimal        && python fluent_tank_discharge_criteria.py --live
+cd ansys/regime0/criteria_4_only_30_capsules      && python fluent_tank_discharge_criteria.py --live
+cd ansys/regime0/criteria_5_10pct_of_optimal      && python fluent_tank_discharge_criteria.py --live
+cd ansys/regime0/criteria_6_50pct_of_optimal      && python fluent_tank_discharge_criteria.py --live
 ```
 (paths relative to `objective2_design_optimization/`; use `cd ..` between cases)
 

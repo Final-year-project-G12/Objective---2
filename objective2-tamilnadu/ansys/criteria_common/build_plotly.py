@@ -21,7 +21,7 @@ pool = pool[pool.regime == 0]
 doe = pd.read_csv(res / "c9_l5_doe_r0_p3.csv")
 doe = doe[(doe.valid == True) & (doe.feasible == True)]                          # noqa: E712
 S = []
-for f in sorted(ANS.glob("criteria_[0-9]_*")):
+for f in sorted(ANS.glob("regime0/criteria_[0-9]_*")):
     c = json.loads((f / "criteria.json").read_text())
     n = json.loads((f / "node_model_results.json").read_text())
     S.append((f, c, n))

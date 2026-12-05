@@ -7,9 +7,9 @@ import pandas as pd
 
 ANSYS = Path(__file__).resolve().parents[1]
 rows = []
-OPT = json.loads((ANSYS / "criteria_0_optimal_reference" / "criteria.json").read_text())   # the optimal column is read, never typed
+OPT = json.loads((ANSYS / "regime0" / "criteria_0_optimal_reference" / "criteria.json").read_text())   # the optimal column is read, never typed
 OD, ON = OPT["design"], OPT["n_3d"]
-for f in sorted(ANSYS.glob("criteria_[0-9]_*")):
+for f in sorted(ANSYS.glob("regime0/criteria_[0-9]_*")):
     c = json.loads((f / "criteria.json").read_text())
     n = json.loads((f / "node_model_results.json").read_text()) if (f / "node_model_results.json").exists() else {}
     d = c["design"]
@@ -43,7 +43,7 @@ for f in sorted(ANSYS.glob("criteria_[0-9]_*")):
     L += ["## Files", "",
           "| file | what |", "|---|---|",
           "| `criteria.json` | design, 2-D proxy, run settings |",
-          "| `fluent_tank_discharge_criteria.py` | copy of `../fluent_tank_discharge.py` driven by this criteria (builds its own mesh, runs Fluent, prints the time table, saves pictures) |",
+          "| `fluent_tank_discharge_criteria.py` | copy of `../../fluent_tank_discharge.py` driven by this criteria (builds its own mesh, runs Fluent, prints the time table, saves pictures) |",
           "| `make_system_mesh.py` | mesh builder with an exact `n_capsules` argument |",
           "| `run_node_model.py`, `scenarios.py` | the objective-value side (gates, funnel verdict, one-day time behaviour) |",
           "| `node_model_terminal.txt`, `node_model_results.json`, `node_model_day.csv/.png` | its output |",
@@ -69,7 +69,7 @@ M = ["# Criteria study - what happens if the design is not the optimum?", "",
      "| folder | R_in | N real (drawn) | PCM kg | flow | arrangement | g_window kWh/yr | % of optimal | verdict |", "|---|---|---|---|---|---|---|---|---|"]
 for c, n in rows:
     d = c["design"]
-    M.append(f"| [{c['key']}]({c['key']}/README.md) | {d['R_in']*1000:.0f} mm | {c['n_3d']} ({c['proxy']['drawn_capsules']}) | "
+    M.append(f"| [{c['key']}](regime0/{c['key']}/README.md) | {d['R_in']*1000:.0f} mm | {c['n_3d']} ({c['proxy']['drawn_capsules']}) | "
              f"{n.get('pcm_mass_kg', float('nan')):.1f} | {d['flow']:.3f} | {d['arrangement']} | "
              f"{n.get('g_window_kWh_yr', float('nan')):.1f} | {n.get('pct_of_optimal_gain', float('nan')):.0f} % | {n.get('verdict','')} |")
 M += ["", "![summary](criteria_common/SUMMARY_all_criteria.png)", "",

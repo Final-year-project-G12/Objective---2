@@ -24,9 +24,9 @@ Node model: g_window **129.3 kWh/yr (100 % of optimal)**, overheating 869 h/yr. 
 | 45 | 35.09 | 54.29 | 56.75 | 0.425 | 5708 |
 | 60 | 35.48 | 55.04 | 56.17 | 0.379 | 6135 |
 
-![temp_START](criteria_0_optimal_reference/figures/criteria_0_optimal_reference_temp_START.png)
-![temp_END](criteria_0_optimal_reference/figures/criteria_0_optimal_reference_temp_END.png)
-![liqfrac_END](criteria_0_optimal_reference/figures/criteria_0_optimal_reference_liqfrac_END.png)
+![temp_START](regime0/criteria_0_optimal_reference/figures/criteria_0_optimal_reference_temp_START.png)
+![temp_END](regime0/criteria_0_optimal_reference/figures/criteria_0_optimal_reference_temp_END.png)
+![liqfrac_END](regime0/criteria_0_optimal_reference/figures/criteria_0_optimal_reference_liqfrac_END.png)
 
 ## 1. MAX of every parameter
 
@@ -44,9 +44,9 @@ Node model: g_window **133.8 kWh/yr (104 % of optimal)**, overheating 909 h/yr. 
 | 45 | 35.09 | 54.29 | 56.75 | 0.425 | 5708 |
 | 60 | 35.48 | 55.04 | 56.17 | 0.379 | 6135 |
 
-![temp_START](criteria_1_max_all/figures/criteria_1_max_all_temp_START.png)
-![temp_END](criteria_1_max_all/figures/criteria_1_max_all_temp_END.png)
-![liqfrac_END](criteria_1_max_all/figures/criteria_1_max_all_liqfrac_END.png)
+![temp_START](regime0/criteria_1_max_all/figures/criteria_1_max_all_temp_START.png)
+![temp_END](regime0/criteria_1_max_all/figures/criteria_1_max_all_temp_END.png)
+![liqfrac_END](regime0/criteria_1_max_all/figures/criteria_1_max_all_liqfrac_END.png)
 
 ## 2. MIN of every parameter
 
@@ -64,9 +64,9 @@ Node model: g_window **2.7 kWh/yr (2 % of optimal)**, overheating 1620 h/yr. Ver
 | 45 | 31.21 | 51.26 | 45.31 | 0.000 | 1535 |
 | 60 | 31.23 | 48.66 | 43.82 | 0.000 | 1572 |
 
-![temp_START](criteria_2_min_all/figures/criteria_2_min_all_temp_START.png)
-![temp_END](criteria_2_min_all/figures/criteria_2_min_all_temp_END.png)
-![liqfrac_END](criteria_2_min_all/figures/criteria_2_min_all_liqfrac_END.png)
+![temp_START](regime0/criteria_2_min_all/figures/criteria_2_min_all_temp_START.png)
+![temp_END](regime0/criteria_2_min_all/figures/criteria_2_min_all_temp_END.png)
+![liqfrac_END](regime0/criteria_2_min_all/figures/criteria_2_min_all_liqfrac_END.png)
 
 ## 3. NOT optimal, but working
 
@@ -84,9 +84,9 @@ Node model: g_window **127.3 kWh/yr (98 % of optimal)**, overheating 943 h/yr. V
 | 45 | 34.78 | 54.30 | 56.67 | 0.421 | 5408 |
 | 60 | 35.14 | 55.04 | 56.08 | 0.373 | 5824 |
 
-![temp_START](criteria_3_ok_not_optimal/figures/criteria_3_ok_not_optimal_temp_START.png)
-![temp_END](criteria_3_ok_not_optimal/figures/criteria_3_ok_not_optimal_temp_END.png)
-![liqfrac_END](criteria_3_ok_not_optimal/figures/criteria_3_ok_not_optimal_liqfrac_END.png)
+![temp_START](regime0/criteria_3_ok_not_optimal/figures/criteria_3_ok_not_optimal_temp_START.png)
+![temp_END](regime0/criteria_3_ok_not_optimal/figures/criteria_3_ok_not_optimal_temp_END.png)
+![liqfrac_END](regime0/criteria_3_ok_not_optimal/figures/criteria_3_ok_not_optimal_liqfrac_END.png)
 
 ## 4. YOUR WISH: only 30 capsules
 
@@ -104,9 +104,9 @@ Node model: g_window **39.8 kWh/yr (31 % of optimal)**, overheating 792 h/yr. Ve
 | 45 | 31.08 | 54.11 | 55.21 | 0.351 | 1380 |
 | 60 | 31.21 | 54.57 | 54.16 | 0.278 | 1539 |
 
-![temp_START](criteria_4_only_30_capsules/figures/criteria_4_only_30_capsules_temp_START.png)
-![temp_END](criteria_4_only_30_capsules/figures/criteria_4_only_30_capsules_temp_END.png)
-![liqfrac_END](criteria_4_only_30_capsules/figures/criteria_4_only_30_capsules_liqfrac_END.png)
+![temp_START](regime0/criteria_4_only_30_capsules/figures/criteria_4_only_30_capsules_temp_START.png)
+![temp_END](regime0/criteria_4_only_30_capsules/figures/criteria_4_only_30_capsules_temp_END.png)
+![liqfrac_END](regime0/criteria_4_only_30_capsules/figures/criteria_4_only_30_capsules_liqfrac_END.png)
 
 ## 5. 10 % of the optimal PCM
 
@@ -124,9 +124,9 @@ Node model: g_window **19.7 kWh/yr (15 % of optimal)**, overheating 838 h/yr. Ve
 | 45 | 30.48 | 49.19 | 53.95 | 0.304 | 626 |
 | 60 | 30.55 | 48.69 | 52.49 | 0.213 | 709 |
 
-![temp_START](criteria_5_10pct_of_optimal/figures/criteria_5_10pct_of_optimal_temp_START.png)
-![temp_END](criteria_5_10pct_of_optimal/figures/criteria_5_10pct_of_optimal_temp_END.png)
-![liqfrac_END](criteria_5_10pct_of_optimal/figures/criteria_5_10pct_of_optimal_liqfrac_END.png)
+![temp_START](regime0/criteria_5_10pct_of_optimal/figures/criteria_5_10pct_of_optimal_temp_START.png)
+![temp_END](regime0/criteria_5_10pct_of_optimal/figures/criteria_5_10pct_of_optimal_temp_END.png)
+![liqfrac_END](regime0/criteria_5_10pct_of_optimal/figures/criteria_5_10pct_of_optimal_liqfrac_END.png)
 
 ## 6. 50 % of the optimal PCM
 
@@ -144,9 +144,9 @@ Node model: g_window **92.9 kWh/yr (72 % of optimal)**, overheating 810 h/yr. Ve
 | 45 | 32.45 | 54.44 | 56.51 | 0.418 | 2985 |
 | 60 | 32.67 | 55.17 | 55.83 | 0.363 | 3245 |
 
-![temp_START](criteria_6_50pct_of_optimal/figures/criteria_6_50pct_of_optimal_temp_START.png)
-![temp_END](criteria_6_50pct_of_optimal/figures/criteria_6_50pct_of_optimal_temp_END.png)
-![liqfrac_END](criteria_6_50pct_of_optimal/figures/criteria_6_50pct_of_optimal_liqfrac_END.png)
+![temp_START](regime0/criteria_6_50pct_of_optimal/figures/criteria_6_50pct_of_optimal_temp_START.png)
+![temp_END](regime0/criteria_6_50pct_of_optimal/figures/criteria_6_50pct_of_optimal_temp_END.png)
+![liqfrac_END](regime0/criteria_6_50pct_of_optimal/figures/criteria_6_50pct_of_optimal_liqfrac_END.png)
 
 ## What changes between criteria (Fluent, end of run)
 

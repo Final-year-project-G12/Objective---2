@@ -4,7 +4,7 @@ scripts/c21_build_docs.py
 Builds the Objective 2 (common plant) documentation FROM THE RESULT FILES, so every number in the text is read from a CSV, never typed:
   docs/RESULTS_COMMON_PLANT.md                       results document (all levels L3-L9, Fluent, MATLAB M1, limits)
   docs/PLAN_DEVIATIONS.md                            every change from the original plan, with the reason
-  docs/reports/O2_TamilNadu_Common_Plant_Report.docx Word report of the same content with the MATLAB and Fluent figures
+  final_output/reports/O2_TamilNadu_Common_Plant_Report.docx Word report of the same content with the MATLAB and Fluent figures
   README.md                                          status block replaced with the outcome
   docs/{RESULTS,04_RESULTS,CFD_VERIFICATION,CORRECTIONS,SIMULATOR_AND_CFD}.md   a LEGACY banner is added on top (once)
 Sections whose inputs do not exist yet are marked 'not run'. Usage: python scripts/c21_build_docs.py
@@ -21,7 +21,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 R = ROOT / "results"
 # MATLAB checkpoint M1 output folders per regime (regime 0 keeps the original folder name; see scripts/c20_m1_export.py)
-M1_FOLDERS = [(0, "m1"), (1, "m1_regime1"), (2, "m1_regime2")]
+M1_FOLDERS = [(0, "regime0"), (1, "regime1"), (2, "regime2")]
 
 
 def rd(pat):
@@ -173,21 +173,21 @@ def main():
     # ---- M1
     P("## 10. MATLAB checkpoint M1 (all three regimes)\n")
     for k, folder in M1_FOLDERS:
-        man = R / folder / "manifest.json"
+        man = ROOT / "matlab/outputs" / folder / "manifest.json"
         if not man.exists():
-            P(f"### Regime {k}\n\n_not built: run `python scripts/c20_m1_export.py --regime {k}` then MATLAB with `M1_DIR=results/{folder}`_\n")
+            P(f"### Regime {k}\n\n_not built: run `python scripts/c20_m1_export.py --regime {k}` then MATLAB with `M1_DIR=matlab/outputs/{folder}`_\n")
             continue
         pcm_k = json.loads(man.read_text(encoding="utf-8"))["pcm"]
-        P(f"### Regime {k} ({pcm_k}), folder `results/{folder}/`\n")
-        ann = R / folder / "annual_criteria.csv"
+        P(f"### Regime {k} ({pcm_k}), folder `matlab/outputs/{folder}/`\n")
+        ann = ROOT / "matlab/outputs" / folder / "annual_criteria.csv"
         if ann.exists():
             a = pd.read_csv(ann)
             P(md_table(a[["title", "N", "pcm_mass_kg", "paired_gain_window_kWh", "shield_h", "shield_plain_h", "max_pcm_C", "max_water_C"]]))
-        figs = sorted((R / folder / "figures").glob("*.png")) + sorted((R / folder / "figures").glob("*.mp4")) if (R / folder / "figures").exists() else []
-        P("Figures and animations: " + (", ".join(f"`results/{folder}/figures/{f.name}`" for f in figs) if figs else "_not built_") + "\n")
+        figs = sorted((ROOT / "matlab/outputs" / folder / "figures").glob("*.png")) + sorted((ROOT / "matlab/outputs" / folder / "figures").glob("*.mp4")) if (ROOT / "matlab/outputs" / folder / "figures").exists() else []
+        P("Figures and animations: " + (", ".join(f"`matlab/outputs/{folder}/figures/{f.name}`" for f in figs) if figs else "_not built_") + "\n")
     P("M1 shows Objective 2 kernel output in MATLAB (water temperature by node, capsule liquid fraction, heat to the water, seven criteria side by side). It is a visualisation, not an independent MATLAB simulation, not CFD and not experiment. "
       "Each regime has its own seven designs, built by the same rules as the Fluent criteria (`scripts/c20_m1_export.py`, which asserts that its rules reproduce `ansys/criteria_common/scenarios.py` for regime 0); "
-      "for regimes 1 and 2 criterion 3 is the real funnel finalist of that regime's winning pair closest to 70 % of the optimal gain. The Fluent seven-criteria study covers all three regimes: regime 0 in `ansys/criteria_0..6`, regimes 1 and 2 in `ansys/regime1/` and `ansys/regime2/` (`scripts/c26_fluent_regimes.py`).\n")
+      "for regimes 1 and 2 criterion 3 is the real funnel finalist of that regime's winning pair closest to 70 % of the optimal gain. The Fluent seven-criteria study covers all three regimes: regime 0 in `ansys/regime0/criteria_0..6`, regimes 1 and 2 in `ansys/regime1/` and `ansys/regime2/` (`scripts/c26_fluent_regimes.py`).\n")
     # ---- limits
     P("## 11. Limits stated\n")
     for t in ["Simulator results only: no CFD validation, no experiment, no hardware.", "The O1 PCMs (54-58 C melting) gave about zero gain at 100 L/day; a 45 C screen found lower-melting PCMs better, not adopted by decision.",
@@ -241,7 +241,7 @@ def main():
         for i, v in enumerate(row):
             c[i].text = v
     for k, folder in M1_FOLDERS:
-        for png in sorted((R / folder / "figures").glob("*.png")) if (R / folder / "figures").exists() else []:
+        for png in sorted((ROOT / "matlab/outputs" / folder / "figures").glob("*.png")) if (ROOT / "matlab/outputs" / folder / "figures").exists() else []:
             d.add_heading(f"MATLAB M1, regime {k}: {png.stem}", 2)
             d.add_picture(str(png), width=Inches(6.3))
     cmp_ = ROOT / "ansys/criteria_common/FLUENT_comparison_all_criteria.png"
@@ -253,8 +253,8 @@ def main():
         if png.exists():
             d.add_heading(f"Fluent seven-criteria comparison, regime {k}", 2)
             d.add_picture(str(png), width=Inches(6.3))
-    (ROOT / "docs/reports").mkdir(exist_ok=True)
-    d.save(str(ROOT / "docs/reports/O2_TamilNadu_Common_Plant_Report.docx"))
+    (ROOT / "final_output/reports").mkdir(parents=True, exist_ok=True)
+    d.save(str(ROOT / "final_output/reports/O2_TamilNadu_Common_Plant_Report.docx"))
     print("docs built")
 
 

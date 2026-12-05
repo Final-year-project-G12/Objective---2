@@ -113,7 +113,7 @@ def main(only=None):
         key = sc["key"]
         if only is not None and key != only:
             continue
-        folder = ANSYS / key
+        folder = ANSYS / "regime0" / key
         folder.mkdir(parents=True, exist_ok=True)
         r = results[key]
         d = sc["design"]

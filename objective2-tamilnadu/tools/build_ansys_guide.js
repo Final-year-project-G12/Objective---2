@@ -339,13 +339,13 @@ for (const g of REGCONT) {
     children.push(contourImg(path.join(CONTOURS, g.tmp)));
     children.push(cap(`Static temperature (K) — Regime ${g.r} (${g.pcm}). Hot water ≈ 343 K (70 °C); cold capsule core at the PCM melt point; faint warm plume downstream shows advection past the capsule.`));
   } catch (e) {
-    children.push(P("(Contour image not found — run ansys/export_contours.py to regenerate)", { color: "FF0000" }));
+    children.push(P("(Contour image not found in ansys/figures/regime_contours)", { color: "FF0000" }));
   }
   children.push(cap(g.note));
   children.push(new Paragraph({ text: "" }));
 }
 
-children.push(P("How these were made: ansys/export_contours.py loads each solved .cas.h5/.dat.h5, builds a native Fluent banded contour of the field, and exports it with results.graphics.picture.save_picture — the same graphics path the live demo uses, so the image is Fluent's own render of the real mesh.", { italics: true, color: MUTED, size: SMALL }));
+children.push(P("How these were made: the contour export script (removed with the old melting study; it is in the git history) loaded each solved .cas.h5/.dat.h5, builds a native Fluent banded contour of the field, and exports it with results.graphics.picture.save_picture — the same graphics path the live demo uses, so the image is Fluent's own render of the real mesh.", { italics: true, color: MUTED, size: SMALL }));
 
 children.push(new Paragraph({ text: "" }));
 
@@ -589,7 +589,7 @@ const imgW = (file, w, ratio) => new Paragraph({
   children: [new ImageRun({ type: "png", data: fs.readFileSync(file), transformation: { width: w, height: Math.round(w / ratio) } })],
 });
 function pairRow(dir, key, capText) {
-  const f = (s) => path.join(CRITDIR, dir, "figures", `${key}_${s}_END.png`);
+  const f = (s) => path.join(CRITDIR, "regime0", dir, "figures", `${key}_${s}_END.png`);
   const cell = (file, label) => new TableCell({
     width: { size: 4900, type: WidthType.DXA },
     margins: { top: 20, bottom: 20, left: 40, right: 40 },
@@ -663,22 +663,22 @@ for (const k of [1, 2]) {
 }
 
 children.push(H3("The same seven over a whole year, for all three regimes (MATLAB view of the tank-model output)"));
-const M1_REG = [[0, "m1"], [1, "m1_regime1"], [2, "m1_regime2"]];
+const M1_REG = [[0, "regime0"], [1, "regime1"], [2, "regime2"]];
 for (const [k, folder] of M1_REG) {
   try {
-    const png = path.join(ROOT, "results", folder, "figures", "M1_C_annual_ranking.png");
+    const png = path.join(ROOT, "matlab", "outputs", folder, "figures", "M1_C_annual_ranking.png");
     const dim = (() => { const b = fs.readFileSync(png); return [b.readUInt32BE(16), b.readUInt32BE(20)]; })();   // PNG header: width, height
     children.push(imgW(png, 560, dim[0] / dim[1]));
     children.push(cap(`Regime ${k} (${DES[k].selected_pcm}): annual gain over the plain tank (left) and overheat-guard hours (right) for the seven designs, select year 2020, centre anchor. Every PCM design spends more hours in the shield than the plain tank.`));
-  } catch (e) { children.push(P(`(MATLAB figure for regime ${k} not found — run scripts/c20_m1_export.py --regime ${k}, then matlab_m1/m1_main.m)`, { color: "FF0000" })); }
+  } catch (e) { children.push(P(`(MATLAB figure for regime ${k} not found — run scripts/c20_m1_export.py --regime ${k}, then matlab/m1_main.m)`, { color: "FF0000" })); }
 }
-children.push(P("Each regime has its own folder of MATLAB figures and animations (results/m1/, results/m1_regime1/, results/m1_regime2/): discharge test, three real weather days, annual ranking, the four Objective-1 PCMs and three animated tank cut-aways. For regime 0 the seven designs are exactly those of the ansys/criteria_* folders (both read ansys/criteria_common/scenarios.py); for regimes 1 and 2 they follow the same rules around that regime's own winner, and criterion 3 is a real funnel finalist of that regime's winning pair. The MATLAB view uses one weather year, so its gains differ from the tank-model table by a few kWh; designs 0 and 1 can swap order because their gap is far inside the repeatability band. The Fluent seven-criteria study covers all three regimes: regime 0 in ansys/criteria_0..6, regimes 1 and 2 in ansys/regime1/ and ansys/regime2/ (scripts/c26_fluent_regimes.py). Regimes 1 and 2 share the PCM (RT57HC) and the optimal geometry, so their discharge curves coincide for designs with the same geometry: the discharge test does not see the weather.", { size: SMALL, color: MUTED }));
+children.push(P("Each regime has its own folder of MATLAB figures and animations (matlab/outputs/regime0, regime1, regime2): discharge test, three real weather days, annual ranking, the four Objective-1 PCMs and three animated tank cut-aways. For regime 0 the seven designs are exactly those of the ansys/regime0/criteria_* folders (both read ansys/criteria_common/scenarios.py); for regimes 1 and 2 they follow the same rules around that regime's own winner, and criterion 3 is a real funnel finalist of that regime's winning pair. The MATLAB view uses one weather year, so its gains differ from the tank-model table by a few kWh; designs 0 and 1 can swap order because their gap is far inside the repeatability band. The Fluent seven-criteria study covers all three regimes: regime 0 in ansys/regime0/criteria_0..6, regimes 1 and 2 in ansys/regime1/ and ansys/regime2/ (scripts/c26_fluent_regimes.py). Regimes 1 and 2 share the PCM (RT57HC) and the optimal geometry, so their discharge curves coincide for designs with the same geometry: the discharge test does not see the weather.", { size: SMALL, color: MUTED }));
 
 children.push(H3("How to run a design yourself"));
-children.push(CODE("cd ansys/criteria_4_only_30_capsules"));
+children.push(CODE("cd ansys/regime0/criteria_4_only_30_capsules"));
 children.push(CODE("python fluent_tank_discharge_criteria.py --hours 1 --live     # watch it in the Fluent window"));
 children.push(CODE("python fluent_tank_discharge_criteria.py --hours 1            # headless: numbers + pictures"));
-children.push(P("A headless one-hour run takes about 5–6 minutes. Close any other Fluent window first (one student licence at a time). The tank-model verdict for a design: python ansys/criteria_4_only_30_capsules/run_node_model.py (run from the project root)."));
+children.push(P("A headless one-hour run takes about 5–6 minutes. Close any other Fluent window first (one student licence at a time). The tank-model verdict for a design: python ansys/regime0/criteria_4_only_30_capsules/run_node_model.py (run from the project root)."));
 children.push(P("Honest limits. The Fluent slice is 2-D, so every design is drawn with drawn = round(N × 34/140) capsules at half the radius (the proxy rule); designs 0 and 1 give identical Fluent output because they differ only in flow and the discharge case has no flow; every kWh number comes from the tank model. This is a model-consistency check, not experimental validation.", { size: SMALL, color: MUTED }));
 
 children.push(new Paragraph({ text: "" }));
@@ -700,7 +700,7 @@ children.push(table(
     ["Fig 1 — system mesh & zones", "src/cfd/plot_system_mesh.py", "solved system case → 01_system_mesh_zones.png"],
     ["Fig 2 — temperature field", "src/cfd/plot_system_fields.py", "system_…_solved → 02_system_temperature_field.png"],
     ["Fig 3 — PCM melt comparison", "ansys/plot_v4_pcm_comparison.py", "v7_<pcm>_melt_history.csv → 03_pcm_melt_comparison.png"],
-    ["Fig 4 — per-regime contours", "ansys/export_contours.py", "v7_puretemp58 / v7_rt57hc cases → regime_contours/*.png"],
+    ["Fig 4 — per-regime contours", "export script (git history)", "v7_puretemp58 / v7_rt57hc cases → regime_contours/*.png"],
   ],
   [2300, 2600, 2900], { tiny: true }
 ));
@@ -719,7 +719,7 @@ children.push(B("Convergence gate. Annual useful energy must change < 0.05 % whe
 children.push(B("Simulator verification. Energy closure ≤ 4.3·10⁻¹¹ % (gate 0.1 %); timestep change per halving ≤ 0.047 % on delivered energy (gate 0.05 %); 10 vs 20 nodes ≤ 0.71 %; IS 12976 standing loss 2.05–4.82 °C over 16 h (limit 8 °C); 95 automated tests pass. With the latent heat set to zero the same capsules deliver 184–298 kWh/yr less than the real PCM in all 18 G1 cases, so the latent heat is doing the work."));
 children.push(B("Pre-registered rules, reported as they fell. The selection funnel and the repeatability band were fixed before the select years were run; the cheap-screen fidelity rule FAILED (0 of 9 pairs), so it was not used for selection and every finalist was re-evaluated at full fidelity. The one-shot test on 2006–2010 was run once under a hash-keyed lock: PCM beat the plain tank in all 5 years of all 3 regimes."));
 children.push(B("Water-only baseline. Each design is compared against a plain-water tank at the SAME flow, weather, demand and shield, so the reported benefit is a difference, insulated from shared modelling simplifications."));
-children.push(B("CFD cross-check, honestly logged (docs/CFD_VERIFICATION.md). A v3 bug — the whole domain initialised cold, so the PCM never melted — was caught and fixed in v4: water starts at 343 K, the capsule is patched cold at 303 K and read back to confirm, and the run aborts if the initial state is wrong. The melt ordering C25 > C26 > RT57HC > PureTemp 58 follows melt point and conductivity exactly."));
+children.push(B("CFD cross-check, honestly logged (full notes in the git history). A v3 bug — the whole domain initialised cold, so the PCM never melted — was caught and fixed in v4: water starts at 343 K, the capsule is patched cold at 303 K and read back to confirm, and the run aborts if the initial state is wrong. The melt ordering C25 > C26 > RT57HC > PureTemp 58 follows melt point and conductivity exactly."));
 
 children.push(H3("Why the tank is fixed at 100 L"));
 children.push(B("How it's fixed: configs/system_config_shared.yaml sets tank.volume_L = 100.0, and design_space.yaml lists tank_volume_L under fixed_not_optimised — so the optimiser never changes it. H/D = 2 gives D = 0.399 m, H = 0.799 m (derived in src/design/geometry.py)."));
@@ -795,7 +795,7 @@ const doc = new Document({
 });
 
 Packer.toBuffer(doc).then((buf) => {
-  const out = path.join(ROOT, "docs", "reports", "O2_ANSYS_Complete_Guide.docx");
+  const out = path.join(ROOT, "final_output", "reports", "O2_ANSYS_Complete_Guide.docx");
   fs.writeFileSync(out, buf);
   console.log("wrote " + out + "  (" + (buf.length / 1024).toFixed(0) + " KB)");
 });

@@ -1,7 +1,7 @@
 /*
  * build_simulator_note.js
  * =======================
- * One-page .docx of docs/SIMULATOR_AND_CFD.md: what we simulate with, why,
+ * One-page .docx: what we simulate with, why,
  * and why the CFD tool changed between Rajasthan and Tamil Nadu.
  *
  * Deliberately sized to ONE A4 page: 9 pt body, 8 pt tables, narrow margins,
@@ -215,7 +215,7 @@ children.push(P(
   + "energy-only, so it shows the heat path, not melting.",
   { after: 30 }));
 children.push(P(
-  "Full CFD history: docs/SIMULATOR_AND_CFD.md and docs/CFD_VERIFICATION.md.",
+  "Full CFD history: the earlier CFD notes are in the git history.",
   { italics: true, color: MUTED, size: CAPTION, after: 0 }));
 
 const doc = new Document({
@@ -228,7 +228,7 @@ const doc = new Document({
 });
 
 Packer.toBuffer(doc).then((buf) => {
-  const out = path.join(ROOT, "docs", "reports", "O2_Simulators_and_CFD_1page.docx");
+  const out = path.join(ROOT, "final_output", "reports", "O2_Simulators_and_CFD_1page.docx");
   fs.writeFileSync(out, buf);
   console.log("wrote " + out + "  (" + (buf.length / 1024).toFixed(0) + " KB)");
 });

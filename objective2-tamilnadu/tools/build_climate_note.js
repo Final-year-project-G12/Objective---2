@@ -397,7 +397,7 @@ ch.push(PR([
 ]));
 
 ch.push(P(""));
-ch.push(P("Further detail: O2_ANSYS_Complete_Guide.docx (click-by-click ANSYS steps and all figures) and the project's docs/ folder (SIMULATOR_AND_CFD.md, CFD_VERIFICATION.md, RESULTS.md).",
+ch.push(P("Further detail: O2_ANSYS_Complete_Guide.docx (click-by-click ANSYS steps and all figures) and the project's docs/ folder (RESULTS_COMMON_PLANT.md, OBJ2_DATA_FLOW_INPUT_TO_OUTPUT.md).",
   { italics: true, color: MUTED, size: CAP, after: 0 }));
 
 const doc = new Document({
@@ -410,7 +410,7 @@ const doc = new Document({
 });
 
 Packer.toBuffer(doc).then((buf) => {
-  const out = path.join(ROOT, "docs", "reports", "O2_Climate_Parameters_and_Simulators.docx");
+  const out = path.join(ROOT, "final_output", "reports", "O2_Climate_Parameters_and_Simulators.docx");
   fs.writeFileSync(out, buf);
   console.log("wrote " + out + "  (" + (buf.length / 1024).toFixed(0) + " KB)");
 });

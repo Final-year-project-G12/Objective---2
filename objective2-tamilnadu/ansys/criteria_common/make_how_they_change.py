@@ -6,12 +6,12 @@ import pandas as pd
 A = Path(__file__).resolve().parents[1]
 L = ["# How the criteria change - ANSYS Fluent whole-tank discharge + node model", "",
      "Capsules start melted at 70 C, tank water at 30 C, no sun, sealed tank. Fluent shows the SHAPE and TIME behaviour on a 2-D slice "
-     f"(drawn capsules = round(N*34/{json.loads((A / 'criteria_0_optimal_reference' / 'criteria.json').read_text())['n_3d']}), radius = 0.5 R_in); energy per year comes from the node model.", "",
+     f"(drawn capsules = round(N*34/{json.loads((A / 'regime0' / 'criteria_0_optimal_reference' / 'criteria.json').read_text())['n_3d']}), radius = 0.5 R_in); energy per year comes from the node model.", "",
      "![comparison](criteria_common/FLUENT_comparison_all_criteria.png)", "",
      "![summary](criteria_common/SUMMARY_all_criteria.png)", "",
      "Interactive version: `criteria_common/CRITERIA_interactive.html`.", ""]
 rows = []
-for f in sorted(A.glob("criteria_[0-9]_*")):
+for f in sorted(A.glob("regime0/criteria_[0-9]_*")):
     c = json.loads((f / "criteria.json").read_text()); n = json.loads((f / "node_model_results.json").read_text())
     ts = list(f.glob("*_discharge_timeseries.csv"))
     L += [f"## {c['title']}", "",
@@ -31,7 +31,7 @@ for f in sorted(A.glob("criteria_[0-9]_*")):
         for k in ("temp_START", "temp_END", "liqfrac_END"):
             p = list((f / "figures").glob(f"*_{k}.png"))
             if p:
-                L.append(f"![{k}]({f.name}/figures/{p[0].name})")
+                L.append(f"![{k}](regime0/{f.name}/figures/{p[0].name})")
         L.append("")
 if rows:
     base = rows[0]

@@ -1,7 +1,7 @@
 """
 scripts/c25_final_output_table.py
 =================================
-Writes docs/OBJ2_FINAL_OUTPUT.md: the plain "final design per regime" table plus where every output lives, with every number read from the
+Writes final_output/OBJ2_FINAL_OUTPUT.md: the plain "final design per regime" table plus where every output lives, with every number read from the
 sealed Objective-2 contract (results/common100L_<hash>/o3_environment_contract_tamilnadu.json). Nothing is typed by hand.
 
 Usage:  python scripts/c25_final_output_table.py
@@ -20,14 +20,14 @@ t1 = "\n".join(f"| {d['regime_id']} | **PCM tank** | {d['selected_pcm']} | {d['c
 t2 = "\n".join(f"| {d['regime_id']} | {d['selected_pcm']} | {d['one_shot_test_2006_2010']['gain_mean_kWh']:.0f} kWh/yr | "
                f"{d['one_shot_test_2006_2010']['years_pcm_better']} | +{d['one_shot_test_2006_2010']['overheat_extra_hours_per_year']:.0f} h/yr |" for d in D)
 
-M1 = [(0, "m1"), (1, "m1_regime1"), (2, "m1_regime2")]
+M1 = [(0, "regime0"), (1, "regime1"), (2, "regime2")]
 
 
 def m1_row(k, folder):
-    fig = ROOT / "results" / folder / "figures"
+    fig = ROOT / "matlab" / "outputs" / folder / "figures"
     n_png, n_mp4 = len(list(fig.glob("*.png"))) if fig.exists() else 0, len(list(fig.glob("*.mp4"))) if fig.exists() else 0
     state = f"{n_png} figures + {n_mp4} animations" if (n_png or n_mp4) else "not built"
-    return f"| {k} | {D[k]['selected_pcm']} | `results/{folder}/figures/` | {state} |"
+    return f"| {k} | {D[k]['selected_pcm']} | `matlab/outputs/{folder}/figures/` | {state} |"
 
 
 t3 = "\n".join(m1_row(k, f) for k, f in M1)
@@ -62,9 +62,9 @@ The PCM tank beats the plain tank on delivered energy in every test year of ever
 |---|---|---|---|
 {t3}
 
-Data behind the figures: the CSV files and `manifest.json` in the parent folder (`results/m1/`, `results/m1_regime1/`, `results/m1_regime2/`). Rebuild: `python scripts/c20_m1_export.py --regime k`, then `M1_DIR=results/<folder> matlab -batch "run('matlab_m1/m1_main.m')"`.
+Data behind the figures: the CSV files and `manifest.json` in the parent folder (`matlab/outputs/regime0/`, `regime1/`, `regime2/`). Rebuild: `python scripts/c20_m1_export.py --regime k`, then `M1_DIR=matlab/outputs/regime<k> matlab -batch "run('matlab/m1_main.m')"`.
 
-**ANSYS Fluent seven-criteria study: all three regimes.** Regime 0: `ansys/criteria_0_optimal_reference/` … `ansys/criteria_6_50pct_of_optimal/`, summary in `ansys/criteria_common/`. Regimes 1 and 2: `ansys/regime1/`, `ansys/regime2/` (each with a README, summary CSV and comparison plot). Whole-tank and single-capsule discharge demos exist for all three regimes (`ansys/fluent_tank_discharge.py`, `ansys/fluent_discharge_demo.py`).
+**ANSYS Fluent seven-criteria study: all three regimes.** Regime 0: `ansys/regime0/criteria_0_optimal_reference/` … `criteria_6_50pct_of_optimal/`, summary in `ansys/criteria_common/`. Regimes 1 and 2: `ansys/regime1/`, `ansys/regime2/` (each with a README, summary CSV and comparison plot). Whole-tank and single-capsule discharge demos exist for all three regimes (`ansys/fluent_tank_discharge.py`, `ansys/fluent_discharge_demo.py`).
 """
-(ROOT / "docs" / "OBJ2_FINAL_OUTPUT.md").write_text(md, encoding="utf-8")
+(ROOT / "final_output" / "OBJ2_FINAL_OUTPUT.md").write_text(md, encoding="utf-8")
 print(md)

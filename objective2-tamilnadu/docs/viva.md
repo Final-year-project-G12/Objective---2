@@ -103,7 +103,7 @@ experimental validation (Objective 4), and PCMs come only from Objective 1's sho
 - **Two simulators:** the fast 10-node tank model *chooses*; ANSYS Fluent *checks* (chooses nothing).
 - **Charging vs discharge:** hot water *melts* the PCM (charge); in the evening the PCM *solidifies and heats the water* (discharge). Both are shown at single-capsule and whole-tank scale.
 - **Collector equation:** Hottel–Whillier–Bliss, cited through Eldokaishi et al. 2022 (*Applied Thermal Engineering* 204:118009).
-- **Seven what-if criteria** (`ansys/criteria_*/` for regime 0, `ansys/regime1/`, `ansys/regime2/`; all run in Fluent): the optimum, max-of-everything, min-of-everything, a real funnel finalist, only 30 capsules, 10 % and 50 % of the optimum.
+- **Seven what-if criteria** (`ansys/regime0/criteria_*/` for regime 0, `ansys/regime1/`, `ansys/regime2/`; all run in Fluent): the optimum, max-of-everything, min-of-everything, a real funnel finalist, only 30 capsules, 10 % and 50 % of the optimum.
   Each is explained by the funnel: e.g. 30 capsules still beats the plain tank but is eliminated at S0 for being too far below the best.
 - **Year roles:** 2016–19 explore · 2020–21 select · 2006–10 one-shot test · 2022–25 report-only · 2011–15 legacy (unused).
 - **Capsule-scale CFD ordering (earlier mesh):** C25 > C26 > RT57HC > PureTemp 58 in melt fraction, following melt point and conductivity.

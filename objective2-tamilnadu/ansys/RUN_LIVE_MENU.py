@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 A = Path(__file__).resolve().parent
-dirs = sorted(p for p in A.glob("criteria_[0-9]_*"))
+dirs = sorted(p for p in A.glob("regime0/criteria_[0-9]_*"))
 args = sys.argv[1:]
 hours = []
 if "--hours" in args:

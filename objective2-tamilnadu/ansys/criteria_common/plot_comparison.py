@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 ANSYS = Path(__file__).resolve().parents[1]
 fig, ax = plt.subplots(1, 3, figsize=(17, 5))
 rows = []
-for f in sorted(ANSYS.glob("criteria_[0-9]_*")):
+for f in sorted(ANSYS.glob("regime0/criteria_[0-9]_*")):
     csvs = list(f.glob("*_discharge_timeseries.csv"))
     if not csvs:
         continue
