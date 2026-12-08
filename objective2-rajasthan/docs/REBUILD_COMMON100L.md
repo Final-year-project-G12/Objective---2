@@ -135,11 +135,13 @@ They are updated level by level (section 6, last row).
 | L9 | one-shot 2006-2010 test, report-only years, O3 contract | done 2026-11-25: `docs/RESULTS_COMMON_PLANT.md` |
 | M1 | MATLAB checkpoint | done 2026-11-26: gate PASS, 12 of 12 runs (`results/m1_matlab/m1_gate.txt`) |
 | O3 hand-off | `objective3/` folder, contract check script | done 2026-11-26: `scripts/r24_check_o3_contract.py` 25 of 25 |
+| Ported TN extras | 45 C PCM-identity screen (r25), every-category check (r26), final-output table (r27) | done 2026-12-08: `docs/RESULTS_COMMON_PLANT.md` section 9, `final_output/OBJ2_FINAL_OUTPUT.md` |
 
 ## 7. Open items
 
 - Collector parameters and area basis for 2.0 m2: still no source (F_R(tau alpha) 0.75, F_R U_L 4.5 are typical flat-plate values).
 - Objective 3 for Rajasthan (plan L10-L16) is not started; its repository still points to the legacy 50 L contract. The new contract is `results/obj3_environment_contract_rajasthan_common100L.json` (PCM designs, 175 L/day).
+- PCM identity at 45 C (r25, 2026-12-08): PCMs melting near 45 C (n-Docosane, RT45HC) give about 2-3.7x the O1 shortlist's gain at a fixed mid design. PCMs stay O1-only (Tamil Nadu decision 2026-11-20); this needs a decision on whether O1 is re-ranked at 45 C.
 - The 40 mm radius end and the 40 % fraction cap bind in the Pareto fronts (`g9_boundary_check.csv`); a wider box is untested.
 - Results are in `docs/RESULTS_COMMON_PLANT.md`. Docs 01-07, PROGRESS and the root README describe the legacy v3 50 L pipeline and carry a banner saying so.
 

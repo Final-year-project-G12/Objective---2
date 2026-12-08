@@ -57,6 +57,16 @@ python scripts/r23_publish_o3_contract.py
 python scripts/r24_check_o3_contract.py
 ```
 
+## Diagnostics and final output (ported from Tamil Nadu, never used for selection)
+
+```powershell
+python scripts/r25_pcm_identity_45C.py 0
+python scripts/r26_categories_check.py 0
+python scripts/r27_final_output_table.py
+```
+
+`r25` screens PCM identity at 45 C delivery: one fixed mid design (R_in 25 mm, 30 %, staggered) for the O1 shortlist and every database PCM with Tm 44-59.5 C, explore 2017-2018, cheap fidelity, three anchors (about 1 h per regime; run regimes 0, 1, 2 in parallel, at most 3 workers). `r26` reports PCM minus plain tank in every category (delivered energy, solar fraction, hold, serve, shield hours, water peak) at 100-300 L/day, rank-1 O1 PCM, explore 2017 (a few minutes per regime). `r27` writes `final_output/OBJ2_FINAL_OUTPUT.md` from the sealed contract.
+
 ## MATLAB checkpoint M1
 
 Needs MATLAB (R2026b with the default toolboxes is enough; it uses no Simulink here). The stage first exports the frozen designs (`scripts/m1_export.py`: per regime a water-only run, the chosen PCM design and the best design of each other O1 PCM, select year 2021, 37.5 s step) and then `matlab/m1_checkpoint.m` recomputes the numbers from the hourly records alone and draws the figures. The gate passes when the MATLAB numbers match the Python numbers, the energy balance closes and the ranking is identical: result in `results/m1_matlab/m1_gate.txt` (PASS, 12 of 12 runs, largest relative difference 1.0e-13).

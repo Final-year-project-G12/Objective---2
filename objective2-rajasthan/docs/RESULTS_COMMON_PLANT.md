@@ -96,3 +96,44 @@ One-at-a-time sensitivity of the chosen design (regime base g_window 137.9 / 57.
 - Flow-dependent collector efficiency (not in the main model) at 0.010 kg/s removes most of the gain (63.7 / -28.8 / 15.5); flow at or above 0.030 kg/s keeps it. Flow is fixed at 0.030 kg/s in this study.
 - Capsule radius +0.5 mm is infeasible in regimes 0 and 2 (the design sits on the 40 mm bound); PCM fill 95 % costs 9.1 / 6.8 / 9.0 kWh/yr.
 - Auxiliary-heater saving by the PCM tank is in `supp_aux_heater_r*.csv` (45 C and 50 C thresholds).
+
+## 9. Diagnostics ported from Tamil Nadu (2026-12-08, post-result, never used for selection)
+
+### 9.1 PCM minus plain tank in every category (`scripts/r26_categories_check.py`, `results/r26_categories_r*.csv`)
+
+Fixed design R_in 40 mm, 30 %, staggered, 0.030 kg/s, centre anchor, rank-1 O1 PCM (regime 2: n-Heptacosane, not the chosen PureTemp 58), explore 2017, dt 150 s.
+Values at 175 L/day, regimes 0 / 1 / 2:
+
+| category | PCM minus plain |
+|---|---|
+| delivered 45 C energy, window (kWh/yr) | +120.6 / +53.5 / +65.0 |
+| solar fraction | +0.09 / +0.04 / +0.05 |
+| hold time (h) | +2.3 / +1.4 / +2.4 |
+| serve time (h) | +4.0 / +3.2 / +3.5 |
+| peak water temperature (C) | -0.4 / -0.5 / -0.3 |
+| safety-shield hours (h/yr) | +732 / +475 / +868 |
+
+At 100 L/day the delivered-energy difference is -1.3 / -4.6 / -5.1 kWh/yr (no gain, as in the plant scan); it grows with demand (300 L/day: +187 / +82 / +98).
+Same reading as Tamil Nadu: at a realistic demand the PCM tank is better on delivered energy, hold, serve and peak temperature, and always worse on
+shield hours, because the capsules displace water in the fixed 100 L tank. No demand makes PCM better in every category.
+
+### 9.2 Does a 45 C service change the PCM shortlist? (`scripts/r25_pcm_identity_45C.py`, `results/r25_pcm_identity_45C_r*.csv`)
+
+One fixed mid design (R_in 25 mm, 30 %, staggered, 0.030 kg/s), explore 2017-2018, cheap fidelity, three anchors; the O1 shortlist plus every
+database PCM with Tm 44-59.5 C and known conductivity (34 / 36 / 34 PCMs per regime, all valid, no errors). Paired g_window (kWh/yr), regimes 0 / 1 / 2:
+
+| PCM | Tm C | g_window |
+|---|---|---|
+| best: n-Docosane (C22) | 44.5 | 209.5 / 210.5 / 214.3 |
+| RT45HC | 45.0 | 204.8 / 207.7 / 209.1 |
+| savE OM50 | 50.0 | 170.5 / 178.6 / 173.2 |
+| best O1 shortlist PCM | 55-61 | 101.7 (savE OM55) / 57.3 (PureTemp 60) / 75.2 (PureTemp 58) |
+
+At this design, PCMs melting near 45 C give about 2x (regimes 0, 2) to 3.7x (regime 1) the O1 shortlist's gain; their worst-anchor gain is also higher,
+and the overheat cost is similar (+1250-1450 vs +1060-1500 h/yr). One shortlisted PCM (PlusICE A58, regime 2) is infeasible here (PCM peak 65.4 C).
+Caveats: one design, two explore years, each PCM would have its own optimum; this is a screen, not a design result.
+Decision applied (the Tamil Nadu rule of 2026-11-20): PCMs come only from Objective 1's shortlist; nothing in O2 was re-selected. Unlike Tamil Nadu, whose
+check ran at the earlier 100 L/day plant and saw gains near 0 for every PCM, the Rajasthan check runs on the current 175 L/day plant, where the difference is large.
+It is a stated limitation and the strongest argument for re-running O1's PCM ranking with a 45 C service target.
+
+The plain "final design per regime" summary is `final_output/OBJ2_FINAL_OUTPUT.md` (`scripts/r27_final_output_table.py`, every number read from the contract).
