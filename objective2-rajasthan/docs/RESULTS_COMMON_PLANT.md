@@ -67,6 +67,8 @@ Objective 3 (collector ENABLE/BYPASS control) is the lever meant to cut it.
   (`results/g9_boundary_check.csv`), so a larger box could do better; this is a stated limitation.
 - The dense grid check covers rank-1 PCM only (`results/g9_grid_check.csv`: epsilon vs search 0 / 0.96 / 0 kWh, all inside the band).
 - The lumped capsule model and the grey-box tank are verified (L3) but not experimentally validated; CFD is not described as validated.
+- L3 re-run at 175 L/day on 2026-12-08 (`REBUILD_COMMON100L.md` section 3c): closure and standing loss pass; the time-step halving gate is met by the PCM designs
+  but not by the water-only tank (0.06 % at 18.75 s against 0.05 %; about 0.5 kWh/yr on g_window, inside the band; accepted as a declared deviation, `docs/PLAN_DEVIATIONS.md`); 10 to 20 nodes adds 10.6-16.4 kWh/yr to g_window.
 - Collector parameters and area basis still have no source (`REBUILD_COMMON100L.md` section 7).
 
 ## 7. Files

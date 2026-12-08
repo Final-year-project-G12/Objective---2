@@ -73,6 +73,24 @@ They are updated level by level (section 6, last row).
   lock path `results/locks/o2_test_77375efae097.lock`.
 - Tests: 94 pass, 5 skip (they need the L4 baseline).
 
+## 3c. L3 re-run at 175 L/day (2026-12-08)
+
+The L3 files saved earlier (`results/l3_*.csv`, dated 2026-11-26) matched the 100 L/day demand (plain-tank E_del45 window 702 kWh in regime 0 at 150 s; the
+current code gives 925 kWh), so `--stage verify` was re-run on 2026-12-08 (`logs/stage_verify_2026-12-08.txt`, 5.5 min). Old files kept outside the repo
+during the re-run; the per-regime files were merged into `results/l3_*.csv`, then `figures` (rb5) and `manifest` were rebuilt; `r24_check_o3_contract.py` still 25/25.
+Nothing that selects or tests a design was re-run (the test lock stands).
+
+- **Time-step halving gate (< 0.05 % per halving of E_del45 window, every case): NOT met for the water-only tank.** Plain tank 0.21 / 0.12 / 0.06 %
+  at 75 / 37.5 / 18.75 s (all three regimes); the PCM designs pass at every step (at most 0.022 %). In absolute terms the plain tank moves about
+  0.5 kWh/yr and the paired g_window about 0.5 kWh/yr per halving from 37.5 s (regime 0 V30: 112.1 / 114.1 / 115.2 / 115.7 kWh at 150 / 75 / 37.5 / 18.75 s),
+  the size of the band's own time-step term (0.47 kWh, `wp6_band.csv`) and far inside the bands (24-40 kWh). Peaks do not change any feasibility
+  decision (PCM at most 63.3 C, water at most 72.5 C). At 100 L/day the same gate passed. Strictly, plan R5 asks for a step that passes; none of the tested
+  steps does for the plain tank at 175 L/day. **Decision (user, 2026-12-08): accepted as a declared deviation** (`docs/PLAN_DEVIATIONS.md`): the production steps stay 150 s (search) and 37.5 s (confirmation, selection, test, report); the residual time-step error (about 0.5 kWh/yr on g_window) is already carried by the band's time-step term and is far inside the bands. 9.375 s was not tested.
+- **Energy closure:** residual at most 4.3e-11 % (gate 0.1 %). **IS 12976 standing loss:** 4.82 K at 20 C, 6.89-7.16 K at the coldest explore hour (limit 8 K): pass.
+- **10 vs 20 nodes (at 37.5 s):** annual useful energy +1.5 to +2.0 %; paired g_window +10.6 to +16.4 kWh/yr for the 30-40 % designs (larger than the
+  0.15-0.25 pp of the legacy plant). The band's node term, measured separately on the band designs, is 8.6-11.8 kWh/yr per regime; the L3 designs show a
+  somewhat larger shift, so the node count remains a real model uncertainty, reported, not removed.
+
 ## 4. Search protocol (declared 2026-11-24, BEFORE any L4-L7 run; identical to the Uttarakhand rebuild, `src/design/box.py`)
 
 - **Fidelities:** cheap = 150 s on the representative explore year (closest annual GHI to the 2016-2019 mean, weather only:
@@ -126,7 +144,7 @@ They are updated level by level (section 6, last row).
 | L0 | decide and freeze; archive legacy; new results namespace | done 2026-11-24 |
 | L1 | O1 alignment (Option B, manifest hashes) | done 2026-11-24: section 3b |
 | L2 | config, weather (incl. 2006-2010), year roles, locks, hashes | done 2026-11-24: section 3b; 94 tests pass, 5 skip |
-| L3 | simulator verification (geometry 2-40 %, dt halving, 10 vs 20 nodes, energy closure, IS 12976 standing loss) | done, re-run at 175 L/day 2026-11-25 |
+| L3 | simulator verification (geometry 2-40 %, dt halving, 10 vs 20 nodes, energy closure, IS 12976 standing loss) | re-run at 175 L/day on 2026-12-08 (the saved files from 2026-11-25/26 were still the 100 L/day run); findings in section 3c |
 | L4 | baselines and sensitivity; Taguchi L9 | done 2026-11-25 (175 L/day) |
 | L5 | Sobol DOE, surrogates, cheap-vs-full fidelity screen | done 2026-11-25 |
 | L6 | NSGA-II + active learning; Pareto fronts | done 2026-11-25 |
@@ -141,6 +159,7 @@ They are updated level by level (section 6, last row).
 
 - Collector parameters and area basis for 2.0 m2: still no source (F_R(tau alpha) 0.75, F_R U_L 4.5 are typical flat-plate values).
 - Objective 3 for Rajasthan (plan L10-L16) is not started; its repository still points to the legacy 50 L contract. The new contract is `results/obj3_environment_contract_rajasthan_common100L.json` (PCM designs, 175 L/day).
+- L3 time-step gate not met by the water-only tank at 175 L/day (section 3c): accepted as a declared deviation 2026-12-08 (`docs/PLAN_DEVIATIONS.md`).
 - PCM identity at 45 C (r25, 2026-12-08): PCMs melting near 45 C (n-Docosane, RT45HC) give about 2-3.7x the O1 shortlist's gain at a fixed mid design. PCMs stay O1-only (Tamil Nadu decision 2026-11-20); this needs a decision on whether O1 is re-ranked at 45 C.
 - The 40 mm radius end and the 40 % fraction cap bind in the Pareto fronts (`g9_boundary_check.csv`); a wider box is untested.
 - Results are in `docs/RESULTS_COMMON_PLANT.md`. Docs 01-07, PROGRESS and the root README describe the legacy v3 50 L pipeline and carry a banner saying so.
