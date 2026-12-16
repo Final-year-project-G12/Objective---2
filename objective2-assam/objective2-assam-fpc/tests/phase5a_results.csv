@@ -1,9 +1,0 @@
-Test No,Test Name,Status,Expected Result,Actual Result,Observations
-5,Pump-off threshold,PASS,Pump OFF at 10 W/m2, Pump OFF; Q_u=0 W; T_new=30 C,Correct cutoff boundary behavior
-1,Zero energy transfer,PASS,All energy terms zero,T_new=30 C; Q_u=0 W; Q_loss=0 W; Q_load=0 W; Q_store=0 W,No energy transfer occurred
-2,Tank heat loss,PASS,Temperature follows analytical cooling solution,T_new=59.9832093512 C; Q_loss=117.14276 W; Q_store=-117.14276 W,Error approximately 2.47e-10 K
-3,Water draw mixing,PASS,Temperature follows analytical mixing solution,T_new=59.2079207921 C; T_mean=59.6039603960 C,Error approximately 2.61e-5 K
-4,Collector heating,PASS,Collector gain matches independent HWB calculation,T_new=30.1589992122 C; Q_u=1109.28450 W; Q_store=1109.28450 W,Independent equation check passed
-6,High-temperature controller,PASS,Tank capped at 75 C with excess heat curtailed,T_new=75 C; pump fraction=0.5759; Q_avail=1009.50 W; Q_u=581.39 W; Q_curtailed=428.11 W,Energy availability error=0 W
-7,Collector negative-net-gain protection,PASS,Pump OFF when collector net gain is negative,T_new=60 C; Q_u=0 W; pump_on=False,No unwanted tank cooling
-8,Time-step convergence,PASS,Collector heat gain should converge as timestep decreases,dt300: T_new=30.15900 C Q_u=1109.28450 W; dt150: T_new=30.07953 C Q_u=1109.64214 W; dt60: T_new=30.03182 C Q_u=1109.85683 W,Collector heat variation approximately 0.052 percent

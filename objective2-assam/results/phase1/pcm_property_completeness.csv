@@ -1,0 +1,10 @@
+cluster_id,pcm,consensus_rank,source,Tm_melting,latent_heat_melting,density_solid,density_liquid,Cp_solid,Cp_liquid,TC_solid,TC_liquid,Tm_freezing,missing_fields,imputed_fields
+0,savE® OM49,1,manufacturer datasheet (MICE+RF+PMM completed),49.0,224.0,816.0,780.0,2.1,2.4,0.33,0.27,45.5,,
+0,savE® OM46,2,manufacturer datasheet (MICE+RF+PMM completed),47.0,177.0,917.0,880.0,2.5,2.7,0.2,0.1,45.0,,
+0,n-Tricosane (C23),3,manufacturer datasheet (MICE+RF+PMM completed),47.5,232.0,797.0,780.0,2.06,2.39,0.307,0.171,44.9,,density_solid;density_liquid;Cp_solid;Cp_liquid;TC_solid;TC_liquid;Tm_freezing
+1,savE® OM46,1,manufacturer datasheet (MICE+RF+PMM completed),47.0,177.0,917.0,880.0,2.5,2.7,0.2,0.1,45.0,,
+1,savE® OM49,2,manufacturer datasheet (MICE+RF+PMM completed),49.0,224.0,816.0,780.0,2.1,2.4,0.33,0.27,45.5,,
+1,n-Tricosane (C23),3,manufacturer datasheet (MICE+RF+PMM completed),47.5,232.0,797.0,780.0,2.06,2.39,0.307,0.171,44.9,,density_solid;density_liquid;Cp_solid;Cp_liquid;TC_solid;TC_liquid;Tm_freezing
+2,savE® OM46,1,manufacturer datasheet (MICE+RF+PMM completed),47.0,177.0,917.0,880.0,2.5,2.7,0.2,0.1,45.0,,
+2,savE® OM49,2,manufacturer datasheet (MICE+RF+PMM completed),49.0,224.0,816.0,780.0,2.1,2.4,0.33,0.27,45.5,,
+2,n-Tricosane (C23),3,manufacturer datasheet (MICE+RF+PMM completed),47.5,232.0,797.0,780.0,2.06,2.39,0.307,0.171,44.9,,density_solid;density_liquid;Cp_solid;Cp_liquid;TC_solid;TC_liquid;Tm_freezing

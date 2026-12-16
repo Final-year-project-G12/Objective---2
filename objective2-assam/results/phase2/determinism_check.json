@@ -1,0 +1,6 @@
+{
+  "cases_repeated": 201,
+  "byte_identical": 201,
+  "all_identical": true,
+  "seeded_sampler_reproducible_500_draws": true
+}

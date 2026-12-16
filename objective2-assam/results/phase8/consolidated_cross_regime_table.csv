@@ -1,0 +1,4 @@
+State,Regime,PCM,Capsule diameter (m),N capsules,Arrangement,"Thickness (m, d/2)",Flow (kg/s),PCM vol. %,"Gain vs plain (%, select)",Solar fraction,P(gain>0),P(SF>=0.30),P(any safety violation)
+Assam,0,savE® OM46,0.0461,292,single-layer,0.023,0.0262,29.91,2.404,0.3559,1.0,0.933,0.0
+Assam,1,savE® OM46,0.0455,303,single-layer,0.0228,0.0211,29.98,2.337,0.3595,1.0,0.925,0.0
+Assam,2,savE® OM46,0.0421,380,radial,0.0211,0.0219,29.75,2.434,0.3525,1.0,0.917,0.0

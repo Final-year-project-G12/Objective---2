@@ -1,0 +1,95 @@
+{
+  "state": "assam",
+  "regime_id": 0,
+  "regime_label": "central / lower Brahmaputra valley, warm subtropical, medoid ASP_0003 (27 pts)",
+  "medoid_point": "ASP_0003",
+  "simulator_version": "sim_v1_assam",
+  "objective1_version_tag": "o1_assam_300L_2026-11-15",
+  "pcm": {
+    "name": "savE\u00ae OM46",
+    "o1_rank": 2,
+    "Tm_C": 47.0,
+    "latent_heat_kJ_kg": 177.0,
+    "density_solid_kg_m3": 917.0,
+    "Cp_solid_kJ_kgK": 2.5,
+    "TC_W_mK": 0.35,
+    "properties_imputed": true
+  },
+  "geometry": {
+    "capsule_diameter_m": 0.046074352932817,
+    "n_capsule": 292,
+    "arrangement": "single-layer",
+    "pcm_thickness_m_derived": 0.0230371764664085,
+    "pcm_volume_fraction": 0.299081261336126
+  },
+  "flow": {
+    "nominal_kg_s": 0.0261530474565787,
+    "min_kg_s": 0.01,
+    "max_kg_s": 0.05
+  },
+  "pressure_limit_bar": 3.5,
+  "delivery_target_C": 45.0,
+  "max_safe_temperatures_C": {
+    "water": 75.0,
+    "pcm": 65.0
+  },
+  "safety_shield": {
+    "enabled": true,
+    "bypass_water_C": 72.0,
+    "bypass_pcm_C": 62.0,
+    "guard_band_note": "shield thresholds sit below the hard limits (3 K)"
+  },
+  "state_vector_skeleton": [
+    "T_water_C",
+    "T_pcm_C",
+    "f_melt",
+    "GHI_Wm2",
+    "T_amb_C",
+    "T_mains_C",
+    "hour_of_day",
+    "draw_kg_per_h",
+    "flow_kg_s"
+  ],
+  "action_space_skeleton": {
+    "charge_discharge_flow_kg_s": [
+      0.01,
+      0.05
+    ],
+    "bypass": [
+      0,
+      1
+    ],
+    "collector_loop_on_off": [
+      0,
+      1
+    ]
+  },
+  "bypass_required": true,
+  "bypass_rationale": "shield active in 100 % (water) / 100 % (PCM) of robustness draws; P(any safety violation) = 0.00",
+  "baseline_for_controller_comparison": {
+    "nominal_useful_kWh_select": 1331.7073090983774,
+    "nominal_solar_fraction_select": 0.3558828535897281,
+    "gain_vs_water_only_pct": 2.40361836471376
+  },
+  "acceptance_tests_before_controller_training": [
+    "energy residual < 0.1 % on a full-year rollout",
+    "shield never exceeded hard limits (75 C water, 65 C PCM)",
+    "simulator reproduces the frozen nominal useful energy within 0.5 %",
+    "action masks respect flow envelope"
+  ],
+  "frozen_config_hashes": {
+    "system_config_shared.yaml": {
+      "version": "config_v1.1_2026-09-13-safety-shield",
+      "sha256": "c3990bedfaddd74703a3f335d44d9cfb3fb5be83191b8bb20efe4c4ca8a34e98"
+    },
+    "design_bounds_shared.yaml": {
+      "version": "design_bounds_assam_v2_2026-11-15_loading2-30_N600",
+      "sha256": "921869906009ee06c28fe3439ed006a8054568b9e65de0b09e6a49555729d2d6"
+    },
+    "states/assam.yaml": {
+      "version": "state_config_assam_v1_2026-11-15",
+      "sha256": "3744f14e880e84e6b16b5cbe410615fd7cf6b30ad0a8348c22a8b90cb34a53c2"
+    }
+  },
+  "note": "Objective 3 consumes this design; it must not change Objective 2's frozen limits or selection rule."
+}

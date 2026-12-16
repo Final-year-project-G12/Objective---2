@@ -1,0 +1,2 @@
+regime,restart_abs_diff_kWh,energy_residual_kWh,energy_residual_pct_of_collector,zero_input_max_dT_C
+1,4.54747350886464e-13,0.0779799830968456,0.00590414859160601,0

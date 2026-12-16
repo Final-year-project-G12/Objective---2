@@ -1,0 +1,19 @@
+{
+  "boundary_rows_per_arrangement": {
+    "radial": 60,
+    "single-layer": 60,
+    "staggered": 60
+  },
+  "min_boundary_rows_ok": true,
+  "intentional_failures_total": 21,
+  "intentional_failures_rejected_cleanly": 21,
+  "determinism": {
+    "cases_repeated": 201,
+    "byte_identical": 201,
+    "all_identical": true,
+    "seeded_sampler_reproducible_500_draws": true
+  },
+  "any_crash_or_silent_drop": false,
+  "design_bounds_version": "design_bounds_assam_v2_2026-11-15_loading2-30_N600",
+  "system_config_version": "config_v1.1_2026-09-13-safety-shield"
+}

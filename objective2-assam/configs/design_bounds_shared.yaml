@@ -1,34 +1,32 @@
 # ============================================================================
-# design_bounds_shared.yaml  —  FROZEN, Phase 0A
+# design_bounds_shared.yaml - ASSAM WIDENED BOUNDS (v2)
 # ============================================================================
-# Identical for all four states. From O2_Unified_PerState_Execution_Framework.md
-# "DESIGN-SPACE BOUNDS — IDENTICAL FOR ALL STATES".
+# Free variables: capsule diameter d, capsule count N (integer), arrangement (categorical), flow rate.
+# Fixed: capsule shape = sphere. Derived (never sampled): PCM thickness = d/2, PCM volume fraction = N*(pi/6)*d^3/V_tank.
 #
-# 40-hr corner cut (documented, not silently dropped): capsule shape is
-# sphere-only and arrangement is staggered-only. Full spec explores all
-# shape x arrangement combinations — noted as future work.
-#
-# NOTE on the two "thickness" variables: for a sphere, the maximum PCM
-# conduction distance (center to surface) equals the radius, i.e.
-# thickness = capsule_diameter / 2. We therefore sample capsule_diameter_m
-# directly (the independent geometric variable) and DERIVE
-# pcm_thickness_m = capsule_diameter_m / 2, then check it against
-# pcm_thickness_m bounds below. Both bounds are kept so a design that
-# passes the diameter bound but produces a thickness out of range is still
-# caught explicitly (reason code in src/design/constraints.py).
-# ============================================================================
+# DECLARED DEVIATION from the plan's shared starting bounds (archived in configs/archive/design_bounds_plan_v1_*.yaml):
+#   plan v1 : N 8-37, loading band 10-20 %  -> only ~10.9 % of the (d,N) box feasible (d >= 6.4 cm), max loading 19.84 %.
+#   this v2 : N 8-600, loading band 2-30 %  -> the loading band used by the approved Rajasthan design space
+#             (design_space_o2_v3_cap30), whose widened-bound study found the 20 % cap was the only bound limiting the
+#             result. Plan section 0.2 explicitly allows per-arrangement/per-state re-verification of N and the loading target.
+# Diameter and flow bounds are unchanged. The plan-v1 box remains available as a sensitivity run.
+version: design_bounds_assam_v2_2026-11-15_loading2-30_N600
 
-version: "config_v1.0_2026-09-05"
+variables:
+  capsule_diameter_m: {min: 0.02, max: 0.08}
+  capsule_count:      {min: 8,    max: 600, integer: true}
+  flow_rate_kg_s:     {min: 0.010, max: 0.050}
+  arrangement:        [single-layer, staggered, radial]
 
-pcm_thickness_m:        {min: 0.02, max: 0.10}     # derived = diameter/2, checked independently
-capsule_diameter_m:     {min: 0.02, max: 0.08}
-capsule_count:           {min: 8, max: 24, step: 1}   # integer
-capsule_shape:           [sphere]                       # 40-hr: sphere only
-capsule_arrangement:     [staggered]                    # 40-hr: staggered only
-pcm_volume_fraction:     {min: 0.10, max: 0.20}      # derived from N_capsule*V_capsule / V_tank
-pcm_volume_fraction_levels_to_include_in_doe: [0.10, 0.15, 0.20]   # Chen audit baseline
-flow_rate_kg_s:          {min: 0.010, max: 0.050}
+fixed:
+  capsule_shape: sphere
 
-geometry:
-  spacing_min_m: 0.003          # minimum capsule surface-to-surface clearance
-  passage_min_fraction: 0.05    # minimum free-flow (void) volume fraction of the tank
+derived:
+  pcm_thickness_m: "d / 2"
+  pcm_volume_fraction: "N * (pi/6) * d^3 / V_tank"
+
+pcm_volume_fraction_target: {min: 0.02, max: 0.30}
+
+geometry_engine:
+  spacing_min_m: 0.003
+  passage_min_fraction: 0.05

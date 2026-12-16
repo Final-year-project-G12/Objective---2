@@ -1,0 +1,16 @@
+cluster_id,medoid,quantity,medoid_weather,reference,reference_kind,rel_diff,tolerance,ok
+0,ASP_0003,GHI_daily_kWh,4.308,4.31,O1 daily aggregate (same point),0.0003,0.02,True
+0,ASP_0003,Ta_daily_mean_C,23.196,23.198,O1 daily aggregate (same point),0.0001,0.02,True
+0,ASP_0003,RH_mean_%,78.068,78.066,O1 daily aggregate (same point),0.0,0.02,True
+0,ASP_0003,wind_mean_m_s,1.836,1.836,O1 daily aggregate (same point),0.0001,0.03,True
+0,ASP_0003,GHI_daily_kWh,4.308,3.946,O1 cluster mean (informational),0.0917,0.15,True
+1,ASP_0036,GHI_daily_kWh,4.097,4.099,O1 daily aggregate (same point),0.0003,0.02,True
+1,ASP_0036,Ta_daily_mean_C,24.69,24.691,O1 daily aggregate (same point),0.0001,0.02,True
+1,ASP_0036,RH_mean_%,73.885,73.886,O1 daily aggregate (same point),0.0,0.02,True
+1,ASP_0036,wind_mean_m_s,1.32,1.32,O1 daily aggregate (same point),0.0001,0.03,True
+1,ASP_0036,GHI_daily_kWh,4.097,3.859,O1 cluster mean (informational),0.0617,0.15,True
+2,ASP_0080,GHI_daily_kWh,4.172,4.173,O1 daily aggregate (same point),0.0003,0.02,True
+2,ASP_0080,Ta_daily_mean_C,24.329,24.33,O1 daily aggregate (same point),0.0001,0.02,True
+2,ASP_0080,RH_mean_%,78.197,78.196,O1 daily aggregate (same point),0.0,0.02,True
+2,ASP_0080,wind_mean_m_s,2.403,2.403,O1 daily aggregate (same point),0.0001,0.03,True
+2,ASP_0080,GHI_daily_kWh,4.172,4.036,O1 cluster mean (informational),0.0337,0.15,True

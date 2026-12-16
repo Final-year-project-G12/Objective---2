@@ -1,0 +1,163 @@
+{
+  "seed": 20261116,
+  "n_draw_per_pair": 30000,
+  "top_overall": 20,
+  "top_per_arrangement": 6,
+  "pairs": [
+    {
+      "cluster_id": 0,
+      "pcm_rank": 1,
+      "pcm": "savE\u00ae OM49",
+      "n_drawn": 30000,
+      "n_feasible": 28682,
+      "n_rejected_by_geometry_gate": 1318,
+      "n_retained": 24,
+      "feasible_by_arrangement": {
+        "staggered": 10014,
+        "single-layer": 9984,
+        "radial": 8684
+      }
+    },
+    {
+      "cluster_id": 0,
+      "pcm_rank": 2,
+      "pcm": "savE\u00ae OM46",
+      "n_drawn": 30000,
+      "n_feasible": 28659,
+      "n_rejected_by_geometry_gate": 1341,
+      "n_retained": 25,
+      "feasible_by_arrangement": {
+        "single-layer": 10104,
+        "staggered": 9899,
+        "radial": 8656
+      }
+    },
+    {
+      "cluster_id": 0,
+      "pcm_rank": 3,
+      "pcm": "n-Tricosane (C23)",
+      "n_drawn": 30000,
+      "n_feasible": 28676,
+      "n_rejected_by_geometry_gate": 1322,
+      "n_retained": 24,
+      "feasible_by_arrangement": {
+        "staggered": 9988,
+        "single-layer": 9965,
+        "radial": 8723
+      }
+    },
+    {
+      "cluster_id": 1,
+      "pcm_rank": 1,
+      "pcm": "savE\u00ae OM46",
+      "n_drawn": 30000,
+      "n_feasible": 28717,
+      "n_rejected_by_geometry_gate": 1281,
+      "n_retained": 23,
+      "feasible_by_arrangement": {
+        "single-layer": 10068,
+        "staggered": 9985,
+        "radial": 8664
+      }
+    },
+    {
+      "cluster_id": 1,
+      "pcm_rank": 2,
+      "pcm": "savE\u00ae OM49",
+      "n_drawn": 30000,
+      "n_feasible": 28743,
+      "n_rejected_by_geometry_gate": 1255,
+      "n_retained": 22,
+      "feasible_by_arrangement": {
+        "single-layer": 10025,
+        "staggered": 9912,
+        "radial": 8806
+      }
+    },
+    {
+      "cluster_id": 1,
+      "pcm_rank": 3,
+      "pcm": "n-Tricosane (C23)",
+      "n_drawn": 30000,
+      "n_feasible": 28676,
+      "n_rejected_by_geometry_gate": 1323,
+      "n_retained": 21,
+      "feasible_by_arrangement": {
+        "single-layer": 10086,
+        "staggered": 9890,
+        "radial": 8700
+      }
+    },
+    {
+      "cluster_id": 2,
+      "pcm_rank": 1,
+      "pcm": "savE\u00ae OM46",
+      "n_drawn": 30000,
+      "n_feasible": 28646,
+      "n_rejected_by_geometry_gate": 1353,
+      "n_retained": 25,
+      "feasible_by_arrangement": {
+        "staggered": 10054,
+        "single-layer": 9937,
+        "radial": 8655
+      }
+    },
+    {
+      "cluster_id": 2,
+      "pcm_rank": 2,
+      "pcm": "savE\u00ae OM49",
+      "n_drawn": 30000,
+      "n_feasible": 28698,
+      "n_rejected_by_geometry_gate": 1302,
+      "n_retained": 26,
+      "feasible_by_arrangement": {
+        "single-layer": 9974,
+        "staggered": 9953,
+        "radial": 8771
+      }
+    },
+    {
+      "cluster_id": 2,
+      "pcm_rank": 3,
+      "pcm": "n-Tricosane (C23)",
+      "n_drawn": 30000,
+      "n_feasible": 28704,
+      "n_rejected_by_geometry_gate": 1295,
+      "n_retained": 24,
+      "feasible_by_arrangement": {
+        "single-layer": 10072,
+        "staggered": 10007,
+        "radial": 8625
+      }
+    }
+  ],
+  "explore_years": [
+    2016,
+    2017,
+    2018
+  ],
+  "select_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "tolerance_relative": 0.05,
+  "safety_tie_K": 1.0,
+  "n_retained_total": 214,
+  "wall_seconds": 1131,
+  "config_hashes": {
+    "system_config_shared.yaml": {
+      "version": "config_v1.1_2026-09-13-safety-shield",
+      "sha256": "c3990bedfaddd74703a3f335d44d9cfb3fb5be83191b8bb20efe4c4ca8a34e98"
+    },
+    "design_bounds_shared.yaml": {
+      "version": "design_bounds_assam_v2_2026-11-15_loading2-30_N600",
+      "sha256": "921869906009ee06c28fe3439ed006a8054568b9e65de0b09e6a49555729d2d6"
+    },
+    "states/assam.yaml": {
+      "version": "state_config_assam_v1_2026-11-15",
+      "sha256": "3744f14e880e84e6b16b5cbe410615fd7cf6b30ad0a8348c22a8b90cb34a53c2"
+    }
+  },
+  "surrogate": "quadratic_RSM"
+}

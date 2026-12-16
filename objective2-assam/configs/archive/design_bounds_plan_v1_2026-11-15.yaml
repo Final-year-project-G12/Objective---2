@@ -1,0 +1,32 @@
+# ============================================================================
+# design_bounds_shared.yaml - FROZEN, identical for all four states
+# ============================================================================
+# Implements Objective 2 Consolidated Plan section 2 (corrected design vector):
+#   FREE variables   : capsule diameter d, capsule count N (integer), arrangement (categorical), flow rate
+#   FIXED            : capsule shape = sphere (documented scope cut)
+#   DERIVED (never sampled): PCM thickness = d/2 (sphere radius), PCM volume fraction = N*V_capsule/V_tank
+# Thickness was removed as an independent variable - it was the root cause of "impossible dimension" designs.
+# Bounds are the plan's shared starting bounds; per-arrangement joint reachability of N and the volume-fraction
+# target is VERIFIED (not assumed) by scripts/phase2_geometry_engine_report.py (plan section 0.2).
+version: design_bounds_shared_v1_2026-11-15_arrangement_aware
+
+variables:
+  capsule_diameter_m: {min: 0.02, max: 0.08}
+  capsule_count:      {min: 8,    max: 37, integer: true}
+  flow_rate_kg_s:     {min: 0.010, max: 0.050}
+  arrangement:        [single-layer, staggered, radial]
+
+fixed:
+  capsule_shape: sphere
+
+derived:
+  pcm_thickness_m: "d / 2"
+  pcm_volume_fraction: "N * (pi/6) * d^3 / V_tank"
+
+# Target loading band for the derived PCM volume fraction (plan section 2: 10-20 % of the tank). Enforced by the
+# geometry gate: below -> below_min_pcm_fraction, above -> volume_exceeded.
+pcm_volume_fraction_target: {min: 0.10, max: 0.20}
+
+geometry_engine:
+  spacing_min_m: 0.003          # minimum capsule surface-to-surface clearance
+  passage_min_fraction: 0.05    # minimum free-flow (void) volume fraction of the capsule bed

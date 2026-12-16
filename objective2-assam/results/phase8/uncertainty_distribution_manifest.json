@@ -1,0 +1,21 @@
+{
+  "seed": 20261117,
+  "n_draws_per_design": 120,
+  "distributions": {
+    "weather_year": "uniform over 2016-2025 (10 accepted point-years; 2011-2015 held-out years excluded)",
+    "ghi_multiplier": "Normal(mean 1.0, sd 0.05)",
+    "tamb_delta_C": "Normal(mean 0, sd 1.0 K)",
+    "latent_heat_multiplier": "Uniform(0.90, 1.10)",
+    "conductivity_multiplier": "Lognormal(sd 0.15) if flagged imputed in Objective 1, else Uniform(0.95, 1.05)",
+    "density_cp_multiplier": "Lognormal(sd 0.10) if imputed, else Uniform(0.97, 1.03)",
+    "demand_volume_multiplier": "Uniform(0.85, 1.15)",
+    "demand_timing_shift_h": "Uniform(-1, +1)",
+    "mains_temperature_delta_C": "Normal(mean 0, sd 2.0 K) around the regime estimate"
+  },
+  "thresholds": {
+    "solar_fraction": 0.3,
+    "water_limit_C": 75.0,
+    "pcm_limit_C": 65.0
+  },
+  "sim_version": "sim_v1_assam"
+}

@@ -1,0 +1,4 @@
+arrangement,grid_points,valid_points,valid_share_of_grid_%,max_valid_pcm_fraction_%,min_valid_pcm_fraction_%,d_range_valid_m,N_range_valid,void_fraction_range,rejections_on_grid
+single-layer,1450,784,54.1,29.91,2.0,0.0200-0.0800,8-600,0.531-0.798,"{""volume_exceeded"": 347, ""below_min_pcm_fraction"": 319}"
+staggered,1450,784,54.1,29.91,2.0,0.0200-0.0800,8-600,0.459-0.800,"{""volume_exceeded"": 347, ""below_min_pcm_fraction"": 319}"
+radial,1450,736,50.8,29.66,2.0,0.0200-0.0800,8-600,0.568-0.901,"{""volume_exceeded"": 347, ""below_min_pcm_fraction"": 319, ""passage_blocked"": 48}"

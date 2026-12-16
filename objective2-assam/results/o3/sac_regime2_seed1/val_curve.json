@@ -1,0 +1,27 @@
+[
+ {
+  "steps": 50000,
+  "val_unmet_reduction_kWh": 7.273118539137461,
+  "val_violation_substeps": 0
+ },
+ {
+  "steps": 100000,
+  "val_unmet_reduction_kWh": 13.03805560677362,
+  "val_violation_substeps": 0
+ },
+ {
+  "steps": 150000,
+  "val_unmet_reduction_kWh": 11.463747662262904,
+  "val_violation_substeps": 0
+ },
+ {
+  "steps": 200000,
+  "val_unmet_reduction_kWh": 12.684217975862188,
+  "val_violation_substeps": 0
+ },
+ {
+  "steps": 250000,
+  "val_unmet_reduction_kWh": 8.11358298817519,
+  "val_violation_substeps": 0
+ }
+]

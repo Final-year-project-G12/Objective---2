@@ -1,0 +1,8 @@
+arrangement,geometry_reason,n
+radial,below_min_pcm_fraction,8
+radial,passage_blocked,42
+radial,volume_exceeded,71
+single-layer,below_min_pcm_fraction,3
+single-layer,volume_exceeded,74
+staggered,below_min_pcm_fraction,10
+staggered,volume_exceeded,66

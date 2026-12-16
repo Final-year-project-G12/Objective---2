@@ -1,0 +1,28 @@
+{
+  "chosen_regressor": "quadratic_RSM",
+  "holdout_R2_gain": 0.9980960103928237,
+  "holdout_RMSE_gain": 0.024580792616917424,
+  "n_train": 1037,
+  "n_holdout": 263,
+  "holdout_share_outside_train_box": 0.0076045627376425855,
+  "arrangement_importance": 0.0006837329649034829,
+  "classifier": [
+    {
+      "scope": "hold-out all",
+      "n": 318,
+      "n_feasible": 263,
+      "recall_feasible": 0.9961977186311787,
+      "precision_feasible": 0.9886792452830189,
+      "auc": 0.9995852056688559
+    },
+    {
+      "scope": "near loading boundary (2-3.5 % / 27-33 %)",
+      "n": 47,
+      "n_feasible": 32,
+      "recall_feasible": 1.0,
+      "precision_feasible": 0.9696969696969697,
+      "auc": 1.0
+    }
+  ],
+  "seed": 20261115
+}

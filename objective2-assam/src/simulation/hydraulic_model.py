@@ -25,8 +25,19 @@ def pump_power_w(mdot_kg_s: float, capsule_diameter_m: float, void_fraction: flo
     return h["pump_power_w"]
 
 
+import functools
+
+
+@functools.lru_cache(maxsize=4096)
+def _hyd_cached(mdot, d, eps, area, length, rho, eta, mu_key):
+    cfg = {"water": {"density_kg_m3": rho}, "pump": {"efficiency": eta}}
+    return compute_hydraulics(mdot, d, eps, area, length, cfg)
+
+
 def pressure_drop_and_pump_power(mdot_kg_s: float, capsule_diameter_m: float, void_fraction: float,
                                   cross_section_area_m2: float, bed_length_m: float,
                                   system_config: dict) -> dict:
-    return compute_hydraulics(mdot_kg_s, capsule_diameter_m, void_fraction,
-                               cross_section_area_m2, bed_length_m, system_config)
+    """ASSAM speed-up (2026-11-15): constant for a fixed flow/design, so cached (identical numbers)."""
+    return dict(_hyd_cached(float(mdot_kg_s), float(capsule_diameter_m), float(void_fraction), float(cross_section_area_m2),
+                            float(bed_length_m), float(system_config["water"]["density_kg_m3"]),
+                            float(system_config["pump"]["efficiency"]), 0))

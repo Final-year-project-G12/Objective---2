@@ -1,0 +1,47 @@
+{
+  "0": {
+    "point_id": "ASP_0003",
+    "lat": 26.125,
+    "lon": 91.625,
+    "n_hours": 87672,
+    "n_filled_hours": 0,
+    "GHI_daily_kWh_mean": 4.308371592775041,
+    "Ta_mean": 23.19613616662104,
+    "RH_mean": 78.06789259968976,
+    "wind_mean": 1.8356868783648146,
+    "kt_daily_mean": 0.7765114781801002,
+    "mains_monthly_min": 9.175772849462366,
+    "mains_monthly_max": 22.070713709677417,
+    "mains_annual_mean": 17.173355072433942
+  },
+  "1": {
+    "point_id": "ASP_0036",
+    "lat": 27.375,
+    "lon": 95.125,
+    "n_hours": 87672,
+    "n_filled_hours": 0,
+    "GHI_daily_kWh_mean": 4.097477402846196,
+    "Ta_mean": 24.689524933844332,
+    "RH_mean": 73.88543788210603,
+    "wind_mean": 1.320349940688019,
+    "kt_daily_mean": 0.7121830658513785,
+    "mains_monthly_min": 11.22036693548387,
+    "mains_monthly_max": 23.681165322580643,
+    "mains_annual_mean": 18.668216971381575
+  },
+  "2": {
+    "point_id": "ASP_0080",
+    "lat": 26.625,
+    "lon": 90.375,
+    "n_hours": 87672,
+    "n_filled_hours": 0,
+    "GHI_daily_kWh_mean": 4.171862156540777,
+    "Ta_mean": 24.3287672232868,
+    "RH_mean": 78.19745129573866,
+    "wind_mean": 2.402535016881102,
+    "kt_daily_mean": 0.7671206543042706,
+    "mains_monthly_min": 10.454286290322582,
+    "mains_monthly_max": 23.067891129032255,
+    "mains_annual_mean": 18.306383795122134
+  }
+}

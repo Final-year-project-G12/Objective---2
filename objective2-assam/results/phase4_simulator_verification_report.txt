@@ -1,0 +1,115 @@
+########################################################################
+# Objective 2 Phase 4 — Simulator Verification Report — state=assam
+########################################################################
+
+========================================================================
+GATE 1 — Energy conservation (7 diverse cases, arrangement-aware since 2026-09-17)
+========================================================================
+  A: cluster0 / savE® OM49 / mid design                residual=0.000754 %
+  B: cluster1 / savE® OM46 / small-capsule design      residual=0.000559 %
+  C: cluster2 / savE® OM46 / large-capsule design      residual=0.001312 %
+  D: cluster2 / no-PCM plain-tank baseline             residual=0.000521 %
+  E: cluster0 / savE® OM49 / bounds-extreme design     residual=0.002674 %
+  F: cluster1 / savE® OM46 / single-layer              residual=0.000559 %
+  G: cluster2 / savE® OM46 / radial                    residual=0.001312 %
+
+  mean residual = 0.001099 %   max residual = 0.002674 %
+  Gate 1 verdict: PASS  (pass<0.1%, warn<0.5%)
+
+========================================================================
+GATE 2 — Limiting cases
+========================================================================
+  [PASS] zero_irradiance -> zero collector heat                     E_collector=0.000000 kWh
+  [PASS] zero_flow -> simulator completes without crashing          residual=0.0006%, E_pump=0.000000000 kWh
+  [PASS] no_PCM -> zero charge/discharge energy                     E_charge=0.000000000, E_discharge=0.000000000
+  [PASS] zero_latent_heat -> completes, f_melt degenerate (informational) f_melt range=1.0000 (L=0 makes f a step function, expected)
+  [PASS] very_high_conductivity -> smaller mean |Tw-Tpcm| gap than nominal gap_high_k=0.741 C, gap_nominal=1.404 C
+  [PASS] perfectly_insulated_tank -> zero E_loss                    E_loss=0.000000 kWh
+  [PASS] empty_demand -> zero load and zero unmet energy            E_load=0.000000, E_unmet=0.000000
+  [PASS] solid/liquid initial PCM -> starts at 0/1 and moves correctly solid: f0=0.000->f24=0.000; liquid: f0=1.000->f24=0.000
+  [PASS] flow below/above limits -> completes, higher flow narrows Tw-Tpcm gap gap@0.002kg/s=1.877 C, gap@0.20kg/s=1.233 C
+  [PASS] capsules_removed (N=0) [single-layer] -> zero PCM charge energy E_charge=0.000000000 kWh
+  [PASS] capsules_removed (N=0) [staggered] -> zero PCM charge energy E_charge=0.000000000 kWh
+  [PASS] capsules_removed (N=0) [radial] -> zero PCM charge energy  E_charge=0.000000000 kWh
+  [PASS] assam_cluster0_plain_tank_overheat (informational, non-gating) plain-tank max T_w=72.4 C vs 65 C PCM limit -> EXCEEDS on solar input alone
+
+  Gate 2: 12/12 limiting cases passed (+1 informational: Cluster-0 overheat record, non-gating; 13 rows printed above in total).
+  Gate 2 verdict: PASS
+
+========================================================================
+GATE 3 — Baseline comparison (plain tank vs fixed PCM vs optimized-looking)
+========================================================================
+  plain_tank                   useful=  1295.7 kWh  SF=33.78%  unmet=  2346.5 kWh  loss=  54.0 kWh  pump=0.0003 Wh  mean_f_melt=0.0
+  fixed_PCM_max_feasible[single-layer] useful=  1305.4 kWh  SF=35.03%  unmet=  2302.2 kWh  loss=  53.0 kWh  pump=0.0009 Wh  mean_f_melt=0.19267311280111651
+  fixed_PCM_max_feasible[staggered] useful=  1305.4 kWh  SF=35.03%  unmet=  2302.2 kWh  loss=  53.0 kWh  pump=0.0016 Wh  mean_f_melt=0.19267311280111651
+  fixed_PCM_max_feasible[radial] useful=  1305.4 kWh  SF=35.03%  unmet=  2302.2 kWh  loss=  53.0 kWh  pump=0.0004 Wh  mean_f_melt=0.19267311280111651
+  optimized_looking            useful=  1300.7 kWh  SF=34.55%  unmet=  2319.3 kWh  loss=  53.5 kWh  pump=0.0011 Wh  mean_f_melt=0.19479880665117963
+
+  Capability check (synthetic PCM, Tm=40C matched to this tank's operating range):
+    plain_tank          SF=33.78%
+    matched_Tm_PCM      SF=35.47%  mean_f_melt=0.276
+    Simulator rewards a well-matched PCM over plain tank: True
+
+  Ambient-loss diagnostic: solar_fraction with-loss=35.03%  no-loss=35.91%  (no-loss >= with-loss confirms the U_tank term is active: True)
+
+  savE® OM49 (Objective 1's actual rank-1 PCM for Cluster 0, Tm=49.0C) beats plain tank in THIS 50L/26.3%-fraction design: True
+
+  Gate 3 verdict: PASS  (gated on simulator capability + active loss term, not on today's PCM/geometry choice)
+
+========================================================================
+GATE 4 — Light calibration against published benchmark
+========================================================================
+  Benchmark band (Singh et al. 2025, cited): 54.0-84.0% solar fraction
+  Chen et al. 2025 also report 94.2% storage efficiency / 31.7 h retention on a comparable configuration; both benchmarks are calibration references, not universal constants (framework doc Bug-Fix 3 / Gate 4).
+  This simulator's optimized-looking design (arrangement=staggered, d=0.08m, n=30, flow=0.040 kg/s — see gate3_baseline_comparison): 34.55% solar fraction
+  Inside cited band: False  (mismatch = 19.5 percentage points)
+  HONEST REPORTING (framework doc Bug-Fix 3 / Gate 4): this Objective 2 design
+  is a 50 L tank against a 300 L/day draw with NO auxiliary backup heater modeled —
+  a materially smaller storage-to-demand ratio than the cited benchmark's test rig,
+  so a lower solar fraction is expected here. We report the mismatch rather than
+  tuning the model to force agreement.
+  Gate 4 verdict: PASS-WITH-CAVEAT (calibration target, not a hard release gate)
+
+========================================================================
+GATE 5 — Sensitivity & physical-monotonicity spot checks
+========================================================================
+  Baseline: useful=1300.9 kWh  SF=34.18%  pump=0.0015 Wh  charge=86.75 kWh
+  [PASS] latent_heat +10% vs -10% -> more PCM energy stored/cycled with more latent heat +10%: charge=92.254 kWh   -10%: charge=81.196 kWh
+  [PASS] flow +50% vs -50% -> higher flow means more pump energy            +50%: pump=0.0027 Wh   -50%: pump=0.0003 Wh
+  [PASS] reduced effective tank-loss coefficient (ambient-warming proxy) -> lower E_loss base loss=53.38 kWh, proxy loss=48.19 kWh
+
+  Gate 5: 3/3 sensitivity checks in the expected direction.
+  Gate 5 verdict: PASS
+
+========================================================================
+O1 PCM ROSTER - Objective 1 MCDM top-3 per cluster (decision D2), repaired simulator, dt=150 s
+========================================================================
+  cluster 0: plain tank useful=1295.7 kWh SF=0.338   (O1 rank-1 tie: none)
+    [1] savE® OM49                                 Tm= 49.0C L=  224kJ/kg residual=0.00075% useful=1300.8 kWh (vs plain +0.40%) mean_f_melt=0.209 max_f_melt=1.000 cycles=310 max_T_pcm=62.6C shield_pcm_substeps=36339
+    [2] savE® OM46                                 Tm= 47.0C L=  177kJ/kg residual=0.00063% useful=1303.2 kWh (vs plain +0.58%) mean_f_melt=0.232 max_f_melt=1.000 cycles=328 max_T_pcm=62.2C shield_pcm_substeps=37206
+    [3] n-Tricosane (C23)                          Tm= 47.5C L=  232kJ/kg residual=0.00074% useful=1301.7 kWh (vs plain +0.46%) mean_f_melt=0.222 max_f_melt=1.000 cycles=316 max_T_pcm=62.3C shield_pcm_substeps=36632
+  cluster 1: plain tank useful=1233.9 kWh SF=0.340   (O1 rank-1 tie: none)
+    [1] savE® OM46                                 Tm= 47.0C L=  177kJ/kg residual=0.00054% useful=1241.1 kWh (vs plain +0.58%) mean_f_melt=0.220 max_f_melt=1.000 cycles=305 max_T_pcm=62.3C shield_pcm_substeps=33923
+    [2] savE® OM49                                 Tm= 49.0C L=  224kJ/kg residual=0.00064% useful=1239.0 kWh (vs plain +0.41%) mean_f_melt=0.198 max_f_melt=1.000 cycles=286 max_T_pcm=62.6C shield_pcm_substeps=32994
+    [3] n-Tricosane (C23)                          Tm= 47.5C L=  232kJ/kg residual=0.00065% useful=1239.8 kWh (vs plain +0.48%) mean_f_melt=0.212 max_f_melt=1.000 cycles=294 max_T_pcm=62.4C shield_pcm_substeps=33291
+  cluster 2: plain tank useful=1245.8 kWh SF=0.338   (O1 rank-1 tie: none)
+    [1] savE® OM46                                 Tm= 47.0C L=  177kJ/kg residual=0.00121% useful=1253.6 kWh (vs plain +0.62%) mean_f_melt=0.228 max_f_melt=1.000 cycles=318 max_T_pcm=62.2C shield_pcm_substeps=34964
+    [2] savE® OM49                                 Tm= 49.0C L=  224kJ/kg residual=0.00150% useful=1251.3 kWh (vs plain +0.44%) mean_f_melt=0.205 max_f_melt=1.000 cycles=300 max_T_pcm=62.5C shield_pcm_substeps=34045
+    [3] n-Tricosane (C23)                          Tm= 47.5C L=  232kJ/kg residual=0.00151% useful=1252.1 kWh (vs plain +0.50%) mean_f_melt=0.219 max_f_melt=1.000 cycles=310 max_T_pcm=62.3C shield_pcm_substeps=34320
+
+  O1 PCMs verified: c0#1 savE® OM49, c0#2 savE® OM46, c0#3 n-Tricosane (C23), c1#1 savE® OM46, c1#2 savE® OM49, c1#3 n-Tricosane (C23), c2#1 savE® OM46, c2#2 savE® OM49, c2#3 n-Tricosane (C23)
+  worst Gate-1 residual over the roster = 0.00151 %   roster verdict: PASS
+
+========================================================================
+SUMMARY
+========================================================================
+  Gate 1: PASS
+  Gate 2: PASS
+  Gate 3: PASS
+  Gate 4: PASS-WITH-CAVEAT
+  Gate 5: PASS
+
+  Gates passing cleanly: 4/5
+  O1 PCM roster: PASS (9 PCMs)
+
+  Go/No-Go (framework doc Phase 4 rule: residual<0.5% AND >=3/5 gates clean): GO

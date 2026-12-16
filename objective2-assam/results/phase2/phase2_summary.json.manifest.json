@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-11-15T14:20:54.014381+00:00",
+  "state": "assam",
+  "config_hashes": {
+    "system_config_shared.yaml": {
+      "version": "config_v1.1_2026-09-13-safety-shield",
+      "sha256": "c3990bedfaddd74703a3f335d44d9cfb3fb5be83191b8bb20efe4c4ca8a34e98"
+    },
+    "design_bounds_shared.yaml": {
+      "version": "design_bounds_assam_v2_2026-11-15_loading2-30_N600",
+      "sha256": "921869906009ee06c28fe3439ed006a8054568b9e65de0b09e6a49555729d2d6"
+    },
+    "states/assam.yaml": {
+      "version": "state_config_assam_v1_2026-11-15",
+      "sha256": "3744f14e880e84e6b16b5cbe410615fd7cf6b30ad0a8348c22a8b90cb34a53c2"
+    }
+  },
+  "phase": 2
+}

@@ -1,0 +1,35 @@
+{
+  "configs": {
+    "system_config_shared.yaml": {
+      "version": "config_v1.1_2026-09-13-safety-shield",
+      "sha256": "c3990bedfaddd74703a3f335d44d9cfb3fb5be83191b8bb20efe4c4ca8a34e98"
+    },
+    "design_bounds_shared.yaml": {
+      "version": "design_bounds_assam_v2_2026-11-15_loading2-30_N600",
+      "sha256": "921869906009ee06c28fe3439ed006a8054568b9e65de0b09e6a49555729d2d6"
+    },
+    "states/assam.yaml": {
+      "version": "state_config_assam_v1_2026-11-15",
+      "sha256": "3744f14e880e84e6b16b5cbe410615fd7cf6b30ad0a8348c22a8b90cb34a53c2"
+    }
+  },
+  "selection_tolerance_pct": 5.0,
+  "o1_version_tag": "o1_assam_300L_2026-11-15",
+  "state_config_hash": "3744f14e880e84e6b16b5cbe410615fd7cf6b30ad0a8348c22a8b90cb34a53c2",
+  "inputs": {
+    "cluster_profiles_assam.csv": "f3caadb726ec492744ea6da01b1870b8b9c876ca9f3d73370ad26b2b6b08b093",
+    "cluster_assignments_assam_levelA.csv": "5e2c1ac8787d1d3a8068d5aeb4a17efe94fdae4e788aba58388558343555bf0c",
+    "climate_signature_assam.csv": "8948db3945f36c698b44542382eed12924ded57cc91b08daa9145ed6b3eabd67",
+    "mcdm_topk_by_cluster.csv": "10721de4d1f640b2e7edf458266b11ff1a325629958302ef181e7c791c551be7",
+    "mcdm_full_rankings.csv": "85674fb7e9a4c43d7a728acd602af4f81e1522d361c3885a045ab598ba274b85",
+    "monte_carlo_stability.csv": "d51bd810a82601584bdd9f5edd61722936176cd0a67ce9b6b35151e9656bcd20",
+    "pcm_database_assam_raw.csv": "5d3cd0dedb613d91837aaeb25fe11957681a58f49698511f314c4a06ca8cc0b1",
+    "pcm_database_assam.csv": "8ea7b32202f72cbe14bae86e1b99198a41e8d8c3837d0e8346696dcdfdafaeb3"
+  },
+  "weather_files": {
+    "cluster0": "7feea813444c4b9b97c7b50845d322e8267a2118a3cf43be591ed85c4c8ffeaa",
+    "cluster1": "e80c5921d1a90c1a08881e7a7415189c119d9fd7b2797e6e293db933bbeb7b1e",
+    "cluster2": "79fa1544fdebfb162f855c44cfb82d545b8b6989b1827a3c7bd6bf3c8ae4f755"
+  },
+  "demand_profile": "2afbdc5be7312f79e0e71f9e6360003d3b324a164cee581dc4cb57962c2ac7e7"
+}

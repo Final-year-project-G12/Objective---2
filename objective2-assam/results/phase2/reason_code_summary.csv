@@ -1,0 +1,4 @@
+arrangement,n_raw_draws,valid,below_min_pcm_fraction,volume_exceeded,passage_blocked,overlap,pressure_drop_limit,bounds_violation,acceptance_rate_%
+single-layer,20000,9102,998,9900,0,0,0,0,45.51
+staggered,20000,9102,998,9900,0,0,0,0,45.51
+radial,20000,8588,998,9900,514,0,0,0,42.94
