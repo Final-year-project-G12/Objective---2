@@ -1,0 +1,2 @@
+# Assam O2: the plant files are hashed by the O2 lock and the output manifest; keep byte-exact (git must not normalise line endings)
+objective2-assam-final/** -text
