@@ -1,0 +1,30 @@
+{
+ "key": "criteria_1_max_all",
+ "title": "1. MAX of every parameter",
+ "rule": "Radius and PCM fraction at their upper bounds (40 mm, 40 %), densest packing; flow fixed (R6).",
+ "why_not_optimal": "See the node-model verdict (gain against the band, PCM mass, overheating).",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "design": {
+  "R_in": 0.04,
+  "fraction": 0.4,
+  "flow": 0.03,
+  "arrangement": "staggered"
+ },
+ "n_3d": 140,
+ "fraction_pct": 39.82879197374297,
+ "frac_of_optimal_N": 0.42424242424242425,
+ "proxy": {
+  "drawn_capsules": 46,
+  "r_in_2d_m": 0.02,
+  "rule": "drawn = round(N_3d*34/104); r_2d = 0.5*R_in_3d  (plan section 6 proxy rule, from Tamil Nadu)"
+ },
+ "mesh": {
+  "nx": 260,
+  "ny": 200
+ },
+ "run": {
+  "hours": 2.0,
+  "dt_s": 60.0
+ }
+}

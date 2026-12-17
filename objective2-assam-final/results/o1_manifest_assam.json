@@ -1,0 +1,192 @@
+{
+ "plan": "Unified O2+O3 Rebuild Plan, Revision 14; level L1, Option B (shortlists kept, 45 C only as the O2 service threshold)",
+ "generated_utc": "2026-11-28T19:06:56.664660+00:00",
+ "o1_source": {
+  "path": "M:\\Final_year_pro\\PCM-Selection-ML-model\\era5-assam",
+  "commit": "52c0eaa (PCM-Selection-ML-model main, 2026-11-28)",
+  "note": "O1 project, Level A, K = 4 (05_cluster_assam.py); medoids from cluster_medoids_assam.csv"
+ },
+ "o1_frozen_copies_identical_to_source": true,
+ "files_sha256": {
+  "cluster_assignments_assam.csv": "d48f2499e3d24f40dffaa5e82cca489723fb818474f4050c2c8344960d49bd9f",
+  "cluster_profiles_assam.csv": "2fe0c5c23a1633c90846781d49d7b916f45117023f9d2c4a6ead75d3b72c41eb",
+  "climate_signature_assam.csv": "df4057e272a0deb6e510e50faa5105d5e2422904aab6daf10d90f1b23eb5f6e1",
+  "mcdm_topk_by_cluster.csv": "a00e75d93a650f0c3b3747cb64366328cc08c2d42dac9a2dc671b60256d90999",
+  "cluster_medoids_assam.csv": "4263b1c13520182a3f17016bad7a9875f3f806787f5a6212fc10ac265cacf4a4",
+  "pcm_database_assam.csv": "56dc3f6461e1581ee979e59ae9bfb41a636f6081eaad035fb9af9d1c8bca7fa0"
+ },
+ "regimes": [
+  {
+   "state_id": "assam",
+   "regime_id": 0,
+   "label": "sunniest regime (GHI 4.43 kWh/m2/day, Ta 25.7 C), medoid ASP_0062 (26.125 N, 93.125 E), 21 pts",
+   "medoid": "ASP_0062",
+   "member_point_ids": [
+    "ASP_0006",
+    "ASP_0010",
+    "ASP_0011",
+    "ASP_0016",
+    "ASP_0020",
+    "ASP_0021",
+    "ASP_0023",
+    "ASP_0027",
+    "ASP_0030",
+    "ASP_0043",
+    "ASP_0053",
+    "ASP_0055",
+    "ASP_0058",
+    "ASP_0059",
+    "ASP_0060",
+    "ASP_0062",
+    "ASP_0065",
+    "ASP_0071",
+    "ASP_0073",
+    "ASP_0074",
+    "ASP_0076"
+   ],
+   "n_points": 21,
+   "population_covered": 7582841.039682835,
+   "min_membership_prob": 0.9999999999999964,
+   "pcm_shortlist": [
+    "savE\u00ae OM46",
+    "savE\u00ae OM49",
+    "n-Tricosane (C23)"
+   ],
+   "Tm_C_by_shortlist": [
+    47.0,
+    49.0,
+    47.5
+   ],
+   "L_required_kJ_per_kg": 380.7417682265015,
+   "T_mains_est_C": 19.681
+  },
+  {
+   "state_id": "assam",
+   "regime_id": 1,
+   "label": "largest population (GHI 4.26 kWh/m2/day, Ta 26.0 C), medoid ASP_0005 (26.375 N, 91.125 E), 30 pts",
+   "medoid": "ASP_0005",
+   "member_point_ids": [
+    "ASP_0001",
+    "ASP_0002",
+    "ASP_0003",
+    "ASP_0004",
+    "ASP_0005",
+    "ASP_0007",
+    "ASP_0009",
+    "ASP_0012",
+    "ASP_0013",
+    "ASP_0014",
+    "ASP_0015",
+    "ASP_0018",
+    "ASP_0019",
+    "ASP_0022",
+    "ASP_0024",
+    "ASP_0025",
+    "ASP_0028",
+    "ASP_0029",
+    "ASP_0031",
+    "ASP_0032",
+    "ASP_0034",
+    "ASP_0035",
+    "ASP_0037",
+    "ASP_0041",
+    "ASP_0046",
+    "ASP_0048",
+    "ASP_0056",
+    "ASP_0057",
+    "ASP_0063",
+    "ASP_0078"
+   ],
+   "n_points": 30,
+   "population_covered": 14482604.881861545,
+   "min_membership_prob": 0.9999841458830302,
+   "pcm_shortlist": [
+    "savE\u00ae OM49",
+    "savE\u00ae OM46",
+    "n-Tricosane (C23)"
+   ],
+   "Tm_C_by_shortlist": [
+    49.0,
+    47.0,
+    47.5
+   ],
+   "L_required_kJ_per_kg": 376.3399237673557,
+   "T_mains_est_C": 20.032
+  },
+  {
+   "state_id": "assam",
+   "regime_id": 2,
+   "label": "coolest regime (GHI 4.28 kWh/m2/day, Ta 23.7 C), medoid ASP_0039 (26.625 N, 91.125 E), 16 pts",
+   "medoid": "ASP_0039",
+   "member_point_ids": [
+    "ASP_0008",
+    "ASP_0026",
+    "ASP_0033",
+    "ASP_0038",
+    "ASP_0039",
+    "ASP_0044",
+    "ASP_0049",
+    "ASP_0054",
+    "ASP_0064",
+    "ASP_0066",
+    "ASP_0069",
+    "ASP_0072",
+    "ASP_0075",
+    "ASP_0077",
+    "ASP_0079",
+    "ASP_0080"
+   ],
+   "n_points": 16,
+   "population_covered": 4705144.336358869,
+   "min_membership_prob": 0.9999525941876716,
+   "pcm_shortlist": [
+    "savE\u00ae OM46",
+    "savE\u00ae OM49",
+    "n-Tricosane (C23)"
+   ],
+   "Tm_C_by_shortlist": [
+    47.0,
+    49.0,
+    47.5
+   ],
+   "L_required_kJ_per_kg": 406.1902271866628,
+   "T_mains_est_C": 17.655
+  },
+  {
+   "state_id": "assam",
+   "regime_id": 3,
+   "label": "cloudiest regime (GHI 3.96 kWh/m2/day, kt 0.70, Ta 24.7 C), medoid ASP_0045 (27.375 N, 94.875 E), 13 pts",
+   "medoid": "ASP_0045",
+   "member_point_ids": [
+    "ASP_0017",
+    "ASP_0036",
+    "ASP_0040",
+    "ASP_0042",
+    "ASP_0045",
+    "ASP_0047",
+    "ASP_0050",
+    "ASP_0051",
+    "ASP_0052",
+    "ASP_0061",
+    "ASP_0067",
+    "ASP_0068",
+    "ASP_0070"
+   ],
+   "n_points": 13,
+   "population_covered": 3983603.2449728474,
+   "min_membership_prob": 1.0,
+   "pcm_shortlist": [
+    "savE\u00ae OM46",
+    "savE\u00ae OM49",
+    "n-Tricosane (C23)"
+   ],
+   "Tm_C_by_shortlist": [
+    47.0,
+    49.0,
+    47.5
+   ],
+   "L_required_kJ_per_kg": 392.87064669375,
+   "T_mains_est_C": 18.716
+  }
+ ]
+}

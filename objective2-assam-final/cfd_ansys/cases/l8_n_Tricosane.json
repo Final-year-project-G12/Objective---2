@@ -1,0 +1,11 @@
+{
+ "name": "n_Tricosane",
+ "tm_k": 319.65,
+ "density": 788.5,
+ "cp": 2225.0,
+ "k": 0.239,
+ "latent": 232000.0,
+ "beta": 0.001,
+ "source": "pcm_database_assam.csv record 'n-Tricosane (C23)' (node-model values: TC_W_mK = mean(liquid, solid), density avg, Cp_avg); beta ASSUMED",
+ "note": "tm_k = SOLIDUS (Tm - 1 K, node-model half-width); liquidus = solidus + CFD_MUSHY_K"
+}

@@ -1,0 +1,53 @@
+{
+ "key": "criteria_0_optimal_reference",
+ "title": "0. OPTIMAL (reference)",
+ "rule": "The O2 funnel's chosen design for regime 1 (S0/S1/S2, lowest PCM mass): 40 % PCM fraction at the cap.",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "design": {
+  "R_in": 0.0299009904944236,
+  "fraction": 0.3999997415551188,
+  "flow": 0.03,
+  "arrangement": "single-layer"
+ },
+ "valid": true,
+ "reason": "",
+ "N_3d": 330,
+ "drawn_capsules_2d": 108,
+ "frac_of_optimal_N": 1.0,
+ "N": 330,
+ "pcm_mass_kg": 29.452190123708778,
+ "g_window_kWh_yr": 118.55137809740218,
+ "g_window_sd": 15.637639374366849,
+ "g_annual_kWh_yr": 127.74297955244022,
+ "d_overheat_h_yr": 648.4910300925926,
+ "t_pcm_max_C": 62.272073914586855,
+ "t_water_max_C": 72.20284964036937,
+ "gate_pcm_le_65": true,
+ "gate_water_le_75": true,
+ "rule_A_beats_plain_beyond_band": true,
+ "in_S0_tied_with_best": true,
+ "in_S1_low_overheat": true,
+ "pct_of_optimal_gain": 100.0,
+ "delta_vs_optimal": {
+  "N": 0,
+  "pcm_mass_kg": 0.0,
+  "g_window": 0.0,
+  "g_annual": 0.0,
+  "d_overheat": 0.0,
+  "flow": 0.0
+ },
+ "bands": {
+  "g_window_band": 31.76911869187052,
+  "d_overheat_band": 257.3139090292527,
+  "g_best_pool": 121.12129637677828
+ },
+ "verdict": "OPTIMAL (this is the selected design)",
+ "day": {
+  "index": 284,
+  "max_gain_C": 10.817591858688054,
+  "hour_of_max_gain": 6,
+  "peak_melt_fraction": 1.0000000000000002,
+  "melt_fraction_at_18h": 0.8245934218443913
+ }
+}

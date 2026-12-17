@@ -1,0 +1,89 @@
+# (edited 2026-11-23: added 'conv_55' convective scenario and designs r0c-r2c with Tm 48.5 C = middle of the Fluent 46-51 C mushy band)
+openfoam:
+  distribution: esi
+  wedge_angle_deg: 5.0
+  cells_radial: 40
+  max_co: 0.5
+  write_interval_s: 600
+  sample_every_s: 30
+  max_delta_t_s: 2.0
+  radial_grading: 0.4
+  Cu: 1.0e5
+  q: 0.01
+  distribution_checked: OpenFOAM-v2312 (ESI), WSL2 Ubuntu-24.04, /usr/lib/openfoam/openfoam2312
+capsule_wall:
+  material: aluminium
+  thickness_m: 0.0008
+melting_half_width_K: 1.0
+designs:
+  r0:
+    regime: 0
+    pcm: savE OM46
+    inner_radius_m: 0.0223807230467978
+    capsules: 766
+    arrangement: staggered
+  r1:
+    regime: 1
+    pcm: savE OM46
+    inner_radius_m: 0.0246673708628902
+    capsules: 578
+    arrangement: staggered
+  r2:
+    regime: 2
+    pcm: savE OM46
+    inner_radius_m: 0.02440371705562
+    capsules: 596
+    arrangement: single-layer
+  r0c:
+    regime: 0
+    pcm: savE OM46 (Fluent mid-band)
+    inner_radius_m: 0.0223807230467978
+    capsules: 766
+    arrangement: staggered
+  r1c:
+    regime: 1
+    pcm: savE OM46 (Fluent mid-band)
+    inner_radius_m: 0.0246673708628902
+    capsules: 578
+    arrangement: staggered
+  r2c:
+    regime: 2
+    pcm: savE OM46 (Fluent mid-band)
+    inner_radius_m: 0.02440371705562
+    capsules: 596
+    arrangement: single-layer
+pcm_properties:
+  savE OM46:
+    Tm_C: 47.0
+    latent_J_kg: 177000.0
+    k_solid: 0.35
+    k_liquid: 0.35
+    rho_solid: 898.5
+    rho_liquid: 898.5
+    cp_solid: 2600.0
+    cp_liquid: 2600.0
+    mu_Pa_s: 0.0035
+    beta_1_K: 0.001
+  savE OM46 (Fluent mid-band):
+    Tm_C: 48.5
+    latent_J_kg: 177000.0
+    k_solid: 0.35
+    k_liquid: 0.35
+    rho_solid: 898.5
+    rho_liquid: 898.5
+    cp_solid: 2600.0
+    cp_liquid: 2600.0
+    mu_Pa_s: 0.0035
+    beta_1_K: 0.001
+scenarios:
+  charge_70:
+    bc: fixedWall
+    T_init_C: 30.0
+    T_wall_C: 70.0
+    end_time_s: 7200
+  conv_55:
+    bc: convective
+    T_init_C: 30.0
+    T_water_C: 55.0
+    h_W_m2K: 160.0
+    end_time_s: 3600

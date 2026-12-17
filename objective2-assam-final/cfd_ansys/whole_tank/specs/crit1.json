@@ -1,0 +1,10 @@
+{
+ "criterion": "1 max-all",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "R_in_m": 0.04,
+ "N": 140,
+ "fraction": 0.3982879197374298,
+ "arrangement": "single-layer",
+ "pcm_card": "cfd_ansys/cases/l8_n_Tricosane.json"
+}

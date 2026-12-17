@@ -1,0 +1,4 @@
+M1 gate (plan section 0.2): PASS
+runs 16 | numbers match 16 | balance closed 16 | ranking identical 16
+largest relative difference 9.89e-14 | largest MATLAB closure 4.13e-11 %
+MATLAB 24.1.0.3303086 (R2024a) Update 9

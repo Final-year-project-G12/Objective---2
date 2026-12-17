@@ -1,0 +1,10 @@
+{
+ "criterion": "5 10 % of optimal",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "R_in_m": 0.0299009904944236,
+ "N": 33,
+ "fraction": 0.039999974155511875,
+ "arrangement": "single-layer",
+ "pcm_card": "cfd_ansys/cases/l8_n_Tricosane.json"
+}

@@ -1,0 +1,53 @@
+{
+ "key": "criteria_1_max_all",
+ "title": "1. MAX of every parameter",
+ "rule": "Radius and PCM fraction at their upper bounds (40 mm, 40 %), densest packing; flow fixed (R6).",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "design": {
+  "R_in": 0.04,
+  "fraction": 0.4,
+  "flow": 0.03,
+  "arrangement": "staggered"
+ },
+ "valid": true,
+ "reason": "",
+ "N_3d": 140,
+ "drawn_capsules_2d": 46,
+ "frac_of_optimal_N": 0.42424242424242425,
+ "N": 140,
+ "pcm_mass_kg": 29.912653507204197,
+ "g_window_kWh_yr": 109.72539406660685,
+ "g_window_sd": 15.815651687032368,
+ "g_annual_kWh_yr": 119.89553606852614,
+ "d_overheat_h_yr": 620.0367476851852,
+ "t_pcm_max_C": 62.29960236909074,
+ "t_water_max_C": 72.25148304437991,
+ "gate_pcm_le_65": true,
+ "gate_water_le_75": true,
+ "rule_A_beats_plain_beyond_band": true,
+ "in_S0_tied_with_best": true,
+ "in_S1_low_overheat": true,
+ "pct_of_optimal_gain": 92.55514008150638,
+ "delta_vs_optimal": {
+  "N": -190,
+  "pcm_mass_kg": 0.46046338349541927,
+  "g_window": -8.825984030795325,
+  "g_annual": -7.847443483914077,
+  "d_overheat": -28.45428240740739,
+  "flow": 0.0
+ },
+ "bands": {
+  "g_window_band": 31.76911869187052,
+  "d_overheat_band": 257.3139090292527,
+  "g_best_pool": 121.12129637677828
+ },
+ "verdict": "statistically TIED with the optimum (gain difference -8.8 kWh is inside the 31.8 kWh band); loses the final tie-break: PCM mass 29.91 vs 29.45 kg, 140 vs 330 capsules",
+ "day": {
+  "index": 284,
+  "max_gain_C": 10.081949867423866,
+  "hour_of_max_gain": 6,
+  "peak_melt_fraction": 0.9999999999999998,
+  "melt_fraction_at_18h": 0.8871873317510093
+ }
+}
