@@ -1,0 +1,53 @@
+{
+ "key": "criteria_6_50pct_of_optimal",
+ "title": "6. 50 % of the optimal PCM",
+ "rule": "50 % of the optimal capsule count at the optimal radius and arrangement.",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "design": {
+  "R_in": 0.0299009904944236,
+  "fraction": 0.1999998707775594,
+  "flow": 0.03,
+  "arrangement": "single-layer"
+ },
+ "valid": true,
+ "reason": "",
+ "N_3d": 165,
+ "drawn_capsules_2d": 54,
+ "frac_of_optimal_N": 0.5,
+ "N": 165,
+ "pcm_mass_kg": 14.726095061854389,
+ "g_window_kWh_yr": 68.00999306004019,
+ "g_window_sd": 8.156787266619984,
+ "g_annual_kWh_yr": 72.72423588914792,
+ "d_overheat_h_yr": 776.9892939814816,
+ "t_pcm_max_C": 62.20039015993881,
+ "t_water_max_C": 72.12215306802713,
+ "gate_pcm_le_65": true,
+ "gate_water_le_75": true,
+ "rule_A_beats_plain_beyond_band": true,
+ "in_S0_tied_with_best": false,
+ "in_S1_low_overheat": false,
+ "pct_of_optimal_gain": 57.36752634301979,
+ "delta_vs_optimal": {
+  "N": -165,
+  "pcm_mass_kg": -14.726095061854389,
+  "g_window": -50.54138503736199,
+  "g_annual": -55.0187436632923,
+  "d_overheat": 128.49826388888903,
+  "flow": 0.0
+ },
+ "bands": {
+  "g_window_band": 31.76911869187052,
+  "d_overheat_band": 257.3139090292527,
+  "g_best_pool": 121.12129637677828
+ },
+ "verdict": "works and beats plain water, but eliminated at S0 (too far below the best g_window)",
+ "day": {
+  "index": 284,
+  "max_gain_C": 6.827113133793084,
+  "hour_of_max_gain": 6,
+  "peak_melt_fraction": 1.0,
+  "melt_fraction_at_18h": 0.9587947719812143
+ }
+}

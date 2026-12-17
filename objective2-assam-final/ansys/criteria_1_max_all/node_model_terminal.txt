@@ -1,0 +1,60 @@
+==============================================================================
+ 1. MAX of every parameter   (Regime 1, n-Tricosane (C23), node-model on select years 2020-21)
+==============================================================================
+ rule      : Radius and PCM fraction at their upper bounds (40 mm, 40 %), densest packing; flow fixed (R6).
+ parameters: R_in=40.0 mm  (capsule dia 81.6 mm)  fraction=39.8 %  flow=0.0300 kg/s  staggered
+ capsules  : N = 140 real  (330 optimal -> 42 %)   PCM mass = 29.9 kg  (optimal 29.5 kg)
+ drawn in Fluent (2-D proxy): 46 capsules
+
+ OBJECTIVES  (3 select years, paired with the water-only tank at the same flow)
+   g_window  (extra deliverable heat 18:00-09:00) :    109.7 kWh/yr  +/-15.8 (year sd)   [optimal 118.6]  -> 93 % of optimal
+   g_annual  (extra deliverable heat, whole year) :    119.9 kWh/yr   [optimal 127.7]
+   d_overheat (extra shield-hours, lower = better):    620.0 h/yr     [optimal 648.5]
+   peak PCM temperature                           :    62.30 C       (limit 65)  PASS
+   peak water temperature                         :    72.25 C       (limit 75)  PASS
+
+ SELECTION FUNNEL (scripts/g10_select.py rules, regime-0 candidate pool)
+   Rule A  gain > repeatability band (31.8 kWh) : PASS
+   S0      within 31.8 kWh of the best g_window (121.1) : IN
+   S1      (only if in S0) overheating within 257 h of the lowest in S0 (581) : IN
+   VERDICT : statistically TIED with the optimum (gain difference -8.8 kWh is inside the 31.8 kWh band); loses the final tie-break: PCM mass 29.91 vs 29.45 kg, 140 vs 330 capsules
+
+ WHY IT IS (NOT) OPTIMAL: See the node-model verdict (gain against the band, PCM mass, overheating).
+
+ HOW IT VARIES WITH TIME - one sunny day (day 284 of 2021), 06:00 -> 12:00 next day
+   hour | outlet T this design | outlet T plain tank | gain C | PCM T C | melt frac | optimal outlet T
+   -----+----------------------+---------------------+--------+---------+-----------+-----------------
+   06:00|         45.96        |        35.92        | +10.05 |  38.08  |    0.16   |       46.69
+   07:00|         44.15        |        34.88        |  +9.26 |  40.28  |    0.10   |       44.95
+   08:00|         47.31        |        40.83        |  +6.48 |  44.95  |    0.07   |       46.70
+   09:00|         54.89        |        48.20        |  +6.69 |  46.84  |    0.17   |       53.31
+   10:00|         59.84        |        56.23        |  +3.61 |  47.75  |    0.45   |       57.71
+   11:00|         61.98        |        63.74        |  -1.76 |  51.51  |    0.78   |       59.21
+   12:00|         62.90        |        68.81        |  -5.91 |  58.22  |    0.99   |       62.77
+   13:00|         67.61        |        71.47        |  -3.85 |  62.02  |    1.00   |       67.91
+   14:00|         68.31        |        71.04        |  -2.72 |  62.02  |    1.00   |       68.45
+   15:00|         67.73        |        70.58        |  -2.85 |  62.02  |    1.00   |       67.77
+   16:00|         67.11        |        70.21        |  -3.10 |  61.98  |    1.00   |       67.18
+   17:00|         66.42        |        69.83        |  -3.41 |  58.95  |    1.00   |       66.51
+   18:00|         63.73        |        69.25        |  -5.52 |  54.67  |    0.89   |       64.16
+   19:00|         55.13        |        65.97        | -10.84 |  48.00  |    0.68   |       56.43
+   20:00|         48.39        |        57.92        |  -9.53 |  42.52  |    0.50   |       49.82
+   21:00|         47.12        |        52.01        |  -4.89 |  39.27  |    0.40   |       48.04
+   22:00|         47.11        |        49.54        |  -2.43 |  38.02  |    0.35   |       47.91
+   23:00|         47.19        |        48.46        |  -1.26 |  37.77  |    0.33   |       47.87
+   00:00|         47.24        |        47.75        |  -0.51 |  37.77  |    0.31   |       47.83
+   01:00|         47.26        |        47.09        |  +0.18 |  37.83  |    0.30   |       47.81
+   02:00|         47.28        |        46.44        |  +0.84 |  37.88  |    0.29   |       47.79
+   03:00|         47.29        |        45.69        |  +1.60 |  37.89  |    0.28   |       47.78
+   04:00|         47.28        |        44.37        |  +2.91 |  37.15  |    0.27   |       47.76
+   05:00|         47.20        |        41.33        |  +5.87 |  36.43  |    0.23   |       47.80
+   06:00|         45.84        |        35.76        | +10.08 |  37.85  |    0.14   |       46.58
+   07:00|         43.78        |        34.58        |  +9.20 |  39.88  |    0.09   |       44.69
+   08:00|         47.10        |        40.68        |  +6.42 |  44.71  |    0.06   |       46.47
+   09:00|         55.19        |        48.43        |  +6.76 |  46.82  |    0.16   |       53.55
+   10:00|         60.33        |        56.72        |  +3.61 |  47.56  |    0.45   |       58.10
+   11:00|         61.93        |        64.05        |  -2.12 |  51.48  |    0.79   |       59.23
+   NB: single-hour outlet temperatures can be below the plain tank (the PCM tank has already given its heat);
+       the optimiser scores the TOTAL heat delivered at >=45 C over the whole 18:00-09:00 window (g_window).
+
+   peak melt fraction 1.00; largest outlet gain vs plain tank +10.08 C at 06:00

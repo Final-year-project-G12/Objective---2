@@ -1,0 +1,30 @@
+{
+ "key": "criteria_6_50pct_of_optimal",
+ "title": "6. 50 % of the optimal PCM",
+ "rule": "50 % of the optimal capsule count at the optimal radius and arrangement.",
+ "why_not_optimal": "Half the PCM: see the node-model verdict.",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "design": {
+  "R_in": 0.0299009904944236,
+  "fraction": 0.1999998707775594,
+  "flow": 0.03,
+  "arrangement": "single-layer"
+ },
+ "n_3d": 165,
+ "fraction_pct": 19.99998707775594,
+ "frac_of_optimal_N": 0.5,
+ "proxy": {
+  "drawn_capsules": 54,
+  "r_in_2d_m": 0.0149504952472118,
+  "rule": "drawn = round(N_3d*34/104); r_2d = 0.5*R_in_3d  (plan section 6 proxy rule, from Tamil Nadu)"
+ },
+ "mesh": {
+  "nx": 260,
+  "ny": 200
+ },
+ "run": {
+  "hours": 2.0,
+  "dt_s": 60.0
+ }
+}

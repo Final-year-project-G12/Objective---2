@@ -1,0 +1,30 @@
+{
+ "key": "criteria_0_optimal_reference",
+ "title": "0. OPTIMAL (reference)",
+ "rule": "The O2 funnel's chosen design for regime 1 (S0/S1/S2, lowest PCM mass): 40 % PCM fraction at the cap.",
+ "why_not_optimal": "It IS the optimum - reference for every other run.",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "design": {
+  "R_in": 0.0299009904944236,
+  "fraction": 0.3999997415551188,
+  "flow": 0.03,
+  "arrangement": "single-layer"
+ },
+ "n_3d": 330,
+ "fraction_pct": 39.99997415551188,
+ "frac_of_optimal_N": 1.0,
+ "proxy": {
+  "drawn_capsules": 108,
+  "r_in_2d_m": 0.0149504952472118,
+  "rule": "drawn = round(N_3d*34/104); r_2d = 0.5*R_in_3d  (plan section 6 proxy rule, from Tamil Nadu)"
+ },
+ "mesh": {
+  "nx": 260,
+  "ny": 200
+ },
+ "run": {
+  "hours": 2.0,
+  "dt_s": 60.0
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "name": "savE_OM46",
+ "tm_k": 319.15,
+ "density": 898.5,
+ "cp": 2600.0,
+ "k": 0.15,
+ "latent": 177000.0,
+ "beta": 0.001,
+ "source": "pcm_database_assam.csv record 'savE\u00ae OM46' (node-model values: TC_W_mK = mean(liquid, solid), density avg, Cp_avg); beta ASSUMED",
+ "note": "tm_k = SOLIDUS (Tm - 1 K, node-model half-width); liquidus = solidus + CFD_MUSHY_K"
+}

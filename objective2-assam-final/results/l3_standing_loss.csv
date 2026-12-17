@@ -1,0 +1,9 @@
+regime,ambient,T_amb_C,drop_16h_K,limit_K,pass
+0,20 C reference,20.0,4.82483227912234,8.0,True
+0,coldest explore-year hour,7.67,6.312086829159895,8.0,True
+1,20 C reference,20.0,4.82483227912234,8.0,True
+1,coldest explore-year hour,7.45,6.338623406694865,8.0,True
+2,20 C reference,20.0,4.82483227912234,8.0,True
+2,coldest explore-year hour,7.45,6.338623406694865,8.0,True
+3,20 C reference,20.0,4.82483227912234,8.0,True
+3,coldest explore-year hour,9.25,6.121505954134285,8.0,True

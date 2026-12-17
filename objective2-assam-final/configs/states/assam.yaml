@@ -1,0 +1,117 @@
+# ============================================================================
+# states/assam.yaml  -  per-state inputs (weather, regimes, PCM shortlist, mains temperature, demand)
+# ============================================================================
+# Assam common-plant rebuild (Unified O2+O3 Rebuild Plan, Revision 14), started 2026-11-29.
+# Every regime value below is copied from the corrected Assam Objective 1 (PCM-Selection-ML-model/era5-assam, commit 52c0eaa,
+# K = 4) via data/objective1/ (cluster_profiles_assam.csv, cluster_medoids_assam.csv, mcdm_topk_by_cluster.csv); hashes in
+# results/o1_manifest_assam.json. `pcm_shortlist` is O1's MCDM top-3 per cluster in consensus-rank order; src/io_utils.get_regime()
+# reads the same list from data/objective1/mcdm_topk_by_cluster.csv and tests/test_o1_shortlist.py checks that the two agree.
+# Labels are neutral descriptions from the O1 profile numbers (the O1 auto-labels are relative to other states and say "arid").
+# ============================================================================
+
+state: assam
+state_config_version: state_config_assam_common100L_2026-11-29
+objective1_manifest: data/objective1/manifest.json
+shared_config:
+  system_config: configs/system_config_shared.yaml
+  design_space: configs/design_space.yaml
+pareto_tolerance_pct: 5.0
+demand_profile:
+  file: data/demand/demand_profile_assam.csv
+  daily_total_L: 150.0              # DECLARED DEVIATION 2026-11-29 from plan R1 (100 L/day), set by the user before any L3+ result on this plant
+                                    # (docs/REBUILD_COMMON100L.md section 8). Same hourly shape as Rajasthan / Tamil Nadu (they use 175 L/day).
+  documented_reason: 'User decision 2026-11-29: 150 L/day of 45 C water on the common 100 L / 2.0 m2 plant. Assam O1 used 300 L/day
+    for its L_required sizing; the hourly draw shape (draw_fraction) is the project-wide shape used by every state.'
+mains_temperature_C:
+  method: 'T_mains = max(5, Ta_mean - 6) per regime (O1 design basis, cluster_profiles_assam.csv T_mains_est_C); one constant per regime'
+  range_low: 17.65
+  range_high: 20.03
+climate_signature_sanity_check:
+  annual_GHI_daily_kWh_expected_band:
+  - 3.8
+  - 4.8
+  humidity_signature_expected: 'humid sub-tropical: high sunrise RH (86-92 %), moderate DTR, monsoon-reduced clearness'
+  status: PASSED
+  evidence: 'cluster_profiles_assam.csv: GHI_daily_kWh 3.96-4.43 kWh/m2/day across the 4 Level-A regimes (below Rajasthan 5.0-5.4);
+    RH_sunrise_mean 85.8-91.6 %; kt_daily_mean 0.70-0.77.'
+regimes:
+- cluster_id: 0
+  label: sunniest regime (GHI 4.43 kWh/m2/day, Ta 25.7 C), medoid ASP_0062 (26.125 N, 93.125 E), 21 pts
+  n_points: 21
+  population_covered: 7582841
+  T_mains_est_C: 19.681
+  L_required_kJ_per_kg: 380.74
+  weather_hourly: data/weather/weather_regime_assam_cluster0_hourly.csv
+  pcm_shortlist:
+  - savE® OM46
+  - savE® OM49
+  - n-Tricosane (C23)
+  pcm_shortlist_detail:
+  - {pcm: savE® OM46, consensus_rank: 1, borda_score: 35.0, mc_top3_inclusion_pct: 62.5, mc_top1_retention_pct: 26.82}
+  - {pcm: savE® OM49, consensus_rank: 2, borda_score: 34.0, mc_top3_inclusion_pct: 20.88, mc_top1_retention_pct: 4.38}
+  - {pcm: n-Tricosane (C23), consensus_rank: 3, borda_score: 31.0, mc_top3_inclusion_pct: 16.46, mc_top1_retention_pct: 3.62}
+  kendalls_w_cluster: 0.302885
+  candidate_pool_status: healthy
+  n_survivors_in_cluster: 13
+  o1_Tm_target_C: 56.0
+- cluster_id: 1
+  label: largest population (GHI 4.26 kWh/m2/day, Ta 26.0 C), medoid ASP_0005 (26.375 N, 91.125 E), 30 pts
+  n_points: 30
+  population_covered: 14482605
+  T_mains_est_C: 20.032
+  L_required_kJ_per_kg: 376.34
+  weather_hourly: data/weather/weather_regime_assam_cluster1_hourly.csv
+  pcm_shortlist:
+  - savE® OM49
+  - savE® OM46
+  - n-Tricosane (C23)
+  pcm_shortlist_detail:
+  - {pcm: savE® OM49, consensus_rank: 1, borda_score: 35.0, mc_top3_inclusion_pct: 27.38, mc_top1_retention_pct: 6.28}
+  - {pcm: savE® OM46, consensus_rank: 2, borda_score: 34.0, mc_top3_inclusion_pct: 59.94, mc_top1_retention_pct: 25.3}
+  - {pcm: n-Tricosane (C23), consensus_rank: 3, borda_score: 32.0, mc_top3_inclusion_pct: 17.94, mc_top1_retention_pct: 3.24}
+  kendalls_w_cluster: 0.318681
+  candidate_pool_status: healthy
+  n_survivors_in_cluster: 13
+  o1_Tm_target_C: 56.0
+- cluster_id: 2
+  label: coolest regime (GHI 4.28 kWh/m2/day, Ta 23.7 C), medoid ASP_0039 (26.625 N, 91.125 E), 16 pts
+  weather_note: 'NASA POWER returns the SAME grid cell (91.125 E, 26.375 N, 61 m) for ASP_0039 and the regime-1 medoid ASP_0005, so their
+    hourly weather files are identical in every year. In O2 regime 2 differs from regime 1 only by T_mains_est_C (17.65 vs 20.03 C) and
+    the PCM rank order (finding L2, docs/REBUILD_COMMON100L.md section 3b).'
+  n_points: 16
+  population_covered: 4705144
+  T_mains_est_C: 17.655
+  L_required_kJ_per_kg: 406.19
+  weather_hourly: data/weather/weather_regime_assam_cluster2_hourly.csv
+  pcm_shortlist:
+  - savE® OM46
+  - savE® OM49
+  - n-Tricosane (C23)
+  pcm_shortlist_detail:
+  - {pcm: savE® OM46, consensus_rank: 1, borda_score: 25.0, mc_top3_inclusion_pct: 83.56, mc_top1_retention_pct: 52.2}
+  - {pcm: savE® OM49, consensus_rank: 2, borda_score: 23.0, mc_top3_inclusion_pct: 45.66, mc_top1_retention_pct: 12.12}
+  - {pcm: n-Tricosane (C23), consensus_rank: 3, borda_score: 22.0, mc_top3_inclusion_pct: 38.82, mc_top1_retention_pct: 9.7}
+  kendalls_w_cluster: 0.212121
+  candidate_pool_status: healthy
+  n_survivors_in_cluster: 10
+  o1_Tm_target_C: 56.0
+- cluster_id: 3
+  label: cloudiest regime (GHI 3.96 kWh/m2/day, kt 0.70, Ta 24.7 C), medoid ASP_0045 (27.375 N, 94.875 E), 13 pts
+  n_points: 13
+  population_covered: 3983603
+  T_mains_est_C: 18.716
+  L_required_kJ_per_kg: 392.87
+  weather_hourly: data/weather/weather_regime_assam_cluster3_hourly.csv
+  pcm_shortlist:
+  - savE® OM46
+  - savE® OM49
+  - n-Tricosane (C23)
+  pcm_shortlist_detail:
+  - {pcm: savE® OM46, consensus_rank: 1, borda_score: 35.0, mc_top3_inclusion_pct: 62.68, mc_top1_retention_pct: 26.76}
+  - {pcm: savE® OM49, consensus_rank: 2, borda_score: 34.0, mc_top3_inclusion_pct: 21.06, mc_top1_retention_pct: 4.06}
+  - {pcm: n-Tricosane (C23), consensus_rank: 3, borda_score: 31.0, mc_top3_inclusion_pct: 16.96, mc_top1_retention_pct: 3.88}
+  kendalls_w_cluster: 0.299451
+  candidate_pool_status: healthy
+  n_survivors_in_cluster: 13
+  o1_Tm_target_C: 56.0
+pcm_database_file: data/objective1/pcm_database_assam.csv

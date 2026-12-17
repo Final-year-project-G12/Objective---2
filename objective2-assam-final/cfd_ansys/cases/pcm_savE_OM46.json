@@ -1,0 +1,11 @@
+{
+ "name": "savE_OM46",
+ "tm_k": 319.15,
+ "density": 898.5,
+ "cp": 2600.0,
+ "k": 0.35,
+ "latent": 177000.0,
+ "beta": 0.001,
+ "source": "O1 database record savE OM46 (density avg of solid/liquid, Cp_avg)",
+ "note": "tm_k = SOLIDUS (Ts=Tm-1 K) to match the lumped model half-width 1 K; liquidus = Ts + 2 K (CFD_MUSHY_K=2)"
+}

@@ -1,0 +1,30 @@
+{
+ "key": "criteria_2_min_all",
+ "title": "2. MIN of every parameter",
+ "rule": "Radius and PCM fraction at their lower bounds (10 mm, 2 %), loosest packing; flow fixed (R6).",
+ "why_not_optimal": "Almost no PCM: see the node-model verdict.",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "design": {
+  "R_in": 0.01,
+  "fraction": 0.02,
+  "flow": 0.03,
+  "arrangement": "single-layer"
+ },
+ "n_3d": 380,
+ "fraction_pct": 2.005134328851712,
+ "frac_of_optimal_N": 1.1515151515151516,
+ "proxy": {
+  "drawn_capsules": 124,
+  "r_in_2d_m": 0.005,
+  "rule": "drawn = round(N_3d*34/104); r_2d = 0.5*R_in_3d  (plan section 6 proxy rule, from Tamil Nadu)"
+ },
+ "mesh": {
+  "nx": 340,
+  "ny": 260
+ },
+ "run": {
+  "hours": 2.0,
+  "dt_s": 60.0
+ }
+}

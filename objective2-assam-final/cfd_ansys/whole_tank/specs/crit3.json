@@ -1,0 +1,10 @@
+{
+ "criterion": "3 80 capsules",
+ "regime": 1,
+ "pcm": "n-Tricosane (C23)",
+ "R_in_m": 0.0299009904944236,
+ "N": 80,
+ "fraction": 0.09696963431639244,
+ "arrangement": "single-layer",
+ "pcm_card": "cfd_ansys/cases/l8_n_Tricosane.json"
+}

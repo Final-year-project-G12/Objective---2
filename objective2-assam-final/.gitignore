@@ -1,0 +1,22 @@
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+# large surrogate pickles (rebuilt by the surrogate stage)
+results/*.pkl
+# OpenFOAM solver logs and time directories (88-137 MB each; regenerable; results kept in postProcessing/ and docs)
+cfd_openfoam/cases_l8/*/log.*
+cfd_openfoam/cases_l8/*/[1-9]*/
+cfd_openfoam/cases_l8/*/processor*/
+# forecast cache (rebuilt by src/forecast/provider.py)
+results/forecast_cache/
+# OpenFOAM re-run for the capsule video: solver log and time directories (regenerable, see matlab_video/cfd/make_cfd_videos_r1.py)
+cfd_openfoam/cases_video/*/log.*
+cfd_openfoam/cases_video/*/[1-9]*/
+cfd_openfoam/cases_video/*/processor*/
+# OpenFOAM case folders (769 MB + 59 MB; regenerable by cfd_openfoam/scripts/, summaries kept in results/l8_*.csv)
+cfd_openfoam/cases_l8/
+cfd_openfoam/cases_video/
