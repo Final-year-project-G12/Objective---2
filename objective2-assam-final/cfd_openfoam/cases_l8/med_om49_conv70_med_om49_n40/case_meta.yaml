@@ -1,0 +1,39 @@
+Cu: 100000.0
+R_m: 0.03066593460876955
+Tliq_K: 323.15
+Tmelt_K_cfd: 322.15
+Tsol_K: 321.15
+bc:
+  T_init_C: 30.0
+  T_water_C: 70.0
+  bc: convective
+  end_time_s: 10800
+  h_W_m2K: 138.09
+beta_scale: 1.0
+cells_radial: 40
+conduction_only: false
+design: med_om49
+glass_k: 1.1
+glass_t: null
+init_dt: 0.05
+max_co: 0.5
+mu_scale: 1.0
+n_cells_est: 1600
+note: single-phase Boussinesq; isothermal melting at Tm; rho0 = density_solid; mean
+  cp, one k; no volume change; no wall mass
+pcm: "savE\xAE OM49"
+props:
+  Tm_C: 49.0
+  beta_1_K: 0.001
+  cp_liquid: 2400.0
+  cp_solid: 2100.0
+  k_liquid: 0.3
+  k_solid: 0.3
+  latent_J_kg: 224000.0
+  mu_Pa_s: 0.0035
+  rho_liquid: 780.0
+  rho_solid: 816.0
+  source: pcm_database_assam.csv (node-model values); mu and beta ASSUMED (typical
+    paraffin)
+q: 0.01
+scenario: conv70_med_om49

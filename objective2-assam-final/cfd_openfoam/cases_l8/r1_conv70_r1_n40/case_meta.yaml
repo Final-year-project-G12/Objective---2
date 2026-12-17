@@ -1,0 +1,39 @@
+Cu: 100000.0
+R_m: 0.0299009904944236
+Tliq_K: 321.65
+Tmelt_K_cfd: 320.65
+Tsol_K: 319.65
+bc:
+  T_init_C: 30.0
+  T_water_C: 70.0
+  bc: convective
+  end_time_s: 10800
+  h_W_m2K: 139.76
+beta_scale: 1.0
+cells_radial: 40
+conduction_only: false
+design: r1
+glass_k: 1.1
+glass_t: null
+init_dt: 0.05
+max_co: 0.5
+mu_scale: 1.0
+n_cells_est: 1600
+note: single-phase Boussinesq; isothermal melting at Tm; rho0 = density_solid; mean
+  cp, one k; no volume change; no wall mass
+pcm: n-Tricosane (C23)
+props:
+  Tm_C: 47.5
+  beta_1_K: 0.001
+  cp_liquid: 2390.0
+  cp_solid: 2060.0
+  k_liquid: 0.239
+  k_solid: 0.239
+  latent_J_kg: 232000.0
+  mu_Pa_s: 0.0035
+  rho_liquid: 780.0
+  rho_solid: 797.0
+  source: pcm_database_assam.csv (node-model values); mu and beta ASSUMED (typical
+    paraffin)
+q: 0.01
+scenario: conv70_r1

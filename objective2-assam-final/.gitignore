@@ -17,6 +17,3 @@ results/forecast_cache/
 cfd_openfoam/cases_video/*/log.*
 cfd_openfoam/cases_video/*/[1-9]*/
 cfd_openfoam/cases_video/*/processor*/
-# OpenFOAM case folders (769 MB + 59 MB; regenerable by cfd_openfoam/scripts/, summaries kept in results/l8_*.csv)
-cfd_openfoam/cases_l8/
-cfd_openfoam/cases_video/
