@@ -1,0 +1,28 @@
+{
+ "key": "criteria_5_10pct_of_optimal",
+ "title": "5 10 % of optimal PCM",
+ "regime": 2,
+ "pcm": "RT57HC",
+ "design": {
+  "R_in": 0.04,
+  "fraction": 0.03982879197374297,
+  "flow": 0.03,
+  "arrangement": "staggered"
+ },
+ "n_3d": 14,
+ "fraction_pct": 3.982879197374297,
+ "frac_of_optimal_N": 0.1,
+ "proxy": {
+  "drawn_capsules": 3,
+  "r_in_2d_m": 0.02,
+  "rule": "drawn = round(N_3d*34/140); r_2d = 0.5*R_in_3d"
+ },
+ "mesh": {
+  "nx": 260,
+  "ny": 200
+ },
+ "run": {
+  "hours": 1.0,
+  "dt_s": 60.0
+ }
+}

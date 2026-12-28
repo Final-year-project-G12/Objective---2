@@ -43,6 +43,16 @@ paired gain vs same-flow water-only at 45 °C (g_window, kWh/yr). Files: `result
 * Caveats: one design, 2 years, small absolute energies; each PCM has its own optimum design; not a design result.
 * **DECIDED (user, 2026-11-20): PCMs are taken only from Objective 1's shortlist.** No new PCMs are added in O2; the config is unchanged. The result above is kept as a stated limitation and as a pointer for a possible Objective 1 re-run at 45 °C.
 
+* **RE-RUN 2026-12-08 on the current 175 L/day plant** (same script and design; the plain baseline grid was checked against a fresh 175 L/day run, identical).
+  The 2026-11-20 numbers above were at the earlier 100 L/day demand, where the plain tank meets almost all demand and every PCM gains ~0.
+  At 175 L/day (34 PCMs per regime, no errors, files overwritten: `results/c2_pcm_identity_45C_r{0,1,2}.csv`; the old ones are in git history):
+  * Best: RT45HC / n-Docosane (44.5–45 °C): **169.1 / 208.3 / 173.0** kWh/yr (regimes 0/1/2); savE OM50, n-Tricosane, savE OM42 next.
+  * Best O1 shortlist PCM: RT57HC **112.3** / n-Pentacosane **90.5** / n-Pentacosane **103.6** → the near-45 °C PCMs give **1.5× / 2.3× / 1.7×** the shortlist's gain.
+  * Cost: the near-45 °C PCMs spend more hours in the overheat guard in regimes 0 and 2 (+1780 vs +1550; +1550 vs +1350–1530 h/yr), about equal in regime 1. All feasible (PCM ≤ 64.3 °C).
+  * Rajasthan's port of this check (`objective2-rajasthan/scripts/r25_pcm_identity_45C.py`, 3 anchors) gives the same picture, 2–3.7×.
+  * The 2026-11-20 decision (O1 shortlist only) is NOT changed here; nothing was re-selected. The evidence it rested on (gains ~0) no longer holds at 175 L/day,
+    so whether to re-rank O1's PCMs at a 45 °C target is an open decision.
+
 ## L2 — weather-only audit (2026-11-20)  `scripts/c3_weather_audit.py` → `results/c3_weather_audit.{csv,md}`
 All 60 medoid-years: 8,760 h, 0 missing GHI, max |z| annual GHI = 1.7. Mean annual GHI (kWh/m²), regime 0/1/2:
 explore 2012/1864/1898, select 1953/1828/1838, test 2025/1847/1911, report 1949/1829/1832. The select years are 3–4 % below explore;

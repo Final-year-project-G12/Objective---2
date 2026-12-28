@@ -13,12 +13,12 @@ ANS = Path(__file__).resolve().parents[1]
 COL = ["#2ca02c", "#1f77b4", "#d62728", "#ff7f0e", "#9467bd", "#8c564b", "#e377c2"]
 
 items = []
-for i, f in enumerate(sorted(ANS.glob("criteria_[0-9]_*"))):
+for i, f in enumerate(sorted(ANS.glob("regime0/criteria_[0-9]_*"))):
     c = json.loads((f / "criteria.json").read_text())
     n = json.loads((f / "node_model_results.json").read_text())
     ts = pd.read_csv(next(f.glob("*_discharge_timeseries.csv")))
     items.append(dict(
-        key=f.name, title=c["title"], color=COL[i], video=f"{f.name}/figures/{f.name}.mp4",
+        key=f.name, title=c["title"], color=COL[i], video=f"regime0/{f.name}/figures/{f.name}.mp4",
         rule=c["rule"], why=c.get("why_not_optimal", ""), verdict=n["verdict"],
         R=c["design"]["R_in"] * 1000, N=n["N"], drawn=c["proxy"]["drawn_capsules"], mass=n["pcm_mass_kg"],
         flow=c["design"]["flow"], arr=c["design"]["arrangement"], gain=n["g_window_kWh_yr"], pct=n["pct_of_optimal_gain"],
@@ -45,7 +45,7 @@ td.d{font-weight:600} .pos{color:#1a7f37}.neg{color:#c62828}
 @media(max-width:900px){main{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>Objective 2 - how the 7 designs differ (Tamil Nadu regime 0, PureTemp 58, 100 L tank)</h1>
-<p>Pick a design. Fluent: capsules start melted at 70 C in 30 C water, no sun, 60 minutes. Yearly gain comes from the node model on 2021-23.</p></header>
+<p>Pick a design. Fluent: capsules start melted at 70 C in 30 C water, no sun, 60 minutes. Yearly gain comes from the node model on 2020-21.</p></header>
 <div id="tabs"></div>
 <main>
 <div class="card"><h3 id="vt"></h3><video id="vid" controls loop muted playsinline></video>

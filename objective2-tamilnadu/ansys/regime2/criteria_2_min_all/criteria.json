@@ -1,0 +1,28 @@
+{
+ "key": "criteria_2_min_all",
+ "title": "2 Min of every parameter",
+ "regime": 2,
+ "pcm": "RT57HC",
+ "design": {
+  "R_in": 0.01,
+  "fraction": 0.02,
+  "flow": 0.01,
+  "arrangement": "single-layer"
+ },
+ "n_3d": 380,
+ "fraction_pct": 2.0,
+ "frac_of_optimal_N": 2.7142857142857144,
+ "proxy": {
+  "drawn_capsules": 92,
+  "r_in_2d_m": 0.005,
+  "rule": "drawn = round(N_3d*34/140); r_2d = 0.5*R_in_3d"
+ },
+ "mesh": {
+  "nx": 340,
+  "ny": 260
+ },
+ "run": {
+  "hours": 1.0,
+  "dt_s": 60.0
+ }
+}

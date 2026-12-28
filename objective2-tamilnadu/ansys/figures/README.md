@@ -84,7 +84,7 @@ The curves are ordered by physics, not by chance.
 **All four solved with zero divergences.** C25 had failed every earlier
 attempt; it was fixed by switching the pressure–velocity coupling to Coupled
 with first-order upwind, after six other hypotheses were tested and disproved
-(see `docs/CFD_VERIFICATION.md`).
+(earlier CFD notes: git history).
 
 **Read the ordering, not the absolute values.** First-order upwind is more
 numerically diffusive than second order, so these melt fractions are

@@ -166,10 +166,10 @@ the **arrangement is decided by the S2 tie-break, not by a performance gap**.
 
 | Fluent case | what goes in (from Objective 2) | what comes out | where |
 |---|---|---|---|
-| Single-capsule melt | optimal R_in, PCM properties from `pcm_database_tamilnadu.csv`, 70 °C charging water | liquid fraction vs time, melt-front contours | `ansys/fluent_live_demo.py`, `docs/CFD_VERIFICATION.md` |
+| Single-capsule melt | optimal R_in, PCM properties from `pcm_database_tamilnadu.csv`, 70 °C charging water | liquid fraction vs time, melt-front contours | `ansys/fluent_live_demo.py` |
 | Single-capsule discharge | capsule hot and melted, water 30 °C, no sun | water/capsule temperature, liquid fraction | `ansys/fluent_discharge_demo.py` |
-| Whole-tank discharge | chosen PCM, capsule count/radius (**2-D proxy: 34 drawn ≙ 140 real**), capsules hot, water 30 °C, no sun | temperature and liquid-fraction contours, time series | `ansys/fluent_tank_discharge.py`, `ansys/criteria_0…6/` |
-| **Seven criteria** | the optimum + six alternatives (max, min, a real finalist, 30 capsules, 10 %, 50 %) | per criterion: node-model verdict (which funnel step removes it), Fluent time series and contours | `ansys/criteria_*/`, `ansys/criteria_common/` |
+| Whole-tank discharge | chosen PCM, capsule count/radius (**2-D proxy: 34 drawn ≙ 140 real**), capsules hot, water 30 °C, no sun | temperature and liquid-fraction contours, time series | `ansys/fluent_tank_discharge.py`, `ansys/regime0/criteria_0…6/` |
+| **Seven criteria** | the optimum + six alternatives (max, min, a real finalist, 30 capsules, 10 %, 50 %) | per criterion: node-model verdict (which funnel step removes it), Fluent time series and contours | `ansys/regime0/criteria_*/`, `ansys/criteria_common/` |
 
 The criteria are defined once, in `ansys/criteria_common/scenarios.py`; the MATLAB checkpoint reads the same file, so both sets describe the same
 seven designs. Role: *model-consistency cross-check* of Level-2's assumptions (lumped conduction, melt band, liquid-convection factor).
@@ -226,6 +226,6 @@ capsules distributed over nodes. → 5. Hourly `T_pcm`, `f_melt` → latent stor
 | 5 | `results/c9_l5_doe_r0_p3.csv`, `results/c10_l5_fidelity_summary.csv`, `results/c11_*` |
 | 6 | `results/c14_l6_points_r0_p3.csv`, `results/c14_l6_front_r0_p3.csv` |
 | 7 | `results/c15_l7_band_r0_p3.csv`, `configs/funnel_frozen.json`, `results/c16_select_eval_all.csv`, `results/c16_funnel_winners.csv` |
-| 8 | `ansys/criteria_*/…`, `ansys/criteria_common/SUMMARY_all_criteria.{csv,png}`, `docs/CFD_VERIFICATION.md` |
+| 8 | `ansys/regime0/criteria_*/…`, `ansys/criteria_common/SUMMARY_all_criteria.{csv,png}` |
 | 9 | `results/common100L_<hash>/c17_summary.csv`, `…/o3_contract_tamilnadu.json`, `…/o3_environment_contract_tamilnadu.json` |
 | plain-language results | `docs/RESULTS_COMMON_PLANT.md`, `docs/PLAN_DEVIATIONS.md` |

@@ -4,7 +4,7 @@ scripts/run_post_o2.py
 Runs AFTER the Objective 2 pipeline (scripts/run_o2_pipeline.py) has produced the funnel winners and the one-shot test:
   1. L4 re-runs at 175 L/day (one-at-a-time sensitivity c7 and Taguchi L9 c8), pooled.
   2. L8  ANSYS Fluent cross-check: regenerate the seven criteria around the new optimum, node-model numbers, Fluent discharge (one at a time: Student licence).
-  3. M1  MATLAB checkpoint: simulator export (c20) and MATLAB figures/animations (matlab_m1/m1_main.m).
+  3. M1  MATLAB checkpoint: simulator export (c20) and MATLAB figures/animations (matlab/m1_main.m).
   4. Docs: results document, README status, legacy banners, Word report, plan documents (c21, c22).
 Every sub-stage is isolated: a failure is logged in results/post_o2_status.json and the next sub-stage still runs (Fluent in particular needs the licence free).
 Usage: python scripts/run_post_o2.py
@@ -74,7 +74,7 @@ def main():
     step("l8_node_model", lambda: run([PY, "ansys/criteria_common/run_node_model.py"], "_log_l8_node.log"))
     step("l8_fluent", lambda: run([PY, "ansys/criteria_common/run_all_fluent.py", "--hours", "1.0"], "_log_l8_fluent.log", timeout=4 * 3600))
     step("m1_export", lambda: run([PY, "scripts/c20_m1_export.py"], "_log_m1_export.log"))
-    step("m1_matlab", lambda: run(["matlab", "-batch", "run('matlab_m1/m1_main.m')"], "_log_m1_matlab.log", timeout=3 * 3600))
+    step("m1_matlab", lambda: run(["matlab", "-batch", "run('matlab/m1_main.m')"], "_log_m1_matlab.log", timeout=3 * 3600))
     step("docs_results", lambda: run([PY, "scripts/c21_build_docs.py"], "_log_docs.log"))
     step("docs_plan", lambda: run([PY, "scripts/c22_update_plan_docs.py"], "_log_docs_plan.log"))
     say("POST-O2 COMPLETE")

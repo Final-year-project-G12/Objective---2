@@ -1,0 +1,8 @@
+criteria,drawn,n_3d,water_rise_K,pcm_end_C,liq_frac_end,heat_to_water_kJ_per_m,gain_vs_plain_kWh_yr,overheat_guard_h
+0 Optimal (reference),34,140,5.432,55.049,0.399,6087.01,129.956,936.578
+1 Max of every parameter,34,140,5.432,55.049,0.399,6087.01,126.012,857.167
+2 Min of every parameter,92,380,1.241,43.815,0.0,1579.89,41.474,1699.505
+"3 Working, not optimal",40,166,5.4,55.029,0.392,6054.72,120.633,1191.455
+4 Only 30 capsules,7,30,1.22,53.156,0.284,1554.36,36.071,917.715
+5 10 % of optimal PCM,3,14,0.557,51.542,0.208,722.97,18.092,962.707
+6 50 % of optimal PCM,17,70,2.659,54.723,0.38,3235.07,84.068,928.686

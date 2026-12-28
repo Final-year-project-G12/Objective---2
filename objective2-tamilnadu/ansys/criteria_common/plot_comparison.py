@@ -10,16 +10,17 @@ import matplotlib.pyplot as plt
 ANSYS = Path(__file__).resolve().parents[1]
 fig, ax = plt.subplots(1, 3, figsize=(17, 5))
 rows = []
-for f in sorted(ANSYS.glob("criteria_[0-9]_*")):
+for f in sorted(ANSYS.glob("regime0/criteria_[0-9]_*")):
     csvs = list(f.glob("*_discharge_timeseries.csv"))
     if not csvs:
         continue
     c = json.loads((f / "criteria.json").read_text())
     d = pd.read_csv(csvs[0])
     lab = f"{c['title']} [{c['proxy']['drawn_capsules']} drawn / {c['n_3d']} real]"
-    ax[0].plot(d.minute, d.water_avg_C, label=lab)
-    ax[1].plot(d.minute, d.pcm_avg_C, label=lab)
-    ax[2].plot(d.minute, d.liquid_fraction, label=lab)
+    lw = 4.5 if not rows else 1.5      # criterion 0 is drawn wide, so a curve lying exactly on it (max-all) does not hide it
+    ax[0].plot(d.minute, d.water_avg_C, label=lab, lw=lw)
+    ax[1].plot(d.minute, d.pcm_avg_C, label=lab, lw=lw)
+    ax[2].plot(d.minute, d.liquid_fraction, label=lab, lw=lw)
     rows.append({"criteria": c["title"], "drawn": c["proxy"]["drawn_capsules"], "n_3d": c["n_3d"],
                  "water_start_C": d.water_avg_C.iloc[0], "water_end_C": d.water_avg_C.iloc[-1],
                  "water_rise_K": d.water_avg_C.iloc[-1] - d.water_avg_C.iloc[0],

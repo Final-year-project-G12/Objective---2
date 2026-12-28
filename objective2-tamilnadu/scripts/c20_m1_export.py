@@ -4,11 +4,11 @@ scripts/c20_m1_export.py   (MATLAB checkpoint M1, step 1: simulator export)
 Runs the Objective 2 multi-node kernel for the SEVEN design criteria of the Fluent study (regime 0 + its funnel-winning O1 PCM) and for the four O1 PCMs
 in the optimal geometry, and writes everything MATLAB needs to show how the water warms, how the capsules melt and how the criteria differ:
 
-  results/m1/manifest.json                     designs, geometry (capsules per node), PCM properties, run settings, annual metrics, file list
-  results/m1/discharge_<case>.csv              Fluent-style sealed discharge: water 30 C, capsules 70 C, no sun, no draw, 12 h (hourly output of the kernel)
-  results/m1/day_<case>_<daykind>.csv          48 h real-weather window (select year 2020): per-node water temperature, per-node capsule liquid fraction, energy terms
-  results/m1/pcm_<name>_<daykind>.csv          the four O1 PCMs in the optimal geometry, same windows
-  results/m1/annual_<case>.csv                 annual paired metrics of each criterion vs the water-only tank (select year 2020, centre anchor, dt 37.5 s)
+  matlab/outputs/regime0/manifest.json                     designs, geometry (capsules per node), PCM properties, run settings, annual metrics, file list
+  matlab/outputs/regime0/discharge_<case>.csv              Fluent-style sealed discharge: water 30 C, capsules 70 C, no sun, no draw, 12 h (hourly output of the kernel)
+  matlab/outputs/regime0/day_<case>_<daykind>.csv          48 h real-weather window (select year 2020): per-node water temperature, per-node capsule liquid fraction, energy terms
+  matlab/outputs/regime0/pcm_<name>_<daykind>.csv          the four O1 PCMs in the optimal geometry, same windows
+  matlab/outputs/regime0/annual_<case>.csv                 annual paired metrics of each criterion vs the water-only tank (select year 2020, centre anchor, dt 37.5 s)
 All numbers come from src/simulation (the optimiser's own evaluator). This is data for visualisation, not a second simulator.
 Usage: python scripts/c20_m1_export.py [--dev]     (--dev uses a stand-in optimum if the funnel has not finished)
 """
@@ -30,10 +30,10 @@ from src.weather import roles                                                   
 from src.weather.inventory import CURRENT_MEDOIDS                                                    # noqa: E402
 from config import STATE                                                                             # noqa: E402
 
-# --regime k  : regime to export (default 0). Regime 0 keeps the original folder results/m1 (docs and the Word report point at it);
-#               regimes 1 and 2 go to results/m1_regime1 / results/m1_regime2. matlab_m1/m1_main.m reads the folder named in env var M1_DIR.
+# --regime k  : regime to export (default 0), written to matlab/outputs/regime<k>.
+#               matlab/m1_main.m reads the folder named in env var M1_DIR.
 REGIME = int(sys.argv[sys.argv.index("--regime") + 1]) if "--regime" in sys.argv else 0
-OUT = Path("results/m1") if REGIME == 0 else Path(f"results/m1_regime{REGIME}")
+OUT = Path(f"matlab/outputs/regime{REGIME}")
 YEAR, DT = 2020, 37.5
 FOUR_PCMS = ["RT57HC", "n-Hexacosane (C26)", "PureTemp 58", "n-Pentacosane (C25)"]
 ANCHOR = "center"
@@ -70,7 +70,7 @@ M1_TITLES = {"criteria_0_optimal_reference": "0 Optimal (reference)", "criteria_
 
 def scenario_designs():
     """The seven designs from the SAME file the Fluent / node-model study uses (ansys/criteria_common/scenarios.py): one source of truth,
-    so the MATLAB checkpoint and the ansys/criteria_* folders can never describe different designs (they did before 2026-11-24: criterion 3
+    so the MATLAB checkpoint and the ansys/regime0/criteria_* folders can never describe different designs (they did before 2026-11-24: criterion 3
     was a real funnel candidate of 132 capsules there and a rule-built 77 % design of 108 capsules here)."""
     import importlib.util
     p = Path(__file__).resolve().parent.parent / "ansys" / "criteria_common" / "scenarios.py"

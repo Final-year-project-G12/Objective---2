@@ -1,0 +1,28 @@
+{
+ "key": "criteria_3_ok_not_optimal",
+ "title": "3 Working, not optimal",
+ "regime": 1,
+ "pcm": "RT57HC",
+ "design": {
+  "R_in": 0.0366500756144523,
+  "fraction": 0.3652202034530423,
+  "flow": 0.03,
+  "arrangement": "single-layer"
+ },
+ "n_3d": 166,
+ "fraction_pct": 36.52202034530423,
+ "frac_of_optimal_N": 1.1857142857142857,
+ "proxy": {
+  "drawn_capsules": 40,
+  "r_in_2d_m": 0.01832503780722615,
+  "rule": "drawn = round(N_3d*34/140); r_2d = 0.5*R_in_3d"
+ },
+ "mesh": {
+  "nx": 260,
+  "ny": 200
+ },
+ "run": {
+  "hours": 1.0,
+  "dt_s": 60.0
+ }
+}

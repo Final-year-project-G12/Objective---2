@@ -24,7 +24,7 @@ def main():
     ap.add_argument("--print-every", type=float, default=10.0)
     ap.add_argument("--frame-every", type=float, default=5.0)
     a = ap.parse_args()
-    folders = sorted(p for p in ANSYS.glob("criteria_[0-9]_*") if (p / "fluent_tank_discharge_criteria.py").exists())
+    folders = sorted(p for p in ANSYS.glob("regime0/criteria_[0-9]_*") if (p / "fluent_tank_discharge_criteria.py").exists())
     if a.only:
         folders = [p for p in folders if p.name == a.only]
     for f in folders:

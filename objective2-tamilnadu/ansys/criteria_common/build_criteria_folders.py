@@ -48,11 +48,11 @@ def main():
             "regime": REGIME, "pcm": PCM, "design": d, "n_3d": n3,
             "fraction_pct": 100.0 * n3 * v_outer(d["R_in"]) / V_TANK_M3, "frac_of_optimal_N": n3 / N_OPT_3D,
             "proxy": {"drawn_capsules": drawn_count(n3), "r_in_2d_m": r2,
-                      "rule": "drawn = round(N_3d*34/104); r_2d = 0.5*R_in_3d  (optimal = 34 capsules / 20 mm)"},
+                      "rule": f"drawn = round(N_3d*34/{N_OPT_3D}); r_2d = 0.5*R_in_3d  (optimal = 34 capsules / 20 mm)"},
             "mesh": {"nx": 340 if small else 260, "ny": 260 if small else 200},
             "run": {"hours": a.hours, "dt_s": a.dt},
         }
-        f = ANSYS / sc["key"]
+        f = ANSYS / "regime0" / sc["key"]
         f.mkdir(parents=True, exist_ok=True)
         (f / "criteria.json").write_text(json.dumps(crit, indent=1), encoding="utf-8")
         shutil.copy(HERE / "templates" / "fluent_tank_discharge_criteria.py", f / "fluent_tank_discharge_criteria.py")
@@ -62,7 +62,7 @@ def main():
                    f'one-day time behaviour.\nRun from the project root: python ansys/{sc["key"]}/run_node_model.py\n'
                    f'(re-simulates the optimum too, because every number is reported against it)."""\n'
                    f'import sys\nfrom pathlib import Path\n'
-                   f'sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "criteria_common"))\n'
+                   f'sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "criteria_common"))\n'
                    f'import run_node_model\nrun_node_model.main(only="{sc["key"]}")\n')
         (f / "run_node_model.py").write_text(wrapper, encoding="utf-8")
         print(f"{sc['key']:36s} N3d={n3:4d} frac={crit['fraction_pct']:5.1f}% drawn={crit['proxy']['drawn_capsules']:3d} "
